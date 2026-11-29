@@ -389,6 +389,50 @@ defmodule PhoenixKitEntities.FieldIndexesTest do
       assert titles(FieldQuery.list(entity, [{"available", :eq, "2026-12-01"}])) == ["tab"]
       assert titles(FieldQuery.list(entity, [{"price", :is_nil}])) == ["emspace"]
     end
+
+    test "try_date answers a real calendar date or NULL, without an exception block" do
+      cases = [
+        {"2026-12-01", ~D[2026-12-01]},
+        {" 2026-12-01\n", ~D[2026-12-01]},
+        {"2024-02-29", ~D[2024-02-29]},
+        {"2000-02-29", ~D[2000-02-29]},
+        {"0001-01-01", ~D[0001-01-01]},
+        {"9999-12-31", ~D[9999-12-31]},
+        {"2026-04-30", ~D[2026-04-30]},
+        {"2023-02-29", nil},
+        {"1900-02-29", nil},
+        {"2026-04-31", nil},
+        {"2026-13-01", nil},
+        {"2026-00-10", nil},
+        {"2026-01-00", nil},
+        {"2026-01-32", nil},
+        {"0000-01-01", nil},
+        {"2026-12-01oops", nil},
+        {"2026-1-1", nil},
+        {"", nil},
+        {nil, nil}
+      ]
+
+      for {input, expected} <- cases do
+        assert %{rows: [[^expected]]} =
+                 Repo.query!("SELECT public.phoenix_kit_entities_try_date($1::text)", [input]),
+               "try_date(#{inspect(input)})"
+      end
+
+      # PL/pgSQL with EXCEPTION opens a subtransaction, which Postgres
+      # before 17 refuses in a parallel scan or parallel index build.
+      assert %{rows: rows} =
+               Repo.query!("""
+               SELECT p.proname, l.lanname FROM pg_proc p
+               JOIN pg_language l ON l.oid = p.prolang
+               JOIN pg_namespace n ON n.oid = p.pronamespace
+               WHERE n.nspname = 'public' AND p.proname LIKE 'phoenix\\_kit\\_entities\\_%'
+                 AND p.proparallel = 's'
+               """)
+
+      assert length(rows) == 6
+      assert Enum.all?(rows, fn [_name, lang] -> lang == "sql" end), inspect(rows)
+    end
   end
 
   describe "FieldQuery" do
@@ -501,6 +545,13 @@ defmodule PhoenixKitEntities.FieldIndexesTest do
                FieldQuery.list(entity, [{"city", :lt, "x"}])
 
       assert {:error, {:invalid_value, "price"}} = FieldQuery.list(entity, [{"price", :eq, "x"}])
+
+      # A value of the wrong shape is an invalid value, not an invalid operator.
+      assert {:error, {:invalid_value, "price"}} =
+               FieldQuery.list(entity, [{"price", :between, 5}])
+
+      assert {:error, {:invalid_value, "price"}} = FieldQuery.list(entity, [{"price", :in, 5}])
+      assert {:error, {:invalid_value, "city"}} = FieldQuery.list(entity, [{"city", :eq, nil}])
       assert {:error, :entity_not_found} = FieldQuery.list("no_such_entity", [])
       assert {:ok, [_, _, _]} = FieldQuery.list("fx_crane", [])
     end
@@ -561,6 +612,10 @@ defmodule PhoenixKitEntities.FieldIndexesTest do
     test "the planner uses the field's index", %{entity: entity} do
       {:ok, sql, params} = FieldQuery.build(entity, [{"price", :lte, 200}])
       Repo.query!("SET LOCAL enable_seqscan = off")
+      # As above: on three rows the (entity_uuid, position) index costs the
+      # same and also serves the default order, so which one wins is the
+      # planner's coin (Postgres 18 takes it, with an incremental sort).
+      Repo.query!("DROP INDEX IF EXISTS public.phoenix_kit_entity_data_entity_position_idx")
       %{rows: rows} = Repo.query!("EXPLAIN " <> sql, params)
       plan = Enum.map_join(rows, "\n", &hd/1)
       [{_, "numeric"} | _] = FieldIndexes.specs(entity)

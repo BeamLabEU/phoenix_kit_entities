@@ -27,8 +27,8 @@ defmodule PhoenixKitEntities.MigrationsTest do
     phoenix_kit_entity_data_parent_uuid_fkey
   )
 
-  test "chain is V2 and marks phoenix_kit_entities" do
-    assert Migrations.current_version() == 2
+  test "chain is V3 and marks phoenix_kit_entities" do
+    assert Migrations.current_version() == 3
     assert Migrations.version_table() == "phoenix_kit_entities"
   end
 
@@ -39,7 +39,7 @@ defmodule PhoenixKitEntities.MigrationsTest do
       assert Enum.any?(stmts, &String.contains?(&1, "CREATE TABLE IF NOT EXISTS public.#{t} ("))
     end
 
-    assert List.last(stmts) == "COMMENT ON TABLE public.phoenix_kit_entities IS 'pkn_schema:2'"
+    assert List.last(stmts) == "COMMENT ON TABLE public.phoenix_kit_entities IS 'pkn_schema:3'"
   end
 
   test "V2 creates the field-index functions, immutable and schema-qualified" do
@@ -54,6 +54,11 @@ defmodule PhoenixKitEntities.MigrationsTest do
 
       assert stmt, "missing function #{name}"
       assert stmt =~ "IMMUTABLE"
+
+      # PARALLEL SAFE, so no EXCEPTION block: its subtransaction fails in a
+      # parallel scan or a parallel index build on Postgres before 17.
+      assert stmt =~ "LANGUAGE sql"
+      refute stmt =~ "EXCEPTION"
     end
 
     idx = Enum.find(stmts, &(&1 =~ "FUNCTION public.phoenix_kit_entities_idx_numeric("))

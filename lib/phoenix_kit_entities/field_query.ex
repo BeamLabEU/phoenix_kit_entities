@@ -253,7 +253,9 @@ defmodule PhoenixKitEntities.FieldQuery do
     end
   end
 
-  defp compare(key, _type, op, _value, _params), do: {:error, {:invalid_operator, key, op}}
+  # A known operator with a value of the wrong shape (`:between` without a
+  # `{low, high}`, `:in` without a list).
+  defp compare(key, _type, _op, _value, _params), do: {:error, {:invalid_value, key}}
 
   defp sql_op(:eq), do: "="
   defp sql_op(:neq), do: "<>"
@@ -310,7 +312,10 @@ defmodule PhoenixKitEntities.FieldQuery do
   end
 
   defp cast("text", s) when is_binary(s), do: {:ok, s}
-  defp cast("text", v) when is_number(v) or is_atom(v), do: {:ok, to_string(v)}
+  # `nil` is not a text (it would read as ""): `:is_nil` asks for "no value".
+  defp cast("text", v) when is_number(v) or (is_atom(v) and not is_nil(v)),
+    do: {:ok, to_string(v)}
+
   defp cast(_type, _value), do: :error
 
   # NaN compares greater than every number in Postgres (`5 <= 'NaN'` is

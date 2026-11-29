@@ -533,7 +533,7 @@ render translated in the permissions matrix via
 
 Owns a versioned chain: `PhoenixKitEntities.Migrations` via `migration_module/0`,
 marker `pkn_schema:<N>` as a `COMMENT ON TABLE phoenix_kit_entities`, currently
-V2. `mix phoenix_kit.update` applies it in hosts (and `mix phoenix_kit.status`
+V3. `mix phoenix_kit.update` applies it in hosts (and `mix phoenix_kit.status`
 reports it); the test suite runs it through `Test.Migration` in
 `test_helper.exs`.
 
@@ -561,6 +561,13 @@ Consequences, from the protocol in the `phoenix_kit_hello_world` README
   SQL functions (`field_text`, guarded `try_numeric` / `try_date`, and the
   three `idx_*` expressions) that field indexes and `FieldQuery` share.
   Core's manifest does not describe functions, so no core release was needed.
+- **V3 re-declares `try_date` as plain SQL.** A `PARALLEL SAFE` function
+  must not be PL/pgSQL with an `EXCEPTION` block: the block opens a
+  subtransaction, which Postgres before 17 refuses in a parallel scan or a
+  parallel index build. Keep every function of the chain `LANGUAGE sql`
+  (`migrations_test.exs` and `field_indexes_test.exs` pin it). `up/1` replays
+  the whole idempotent list, so a changed function body needs only a version
+  bump to reach databases already stamped.
 - `migrated_version_runtime/1` reports `0` for a marker-less table but RAISES
   on an unusable prefix — "not installed" and "you gave me a prefix I cannot
   query" must not look the same to the update task. It rescues and catches

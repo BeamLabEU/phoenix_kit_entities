@@ -42,8 +42,10 @@ defmodule PhoenixKitEntities.FieldIndexes do
   `PhoenixKit.TaskSupervisor` after the save. A save made inside the
   caller's own transaction schedules nothing (the task could not see the
   uncommitted definition): call `sync/2` after the commit, as the mirror
-  importer does. Syncs of one entity are serialised by an advisory lock, so
-  two quick saves cannot interleave their creates and drops. Set
+  importer does. `mix phoenix_kit_entities.import` syncs before it returns
+  instead (its VM stops there, which would cut a background build off).
+  Syncs of one entity are serialised by an advisory lock, so two quick
+  saves cannot interleave their creates and drops. Set
 
       config :phoenix_kit_entities, field_indexes: :manual
 

@@ -65,6 +65,7 @@ defmodule Mix.Tasks.PhoenixKitEntities.Import do
 
   use Mix.Task
 
+  alias PhoenixKitEntities.FieldIndexes
   alias PhoenixKitEntities.Mirror.{Importer, Storage}
 
   @impl Mix.Task
@@ -76,12 +77,54 @@ defmodule Mix.Tasks.PhoenixKitEntities.Import do
     # Parse conflict strategy
     strategy = parse_strategy(options[:on_conflict])
 
-    case options[:input] do
-      nil ->
-        run_import(strategy, options)
+    with_field_index_sync(options, fn -> run_from(options[:input], strategy, options) end)
+  end
 
-      input_path ->
-        Storage.with_root(input_dir!(input_path), fn -> run_import(strategy, options) end)
+  defp run_from(nil, strategy, options), do: run_import(strategy, options)
+
+  defp run_from(input_path, strategy, options) do
+    Storage.with_root(input_dir!(input_path), fn -> run_import(strategy, options) end)
+  end
+
+  # The importer syncs the opt-in field indexes in a background task
+  # (`FieldIndexes.schedule_sync/1`). A mix task's VM stops when `run/1`
+  # returns, which would cut a `CREATE INDEX CONCURRENTLY` off mid-build and
+  # leave an INVALID index behind. So this run switches the background sync
+  # off and syncs here, before returning. A host that set
+  # `field_indexes: :manual` syncs on its own schedule and is left alone, and
+  # so is a dry run, which writes nothing.
+  defp with_field_index_sync(options, fun) do
+    mode = Application.get_env(:phoenix_kit_entities, :field_indexes, :async)
+
+    if mode == :async and !options[:dry_run] do
+      Application.put_env(:phoenix_kit_entities, :field_indexes, :manual)
+
+      try do
+        fun.()
+        sync_field_indexes(options)
+      after
+        Application.put_env(:phoenix_kit_entities, :field_indexes, mode)
+      end
+    else
+      fun.()
+    end
+  end
+
+  defp sync_field_indexes(options) do
+    case FieldIndexes.sync_all() do
+      {:ok, %{created: 0, dropped: 0}} ->
+        :ok
+
+      {:ok, %{created: created, dropped: dropped}} ->
+        log_unless_quiet(options, fn ->
+          Mix.shell().info("Field indexes: #{created} created, #{dropped} dropped")
+        end)
+
+      {:error, reason} ->
+        Mix.shell().error(
+          "Field indexes were not synced (#{inspect(reason)}); " <>
+            "run PhoenixKitEntities.FieldIndexes.sync_all/1"
+        )
     end
   end
 

@@ -41,11 +41,24 @@ defmodule PhoenixKitEntities.Migrations do
   `CREATE OR REPLACE FUNCTION` makes the step replayable; core's
   `ExpectedSchema` manifest does not describe functions, so no core
   release is needed.
+
+  ## V3: `try_date` without an exception block
+
+  V2's `phoenix_kit_entities_try_date` was PL/pgSQL with an `EXCEPTION`
+  block, declared `PARALLEL SAFE`. Such a block opens a subtransaction,
+  which Postgres before 17 refuses during a parallel operation ("cannot
+  start subtransactions during a parallel operation") — a parallel scan
+  filtering on a date field, or the parallel build of a date index on a
+  large table. V3 re-declares it as plain SQL that validates the calendar
+  date with arithmetic, same results. Every `up/1` replays the whole
+  idempotent statement list, so the function definition above IS the V3
+  one; the version bump only makes a database stamped at 2 run it again.
+  Existing date indexes stay valid (the values do not change).
   """
 
   use Ecto.Migration
 
-  @current_version 2
+  @current_version 3
   @marker_prefix "pkn_schema:"
   @version_table "phoenix_kit_entities"
 
@@ -198,8 +211,12 @@ defmodule PhoenixKitEntities.Migrations do
   # explicit ASCII set numeric input skips, never `\s` (which follows the
   # locale and takes U+2003, which the cast then refuses). The regexes
   # bound the digits and the exponent, so `try_numeric` never reaches a
-  # numeric overflow; `try_date` catches what the regex cannot see (an
-  # impossible day) in its own block.
+  # numeric overflow; `try_date` checks what the regex cannot see (an
+  # impossible month or day, year 0) with arithmetic before `make_date`.
+  # None of them is PL/pgSQL with an EXCEPTION block: that opens a
+  # subtransaction, which Postgres before 17 refuses in a parallel
+  # operation — a parallel scan, or the parallel build of the very index
+  # the function is for — so such a function could not be PARALLEL SAFE.
   defp v2_statements(p) do
     [
       """
@@ -219,22 +236,27 @@ defmodule PhoenixKitEntities.Migrations do
       """,
       """
       CREATE OR REPLACE FUNCTION #{p}phoenix_kit_entities_try_date(value text)
-      RETURNS date LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE AS $fn$
-      BEGIN
-        value := regexp_replace(value, '^[ \\t\\n\\r\\f\\v]+', '');
-
-        IF value IS NULL OR value !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}[ \\t\\n\\r\\f\\v]*$' THEN
-          RETURN NULL;
-        END IF;
-
-        RETURN make_date(
-          substr(value, 1, 4)::int,
-          substr(value, 6, 2)::int,
-          substr(value, 9, 2)::int
-        );
-      EXCEPTION WHEN others THEN
-        RETURN NULL;
-      END
+      RETURNS date LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $fn$
+        SELECT CASE
+          WHEN d.year >= 1 AND d.day BETWEEN 1 AND
+            CASE
+              WHEN d.month IN (1, 3, 5, 7, 8, 10, 12) THEN 31
+              WHEN d.month IN (4, 6, 9, 11) THEN 30
+              WHEN d.month = 2 AND d.year % 4 = 0 AND (d.year % 100 <> 0 OR d.year % 400 = 0) THEN 29
+              WHEN d.month = 2 THEN 28
+            END
+          THEN make_date(d.year, d.month, d.day)
+        END
+        FROM (
+          SELECT substr(m.v, 1, 4)::int AS year,
+                 substr(m.v, 6, 2)::int AS month,
+                 substr(m.v, 9, 2)::int AS day
+          FROM (
+            SELECT substring(
+              value FROM '^[ \\t\\n\\r\\f\\v]*([0-9]{4}-[0-9]{2}-[0-9]{2})[ \\t\\n\\r\\f\\v]*$'
+            ) AS v
+          ) m
+        ) d
       $fn$
       """,
       """

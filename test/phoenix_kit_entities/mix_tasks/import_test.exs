@@ -294,4 +294,42 @@ defmodule Mix.Tasks.PhoenixKitEntities.ImportTest do
       assert Entities.list_entities() == []
     end
   end
+
+  describe "field indexes" do
+    setup do
+      Application.put_env(:phoenix_kit_entities, :field_indexes, :async)
+      on_exit(fn -> Application.put_env(:phoenix_kit_entities, :field_indexes, :manual) end)
+    end
+
+    @indexed %{
+      "definition" => %{
+        "fields_definition" => [
+          %{"type" => "text", "key" => "title", "label" => "Title", "indexed" => "text"}
+        ]
+      }
+    }
+
+    # A mix task's VM stops when `run/1` returns: a background sync would be
+    # cut off mid-build, so the task builds the index before it returns.
+    test "an imported indexed field has its index when the task returns" do
+      rewrite_widget(@indexed)
+
+      Import.run(["-y"])
+
+      assert [%{key: "title", type: "text", valid?: true}] =
+               PhoenixKitEntities.FieldIndexes.list(entity("widget"))
+
+      assert "Field indexes: 1 created, 0 dropped" in info_lines()
+      assert Application.get_env(:phoenix_kit_entities, :field_indexes) == :async
+    end
+
+    test "a dry run builds nothing" do
+      rewrite_widget(@indexed)
+
+      Import.run(["--dry-run"])
+
+      assert entity("widget") == nil
+      assert PhoenixKitEntities.FieldIndexes.list_uncommented() == []
+    end
+  end
 end
