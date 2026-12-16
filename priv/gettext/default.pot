@@ -253,7 +253,7 @@ msgid "Basic Information"
 msgstr ""
 
 #: lib/phoenix_kit_entities/field_types.ex:394
-#: lib/phoenix_kit_entities/field_types.ex:459
+#: lib/phoenix_kit_entities/field_types.ex:464
 #: lib/phoenix_kit_entities/web/entity_form.ex:1576
 #, elixir-autogen, elixir-format
 msgid "Boolean"
@@ -371,12 +371,12 @@ msgstr ""
 msgid "Check if submission happens too quickly (less than 3 seconds)"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:420
+#: lib/phoenix_kit_entities/field_types.ex:424
 #, elixir-autogen, elixir-format
 msgid "Checkbox group (multiple choices)"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:463
+#: lib/phoenix_kit_entities/field_types.ex:468
 #, elixir-autogen, elixir-format
 msgid "Checkboxes"
 msgstr ""
@@ -534,7 +534,7 @@ msgstr ""
 msgid "Data record saved successfully"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:460
+#: lib/phoenix_kit_entities/field_types.ex:465
 #: lib/phoenix_kit_entities/web/entity_form.ex:1774
 #, elixir-autogen, elixir-format
 msgid "Date"
@@ -546,7 +546,7 @@ msgstr ""
 msgid "Date & Time"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:417
+#: lib/phoenix_kit_entities/field_types.ex:421
 #, elixir-autogen, elixir-format
 msgid "Date picker"
 msgstr ""
@@ -663,7 +663,7 @@ msgstr ""
 msgid "Display name for users"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:432
+#: lib/phoenix_kit_entities/field_types.ex:436
 #, elixir-autogen, elixir-format
 msgid "Display-only section heading (no data)"
 msgstr ""
@@ -696,7 +696,7 @@ msgstr ""
 msgid "Drag to reorder"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:418
+#: lib/phoenix_kit_entities/field_types.ex:422
 #, elixir-autogen, elixir-format
 msgid "Dropdown selection (single choice)"
 msgstr ""
@@ -728,7 +728,7 @@ msgstr ""
 msgid "Edit Field"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:455
+#: lib/phoenix_kit_entities/field_types.ex:459
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr ""
@@ -1129,7 +1129,7 @@ msgstr ""
 msgid "File exists"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:423
+#: lib/phoenix_kit_entities/field_types.ex:427
 #, elixir-autogen, elixir-format
 msgid "File upload field with configurable constraints"
 msgstr ""
@@ -1574,7 +1574,7 @@ msgstr ""
 msgid "Not authorized"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:458
+#: lib/phoenix_kit_entities/field_types.ex:462
 #: lib/phoenix_kit_entities/web/entity_form.ex:1772
 #, elixir-autogen, elixir-format
 msgid "Number"
@@ -1612,7 +1612,7 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:571
+#: lib/phoenix_kit_entities/field_types.ex:576
 #: lib/phoenix_kit_entities/form_builder.ex:847
 #: lib/phoenix_kit_entities/form_builder.ex:916
 #: lib/phoenix_kit_entities/form_builder.ex:980
@@ -1692,12 +1692,12 @@ msgstr ""
 msgid "Quick Stats"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:462
+#: lib/phoenix_kit_entities/field_types.ex:467
 #, elixir-autogen, elixir-format
 msgid "Radio Buttons"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:419
+#: lib/phoenix_kit_entities/field_types.ex:423
 #, elixir-autogen, elixir-format
 msgid "Radio button group (single choice)"
 msgstr ""
@@ -1827,7 +1827,7 @@ msgstr ""
 msgid "Restore from trash"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:457
+#: lib/phoenix_kit_entities/field_types.ex:461
 #, elixir-autogen, elixir-format
 msgid "Rich Text Editor"
 msgstr ""
@@ -1889,7 +1889,7 @@ msgstr ""
 msgid "Security Triggers"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:461
+#: lib/phoenix_kit_entities/field_types.ex:466
 #, elixir-autogen, elixir-format
 msgid "Select Dropdown"
 msgstr ""
@@ -2046,13 +2046,13 @@ msgstr ""
 msgid "Tech"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:453
+#: lib/phoenix_kit_entities/field_types.ex:457
 #: lib/phoenix_kit_entities/web/entity_form.ex:1773
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:454
+#: lib/phoenix_kit_entities/field_types.ex:458
 #, elixir-autogen, elixir-format
 msgid "Text Area"
 msgstr ""
@@ -2139,12 +2139,12 @@ msgstr ""
 msgid "Trashed"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:416
+#: lib/phoenix_kit_entities/field_types.ex:420
 #, elixir-autogen, elixir-format
 msgid "True/false toggle"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:456
+#: lib/phoenix_kit_entities/field_types.ex:460
 #, elixir-autogen, elixir-format
 msgid "URL"
 msgstr ""
@@ -2521,7 +2521,7 @@ msgstr ""
 msgid "Created %{date}"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:464
+#: lib/phoenix_kit_entities/field_types.ex:469
 #, elixir-autogen, elixir-format
 msgid "File Upload"
 msgstr ""
@@ -2541,7 +2541,7 @@ msgstr ""
 msgid "Rate Limited: %{count}"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:467
+#: lib/phoenix_kit_entities/field_types.ex:472
 #, elixir-autogen, elixir-format
 msgid "Section Heading"
 msgstr ""
@@ -2614,22 +2614,22 @@ msgstr ""
 msgid "created_by_uuid must be present"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:465
+#: lib/phoenix_kit_entities/field_types.ex:470
 #, elixir-autogen
 msgid "Image"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:466
+#: lib/phoenix_kit_entities/field_types.ex:471
 #, elixir-autogen
 msgid "Video"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:426
+#: lib/phoenix_kit_entities/field_types.ex:430
 #, elixir-autogen
 msgid "One image from the media library (stores a file reference)"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:429
+#: lib/phoenix_kit_entities/field_types.ex:433
 #, elixir-autogen
 msgid "One video from the media library (stores a file reference)"
 msgstr ""
@@ -2762,12 +2762,12 @@ msgstr ""
 msgid "field '%{label}' %{message}"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:434
+#: lib/phoenix_kit_entities/field_types.ex:438
 #, elixir-autogen, elixir-format
 msgid "Links to records of another entity"
 msgstr ""
 
-#: lib/phoenix_kit_entities/field_types.ex:468
+#: lib/phoenix_kit_entities/field_types.ex:473
 #, elixir-autogen, elixir-format
 msgid "Relation"
 msgstr ""
@@ -3156,4 +3156,14 @@ msgstr ""
 #: lib/phoenix_kit_entities/web/hooks.ex:44
 #, elixir-autogen, elixir-format
 msgid "Entity '%{name}' was unpublished in another session."
+msgstr ""
+
+#: lib/phoenix_kit_entities/field_types.ex:463
+#, elixir-autogen, elixir-format
+msgid "Decimal"
+msgstr ""
+
+#: lib/phoenix_kit_entities/field_types.ex:418
+#, elixir-autogen, elixir-format
+msgid "Exact decimal number — money, rates, anything that must not round"
 msgstr ""

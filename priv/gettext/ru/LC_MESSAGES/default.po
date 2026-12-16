@@ -256,7 +256,7 @@ msgid "Basic Information"
 msgstr "Основная информация"
 
 #: lib/phoenix_kit_entities/field_types.ex:394
-#: lib/phoenix_kit_entities/field_types.ex:459
+#: lib/phoenix_kit_entities/field_types.ex:464
 #: lib/phoenix_kit_entities/web/entity_form.ex:1576
 #, elixir-autogen, elixir-format
 msgid "Boolean"
@@ -374,12 +374,12 @@ msgstr "Изменения сброшены до последнего сохра
 msgid "Check if submission happens too quickly (less than 3 seconds)"
 msgstr "Проверять, не отправлена ли форма слишком быстро (менее 3 секунд)"
 
-#: lib/phoenix_kit_entities/field_types.ex:420
+#: lib/phoenix_kit_entities/field_types.ex:424
 #, elixir-autogen, elixir-format
 msgid "Checkbox group (multiple choices)"
 msgstr "Группа флажков (несколько вариантов)"
 
-#: lib/phoenix_kit_entities/field_types.ex:463
+#: lib/phoenix_kit_entities/field_types.ex:468
 #, elixir-autogen, elixir-format
 msgid "Checkboxes"
 msgstr "Флажки"
@@ -537,7 +537,7 @@ msgstr "Запись данных успешно восстановлена"
 msgid "Data record saved successfully"
 msgstr "Запись данных успешно сохранена"
 
-#: lib/phoenix_kit_entities/field_types.ex:460
+#: lib/phoenix_kit_entities/field_types.ex:465
 #: lib/phoenix_kit_entities/web/entity_form.ex:1774
 #, elixir-autogen, elixir-format
 msgid "Date"
@@ -549,7 +549,7 @@ msgstr "Дата"
 msgid "Date & Time"
 msgstr "Дата и время"
 
-#: lib/phoenix_kit_entities/field_types.ex:417
+#: lib/phoenix_kit_entities/field_types.ex:421
 #, elixir-autogen, elixir-format
 msgid "Date picker"
 msgstr "Выбор даты"
@@ -666,7 +666,7 @@ msgstr "Отключение…"
 msgid "Display name for users"
 msgstr "Отображаемое имя для пользователей"
 
-#: lib/phoenix_kit_entities/field_types.ex:432
+#: lib/phoenix_kit_entities/field_types.ex:436
 #, elixir-autogen, elixir-format
 msgid "Display-only section heading (no data)"
 msgstr "Заголовок раздела только для отображения (без данных)"
@@ -699,7 +699,7 @@ msgstr "Черновики"
 msgid "Drag to reorder"
 msgstr "Перетащите для изменения порядка"
 
-#: lib/phoenix_kit_entities/field_types.ex:418
+#: lib/phoenix_kit_entities/field_types.ex:422
 #, elixir-autogen, elixir-format
 msgid "Dropdown selection (single choice)"
 msgstr "Выпадающий список (один вариант)"
@@ -731,7 +731,7 @@ msgstr "Редактировать сущность"
 msgid "Edit Field"
 msgstr "Редактировать поле"
 
-#: lib/phoenix_kit_entities/field_types.ex:455
+#: lib/phoenix_kit_entities/field_types.ex:459
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr "Email"
@@ -1132,7 +1132,7 @@ msgstr "Настройки загрузки файлов"
 msgid "File exists"
 msgstr "Файл уже существует"
 
-#: lib/phoenix_kit_entities/field_types.ex:423
+#: lib/phoenix_kit_entities/field_types.ex:427
 #, elixir-autogen, elixir-format
 msgid "File upload field with configurable constraints"
 msgstr "Поле загрузки файла с настраиваемыми ограничениями"
@@ -1577,7 +1577,7 @@ msgstr "Записей пока нет."
 msgid "Not authorized"
 msgstr "Нет доступа"
 
-#: lib/phoenix_kit_entities/field_types.ex:458
+#: lib/phoenix_kit_entities/field_types.ex:462
 #: lib/phoenix_kit_entities/web/entity_form.ex:1772
 #, elixir-autogen, elixir-format
 msgid "Number"
@@ -1615,7 +1615,7 @@ msgstr "Значение варианта"
 msgid "Options"
 msgstr "Варианты"
 
-#: lib/phoenix_kit_entities/field_types.ex:571
+#: lib/phoenix_kit_entities/field_types.ex:576
 #: lib/phoenix_kit_entities/form_builder.ex:847
 #: lib/phoenix_kit_entities/form_builder.ex:916
 #: lib/phoenix_kit_entities/form_builder.ex:980
@@ -1695,12 +1695,12 @@ msgstr "Опубликован (активен)"
 msgid "Quick Stats"
 msgstr "Краткая статистика"
 
-#: lib/phoenix_kit_entities/field_types.ex:462
+#: lib/phoenix_kit_entities/field_types.ex:467
 #, elixir-autogen, elixir-format
 msgid "Radio Buttons"
 msgstr "Переключатели"
 
-#: lib/phoenix_kit_entities/field_types.ex:419
+#: lib/phoenix_kit_entities/field_types.ex:423
 #, elixir-autogen, elixir-format
 msgid "Radio button group (single choice)"
 msgstr "Группа переключателей (один вариант)"
@@ -1830,7 +1830,7 @@ msgstr "Восстановить"
 msgid "Restore from trash"
 msgstr "Восстановить из корзины"
 
-#: lib/phoenix_kit_entities/field_types.ex:457
+#: lib/phoenix_kit_entities/field_types.ex:461
 #, elixir-autogen, elixir-format
 msgid "Rich Text Editor"
 msgstr "Редактор форматированного текста"
@@ -1892,7 +1892,7 @@ msgstr "Безопасность"
 msgid "Security Triggers"
 msgstr "Триггеры безопасности"
 
-#: lib/phoenix_kit_entities/field_types.ex:461
+#: lib/phoenix_kit_entities/field_types.ex:466
 #, elixir-autogen, elixir-format
 msgid "Select Dropdown"
 msgstr "Выпадающий список"
@@ -2049,13 +2049,13 @@ msgstr "Вид таблицей"
 msgid "Tech"
 msgstr "Технологии"
 
-#: lib/phoenix_kit_entities/field_types.ex:453
+#: lib/phoenix_kit_entities/field_types.ex:457
 #: lib/phoenix_kit_entities/web/entity_form.ex:1773
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Текст"
 
-#: lib/phoenix_kit_entities/field_types.ex:454
+#: lib/phoenix_kit_entities/field_types.ex:458
 #, elixir-autogen, elixir-format
 msgid "Text Area"
 msgstr "Текстовая область"
@@ -2142,12 +2142,12 @@ msgstr "Корзина"
 msgid "Trashed"
 msgstr "В корзине"
 
-#: lib/phoenix_kit_entities/field_types.ex:416
+#: lib/phoenix_kit_entities/field_types.ex:420
 #, elixir-autogen, elixir-format
 msgid "True/false toggle"
 msgstr "Переключатель \"истина/ложь\""
 
-#: lib/phoenix_kit_entities/field_types.ex:456
+#: lib/phoenix_kit_entities/field_types.ex:460
 #, elixir-autogen, elixir-format
 msgid "URL"
 msgstr "URL"
@@ -2525,7 +2525,7 @@ msgstr "%{key}: %{error}"
 msgid "Created %{date}"
 msgstr "Создано %{date}"
 
-#: lib/phoenix_kit_entities/field_types.ex:464
+#: lib/phoenix_kit_entities/field_types.ex:469
 #, elixir-autogen, elixir-format
 msgid "File Upload"
 msgstr "Загрузка файла"
@@ -2545,7 +2545,7 @@ msgstr "Последняя отправка: %{datetime}"
 msgid "Rate Limited: %{count}"
 msgstr "Ограничено по частоте: %{count}"
 
-#: lib/phoenix_kit_entities/field_types.ex:467
+#: lib/phoenix_kit_entities/field_types.ex:472
 #, elixir-autogen, elixir-format
 msgid "Section Heading"
 msgstr "Заголовок раздела"
@@ -2618,22 +2618,22 @@ msgstr "Неподдерживаемый тип поля: %{type}"
 msgid "created_by_uuid must be present"
 msgstr "created_by_uuid должен быть указан"
 
-#: lib/phoenix_kit_entities/field_types.ex:465
+#: lib/phoenix_kit_entities/field_types.ex:470
 #, elixir-autogen
 msgid "Image"
 msgstr "Изображение"
 
-#: lib/phoenix_kit_entities/field_types.ex:466
+#: lib/phoenix_kit_entities/field_types.ex:471
 #, elixir-autogen
 msgid "Video"
 msgstr "Видео"
 
-#: lib/phoenix_kit_entities/field_types.ex:426
+#: lib/phoenix_kit_entities/field_types.ex:430
 #, elixir-autogen
 msgid "One image from the media library (stores a file reference)"
 msgstr "Одно изображение из медиатеки (сохраняет ссылку на файл)"
 
-#: lib/phoenix_kit_entities/field_types.ex:429
+#: lib/phoenix_kit_entities/field_types.ex:433
 #, elixir-autogen
 msgid "One video from the media library (stores a file reference)"
 msgstr "Одно видео из медиатеки (сохраняет ссылку на файл)"
@@ -2766,12 +2766,12 @@ msgstr "В корзине"
 msgid "field '%{label}' %{message}"
 msgstr "поле '%{label}' %{message}"
 
-#: lib/phoenix_kit_entities/field_types.ex:434
+#: lib/phoenix_kit_entities/field_types.ex:438
 #, elixir-autogen, elixir-format
 msgid "Links to records of another entity"
 msgstr "Ссылается на записи другой сущности"
 
-#: lib/phoenix_kit_entities/field_types.ex:468
+#: lib/phoenix_kit_entities/field_types.ex:473
 #, elixir-autogen, elixir-format
 msgid "Relation"
 msgstr "Связь"
@@ -3162,3 +3162,13 @@ msgstr "Сущность «%{name}» была архивирована в дру
 #, elixir-autogen, elixir-format
 msgid "Entity '%{name}' was unpublished in another session."
 msgstr "Сущность «%{name}» была снята с публикации в другой сессии."
+
+#: lib/phoenix_kit_entities/field_types.ex:463
+#, elixir-autogen, elixir-format
+msgid "Decimal"
+msgstr "Десятичное число"
+
+#: lib/phoenix_kit_entities/field_types.ex:418
+#, elixir-autogen, elixir-format
+msgid "Exact decimal number — money, rates, anything that must not round"
+msgstr "Точное десятичное число — деньги, ставки и всё, что нельзя округлять"

@@ -125,8 +125,8 @@ Repo-local aliases:
   files), so Tailwind's scanner sees every class.
 - **Gettext:** own backend `PhoenixKitEntities.Gettext` over `priv/gettext`
   (`en`, `et`, `ru`, plus `de` and `fr`, which carry only the strings a
-  visitor of the public form can see and the few admin strings for statuses,
-  choice field types and yes/no — an msgid they lack renders in English, as
+  visitor of the public form can see and a few admin strings (statuses, the
+  choice and decimal field types, yes/no) — an msgid they lack renders in English, as
   for any locale). The catalogues are **hand-maintained** — there is no
   `mix gettext.extract` step in this repo's workflow; add msgids by hand.
   `gettext_noop/1` anchors extraction at definition sites (permission label,

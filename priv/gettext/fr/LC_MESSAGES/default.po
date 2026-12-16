@@ -209,3 +209,13 @@ msgstr "L'entité « %{name} » a été archivée dans une autre session."
 #, elixir-autogen, elixir-format
 msgid "Entity '%{name}' was unpublished in another session."
 msgstr "L'entité « %{name} » a été dépubliée dans une autre session."
+
+#: lib/phoenix_kit_entities/field_types.ex:462
+#, elixir-autogen, elixir-format
+msgid "Decimal"
+msgstr "Nombre décimal"
+
+#: lib/phoenix_kit_entities/field_types.ex:417
+#, elixir-autogen, elixir-format
+msgid "Exact decimal number — money, rates, anything that must not round"
+msgstr "Nombre décimal exact : montants, taux et tout ce qui ne doit pas être arrondi"

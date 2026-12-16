@@ -413,6 +413,10 @@ defmodule PhoenixKitEntities.FieldTypes do
   def description_for("url"), do: gettext("Website URL with validation")
   def description_for("rich_text"), do: gettext("WYSIWYG HTML editor")
   def description_for("number"), do: gettext("Numeric input (integer or decimal)")
+
+  def description_for("decimal"),
+    do: gettext("Exact decimal number — money, rates, anything that must not round")
+
   def description_for("boolean"), do: gettext("True/false toggle")
   def description_for("date"), do: gettext("Date picker")
   def description_for("select"), do: gettext("Dropdown selection (single choice)")
@@ -456,6 +460,7 @@ defmodule PhoenixKitEntities.FieldTypes do
   def label_for("url"), do: gettext("URL")
   def label_for("rich_text"), do: gettext("Rich Text Editor")
   def label_for("number"), do: gettext("Number")
+  def label_for("decimal"), do: gettext("Decimal")
   def label_for("boolean"), do: gettext("Boolean")
   def label_for("date"), do: gettext("Date")
   def label_for("select"), do: gettext("Select Dropdown")

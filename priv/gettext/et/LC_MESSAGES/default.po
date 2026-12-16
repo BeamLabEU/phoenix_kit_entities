@@ -253,7 +253,7 @@ msgid "Basic Information"
 msgstr "Põhiteave"
 
 #: lib/phoenix_kit_entities/field_types.ex:394
-#: lib/phoenix_kit_entities/field_types.ex:459
+#: lib/phoenix_kit_entities/field_types.ex:464
 #: lib/phoenix_kit_entities/web/entity_form.ex:1576
 #, elixir-autogen, elixir-format
 msgid "Boolean"
@@ -371,12 +371,12 @@ msgstr "Muudatused lähtestati viimasele salvestatud olekule"
 msgid "Check if submission happens too quickly (less than 3 seconds)"
 msgstr "Kontrolli, kas vorm esitati liiga kiiresti (vähem kui 3 sekundiga)"
 
-#: lib/phoenix_kit_entities/field_types.ex:420
+#: lib/phoenix_kit_entities/field_types.ex:424
 #, elixir-autogen, elixir-format
 msgid "Checkbox group (multiple choices)"
 msgstr "Märkeruutude rühm (mitu valikut)"
 
-#: lib/phoenix_kit_entities/field_types.ex:463
+#: lib/phoenix_kit_entities/field_types.ex:468
 #, elixir-autogen, elixir-format
 msgid "Checkboxes"
 msgstr "Märkeruudud"
@@ -534,7 +534,7 @@ msgstr "Andmekirje edukalt taastatud"
 msgid "Data record saved successfully"
 msgstr "Andmekirje edukalt salvestatud"
 
-#: lib/phoenix_kit_entities/field_types.ex:460
+#: lib/phoenix_kit_entities/field_types.ex:465
 #: lib/phoenix_kit_entities/web/entity_form.ex:1774
 #, elixir-autogen, elixir-format
 msgid "Date"
@@ -546,7 +546,7 @@ msgstr "Kuupäev"
 msgid "Date & Time"
 msgstr "Kuupäev ja kellaaeg"
 
-#: lib/phoenix_kit_entities/field_types.ex:417
+#: lib/phoenix_kit_entities/field_types.ex:421
 #, elixir-autogen, elixir-format
 msgid "Date picker"
 msgstr "Kuupäevavalija"
@@ -663,7 +663,7 @@ msgstr "Keelamine…"
 msgid "Display name for users"
 msgstr "Kasutajatele kuvatav nimi"
 
-#: lib/phoenix_kit_entities/field_types.ex:432
+#: lib/phoenix_kit_entities/field_types.ex:436
 #, elixir-autogen, elixir-format
 msgid "Display-only section heading (no data)"
 msgstr "Ainult kuvamiseks mõeldud jaotise pealkiri (andmeid ei sisalda)"
@@ -696,7 +696,7 @@ msgstr "Mustandid"
 msgid "Drag to reorder"
 msgstr "Lohista ümberjärjestamiseks"
 
-#: lib/phoenix_kit_entities/field_types.ex:418
+#: lib/phoenix_kit_entities/field_types.ex:422
 #, elixir-autogen, elixir-format
 msgid "Dropdown selection (single choice)"
 msgstr "Valik rippmenüüst (üks valik)"
@@ -728,7 +728,7 @@ msgstr "Muuda üksust"
 msgid "Edit Field"
 msgstr "Muuda välja"
 
-#: lib/phoenix_kit_entities/field_types.ex:455
+#: lib/phoenix_kit_entities/field_types.ex:459
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr "E-post"
@@ -1129,7 +1129,7 @@ msgstr "Failide üleslaadimise seaded"
 msgid "File exists"
 msgstr "Fail on juba olemas"
 
-#: lib/phoenix_kit_entities/field_types.ex:423
+#: lib/phoenix_kit_entities/field_types.ex:427
 #, elixir-autogen, elixir-format
 msgid "File upload field with configurable constraints"
 msgstr "Faili üleslaadimise väli seadistatavate piirangutega"
@@ -1574,7 +1574,7 @@ msgstr "Kirjeid pole veel."
 msgid "Not authorized"
 msgstr "Ligipääs puudub"
 
-#: lib/phoenix_kit_entities/field_types.ex:458
+#: lib/phoenix_kit_entities/field_types.ex:462
 #: lib/phoenix_kit_entities/web/entity_form.ex:1772
 #, elixir-autogen, elixir-format
 msgid "Number"
@@ -1612,7 +1612,7 @@ msgstr "Valiku väärtus"
 msgid "Options"
 msgstr "Valikud"
 
-#: lib/phoenix_kit_entities/field_types.ex:571
+#: lib/phoenix_kit_entities/field_types.ex:576
 #: lib/phoenix_kit_entities/form_builder.ex:847
 #: lib/phoenix_kit_entities/form_builder.ex:916
 #: lib/phoenix_kit_entities/form_builder.ex:980
@@ -1692,12 +1692,12 @@ msgstr "Avaldatud (aktiivne)"
 msgid "Quick Stats"
 msgstr "Kiirstatistika"
 
-#: lib/phoenix_kit_entities/field_types.ex:462
+#: lib/phoenix_kit_entities/field_types.ex:467
 #, elixir-autogen, elixir-format
 msgid "Radio Buttons"
 msgstr "Raadionupud"
 
-#: lib/phoenix_kit_entities/field_types.ex:419
+#: lib/phoenix_kit_entities/field_types.ex:423
 #, elixir-autogen, elixir-format
 msgid "Radio button group (single choice)"
 msgstr "Raadionuppude rühm (üks valik)"
@@ -1827,7 +1827,7 @@ msgstr "Taasta"
 msgid "Restore from trash"
 msgstr "Taasta prügikastist"
 
-#: lib/phoenix_kit_entities/field_types.ex:457
+#: lib/phoenix_kit_entities/field_types.ex:461
 #, elixir-autogen, elixir-format
 msgid "Rich Text Editor"
 msgstr "Rikastekstiredaktor"
@@ -1889,7 +1889,7 @@ msgstr "Turvalisus"
 msgid "Security Triggers"
 msgstr "Turvapäästikud"
 
-#: lib/phoenix_kit_entities/field_types.ex:461
+#: lib/phoenix_kit_entities/field_types.ex:466
 #, elixir-autogen, elixir-format
 msgid "Select Dropdown"
 msgstr "Rippmenüü"
@@ -2046,13 +2046,13 @@ msgstr "Tabelivaade"
 msgid "Tech"
 msgstr "Tehnoloogia"
 
-#: lib/phoenix_kit_entities/field_types.ex:453
+#: lib/phoenix_kit_entities/field_types.ex:457
 #: lib/phoenix_kit_entities/web/entity_form.ex:1773
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Tekst"
 
-#: lib/phoenix_kit_entities/field_types.ex:454
+#: lib/phoenix_kit_entities/field_types.ex:458
 #, elixir-autogen, elixir-format
 msgid "Text Area"
 msgstr "Tekstiala"
@@ -2139,12 +2139,12 @@ msgstr "Prügikast"
 msgid "Trashed"
 msgstr "Prügikastis"
 
-#: lib/phoenix_kit_entities/field_types.ex:416
+#: lib/phoenix_kit_entities/field_types.ex:420
 #, elixir-autogen, elixir-format
 msgid "True/false toggle"
 msgstr "Tõene/väär lüliti"
 
-#: lib/phoenix_kit_entities/field_types.ex:456
+#: lib/phoenix_kit_entities/field_types.ex:460
 #, elixir-autogen, elixir-format
 msgid "URL"
 msgstr "URL"
@@ -2521,7 +2521,7 @@ msgstr "%{key}: %{error}"
 msgid "Created %{date}"
 msgstr "Loodud %{date}"
 
-#: lib/phoenix_kit_entities/field_types.ex:464
+#: lib/phoenix_kit_entities/field_types.ex:469
 #, elixir-autogen, elixir-format
 msgid "File Upload"
 msgstr "Faili üleslaadimine"
@@ -2541,7 +2541,7 @@ msgstr "Viimane esitus: %{datetime}"
 msgid "Rate Limited: %{count}"
 msgstr "Kiiruspiirangus: %{count}"
 
-#: lib/phoenix_kit_entities/field_types.ex:467
+#: lib/phoenix_kit_entities/field_types.ex:472
 #, elixir-autogen, elixir-format
 msgid "Section Heading"
 msgstr "Jaotise pealkiri"
@@ -2614,22 +2614,22 @@ msgstr "Toetamata väljatüüp: %{type}"
 msgid "created_by_uuid must be present"
 msgstr "created_by_uuid peab olema määratud"
 
-#: lib/phoenix_kit_entities/field_types.ex:465
+#: lib/phoenix_kit_entities/field_types.ex:470
 #, elixir-autogen
 msgid "Image"
 msgstr "Pilt"
 
-#: lib/phoenix_kit_entities/field_types.ex:466
+#: lib/phoenix_kit_entities/field_types.ex:471
 #, elixir-autogen
 msgid "Video"
 msgstr "Video"
 
-#: lib/phoenix_kit_entities/field_types.ex:426
+#: lib/phoenix_kit_entities/field_types.ex:430
 #, elixir-autogen
 msgid "One image from the media library (stores a file reference)"
 msgstr "Üks pilt meediateegist (salvestab failiviite)"
 
-#: lib/phoenix_kit_entities/field_types.ex:429
+#: lib/phoenix_kit_entities/field_types.ex:433
 #, elixir-autogen
 msgid "One video from the media library (stores a file reference)"
 msgstr "Üks video meediateegist (salvestab failiviite)"
@@ -2762,12 +2762,12 @@ msgstr "Prügikastis"
 msgid "field '%{label}' %{message}"
 msgstr "väli '%{label}' %{message}"
 
-#: lib/phoenix_kit_entities/field_types.ex:434
+#: lib/phoenix_kit_entities/field_types.ex:438
 #, elixir-autogen, elixir-format
 msgid "Links to records of another entity"
 msgstr "Viitab teise üksuse kirjetele"
 
-#: lib/phoenix_kit_entities/field_types.ex:468
+#: lib/phoenix_kit_entities/field_types.ex:473
 #, elixir-autogen, elixir-format
 msgid "Relation"
 msgstr "Seos"
@@ -3157,3 +3157,13 @@ msgstr "Üksus „%{name}” arhiveeriti teises seansis."
 #, elixir-autogen, elixir-format
 msgid "Entity '%{name}' was unpublished in another session."
 msgstr "Üksuse „%{name}” avaldamine tühistati teises seansis."
+
+#: lib/phoenix_kit_entities/field_types.ex:463
+#, elixir-autogen, elixir-format
+msgid "Decimal"
+msgstr "Kümnendarv"
+
+#: lib/phoenix_kit_entities/field_types.ex:418
+#, elixir-autogen, elixir-format
+msgid "Exact decimal number — money, rates, anything that must not round"
+msgstr "Täpne kümnendarv — raha, määrad ja kõik, mida ei tohi ümardada"
