@@ -218,4 +218,41 @@ msgstr "Dezimalzahl"
 #: lib/phoenix_kit_entities/field_types.ex:417
 #, elixir-autogen, elixir-format
 msgid "Exact decimal number — money, rates, anything that must not round"
-msgstr "Exakte Dezimalzahl – Geldbeträge, Kurse und alles, was nicht gerundet werden darf"
+msgstr "Exakte Dezimalzahl – Geldbeträge, Steuersätze und alles, was nicht gerundet werden darf"
+
+#: lib/phoenix_kit_entities/relations.ex:705
+#, elixir-autogen, elixir-format
+msgid "In trash"
+msgstr "Im Papierkorb"
+
+#: lib/phoenix_kit_entities/web/data_navigator.ex:922
+#, elixir-autogen, elixir-format
+msgid "Trashed"
+msgstr "Im Papierkorb"
+
+#: lib/phoenix_kit_entities/web/data_navigator.ex:923
+#: lib/phoenix_kit_entities/web/data_navigator.ex:939
+#, elixir-autogen, elixir-format
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: lib/phoenix_kit_entities/web/data_navigator.ex:405
+#, elixir-autogen, elixir-format
+msgid "Status updated to %{status}"
+msgstr "Status geändert in %{status}"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:142
+#, elixir-autogen, elixir-format
+msgid "Failed to enable entities: %{reason}"
+msgstr "Entitäten konnten nicht aktiviert werden: %{reason}"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:167
+#, elixir-autogen, elixir-format
+msgid "Failed to disable entities: %{reason}"
+msgstr "Entitäten konnten nicht deaktiviert werden: %{reason}"
+
+#: lib/phoenix_kit_entities/errors.ex:144
+#: lib/phoenix_kit_entities/errors.ex:160
+#, elixir-autogen, elixir-format
+msgid "a record is not valid (%{errors})"
+msgstr "ein Datensatz ist ungültig (%{errors})"

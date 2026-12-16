@@ -19,6 +19,8 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
   use Phoenix.LiveView
   use Gettext, backend: PhoenixKitEntities.Gettext
 
+  alias PhoenixKit.Modules.Languages.DialectMapper
+  alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKit.Utils.Routes
   alias PhoenixKitEntities.EntityData
 
@@ -26,6 +28,7 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
 
   @impl true
   def mount(_params, session, socket) do
+    put_locale(session["locale"])
     entity_uuid = get_in(session, ["config", "entity_uuid"])
     entity = entity_uuid && safe(fn -> PhoenixKitEntities.get_entity(entity_uuid) end)
 
@@ -158,9 +161,18 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
   defp status_class("archived"), do: "badge-warning"
   defp status_class(_), do: "badge-ghost"
 
-  defp format_date(%DateTime{} = dt), do: Calendar.strftime(dt, "%b %-d, %Y")
-  defp format_date(%NaiveDateTime{} = dt), do: Calendar.strftime(dt, "%b %-d, %Y")
-  defp format_date(_), do: "—"
+  # The hub embeds this LiveView in its own process, which starts with no
+  # locale, and passes the page's language (a dialect or a base code) in the
+  # session. Only this module's backend is set: the static render runs in the
+  # host page's process.
+  defp put_locale(locale) when is_binary(locale) and locale != "" do
+    Gettext.put_locale(PhoenixKitEntities.Gettext, DialectMapper.extract_base(locale))
+  end
+
+  defp put_locale(_), do: nil
+
+  defp format_date(nil), do: "—"
+  defp format_date(date), do: UtilsDate.format_date_with_user_format(date)
 
   # An entities DB hiccup degrades the tab to its empty state — a
   # contributed extension tab must never crash the host project page.

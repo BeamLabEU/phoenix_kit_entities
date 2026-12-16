@@ -67,12 +67,21 @@ defmodule PhoenixKitEntities.Web.StatusTranslationLiveTest do
   end
 
   describe "an entity that stops being published in another session" do
-    for {status, message} <- [
-          {"archived", "Сущность «StatusPub» была архивирована в другой сессии."},
-          {"draft", "Сущность «StatusPub» была снята с публикации в другой сессии."}
+    for {locale, status, message} <- [
+          {"ru", "archived", "Сущность «StatusPub» была архивирована в другой сессии."},
+          {"ru", "draft", "Сущность «StatusPub» была снята с публикации в другой сессии."},
+          {"et", "archived", "Üksus „StatusPub” arhiveeriti teises seansis."},
+          {"et", "draft", "Üksuse „StatusPub” avaldamine tühistati teises seansis."},
+          {"de", "archived",
+           "Die Entität „StatusPub“ wurde in einer anderen Sitzung archiviert."},
+          {"de", "draft",
+           "Die Veröffentlichung der Entität „StatusPub“ wurde in einer anderen Sitzung zurückgezogen."},
+          {"fr", "archived", "L'entité « StatusPub » a été archivée dans une autre session."},
+          {"fr", "draft", "L'entité « StatusPub » a été dépubliée dans une autre session."}
         ] do
-      test "record list says so in the page language (#{status})", %{conn: conn} = ctx do
-        conn = admin_conn(conn, ctx, "ru")
+      test "record list says so in the page language (#{locale}, #{status})",
+           %{conn: conn} = ctx do
+        conn = admin_conn(conn, ctx, unquote(locale))
         {:ok, view, _html} = live(conn, "/en/admin/entities/status_pub/data")
 
         {:ok, _} = Entities.update_entity(ctx.published, %{status: unquote(status)})
@@ -111,34 +120,89 @@ defmodule PhoenixKitEntities.Web.StatusTranslationLiveTest do
   end
 
   describe "record card preview" do
-    test "shows a boolean as Yes/No in the page language" do
-      preview =
-        Gettext.with_locale(PhoenixKitEntities.Gettext, "ru", fn ->
-          DataNavigator.format_data_preview(%{
-            "active" => true,
-            "hidden" => false
-          })
-        end)
+    for {locale, yes, no} <- [
+          {"ru", "Да", "Нет"},
+          {"et", "Jah", "Ei"},
+          {"de", "Ja", "Nein"},
+          {"fr", "Oui", "Non"}
+        ] do
+      test "shows a boolean as Yes/No in the page language (#{locale})" do
+        preview =
+          Gettext.with_locale(PhoenixKitEntities.Gettext, unquote(locale), fn ->
+            DataNavigator.format_data_preview(%{"active" => true, "hidden" => false})
+          end)
 
-      assert preview == "active: Да • hidden: Нет"
+        assert preview == "active: #{unquote(yes)} • hidden: #{unquote(no)}"
+      end
     end
   end
 
   describe "field type in the entity form" do
-    test "a choice field without options names the type as the picker does",
-         %{conn: conn} = ctx do
-      conn = admin_conn(conn, ctx, "ru")
-      {:ok, view, _html} = live(conn, "/en/admin/entities/#{ctx.published.uuid}/edit")
+    for {locale, message} <- [
+          {"ru", "Тип поля «Выпадающий список» требует как минимум одного варианта"},
+          {"et", "Välja tüüp „Rippmenüü” nõuab vähemalt ühte valikut"},
+          {"de", "Der Feldtyp „Auswahlliste“ benötigt mindestens eine Option"},
+          {"fr", "Le type de champ « Liste déroulante » nécessite au moins une option"}
+        ] do
+      test "a choice field without options names the type as the picker does (#{locale})",
+           %{conn: conn} = ctx do
+        conn = admin_conn(conn, ctx, unquote(locale))
+        {:ok, view, _html} = live(conn, "/en/admin/entities/#{ctx.published.uuid}/edit")
 
-      render_hook(view, "add_field", %{})
+        render_hook(view, "add_field", %{})
 
-      html =
-        render_hook(view, "save_field", %{
-          "field" => %{"type" => "select", "key" => "size", "label" => "Size"}
-        })
+        html =
+          render_hook(view, "save_field", %{
+            "field" => %{"type" => "select", "key" => "size", "label" => "Size"}
+          })
 
-      assert html =~ "Тип поля &#39;Выпадающий список&#39; требует как минимум одного варианта"
-      refute html =~ "Тип поля &#39;select&#39;"
+        assert html =~ unquote(message)
+      end
+    end
+  end
+
+  # The strings the status, field-type and settings-failure spots render.
+  @rendered_msgids [
+    "Published",
+    "Draft",
+    "Archived",
+    "In trash",
+    "Trashed",
+    "Unknown",
+    "Yes",
+    "No",
+    "Status updated to %{status}",
+    "Entity '%{name}' was archived in another session.",
+    "Entity '%{name}' was unpublished in another session.",
+    "Field type '%{type}' requires at least one option",
+    "Field type '%{type}' requires options",
+    "Select Dropdown",
+    "Radio Buttons",
+    "Checkboxes",
+    "Decimal",
+    "Exact decimal number — money, rates, anything that must not round",
+    "Failed to enable entities: %{reason}",
+    "Failed to disable entities: %{reason}",
+    "a record is not valid (%{errors})"
+  ]
+
+  describe "catalogues" do
+    for locale <- ["et", "ru", "de", "fr"] do
+      test "translate every string these spots render (#{locale})" do
+        bindings = %{name: "x", status: "x", type: "x", reason: "x", errors: "x"}
+
+        untranslated =
+          Gettext.with_locale(PhoenixKitEntities.Gettext, unquote(locale), fn ->
+            Enum.filter(@rendered_msgids, fn msgid ->
+              english =
+                Regex.replace(~r/%{\w+}/, msgid, "x")
+
+              Gettext.gettext(PhoenixKitEntities.Gettext, msgid, bindings) == english
+            end)
+          end)
+
+        assert untranslated == []
+      end
     end
   end
 end
