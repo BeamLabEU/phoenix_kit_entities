@@ -35,7 +35,7 @@ msgid_plural "%{count} icons available"
 msgstr[0] "%{count} ikoon saadaval"
 msgstr[1] "%{count} ikooni saadaval"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:157
+#: lib/phoenix_kit_entities/web/project_data_live.ex:160
 #, elixir-autogen, elixir-format
 msgid "%{count} record"
 msgid_plural "%{count} records"
@@ -230,7 +230,7 @@ msgstr "Ekspordi andmekirjed automaatselt nende loomisel või uuendamisel"
 msgid "Automatically export entity schema when changes are saved"
 msgstr "Ekspordi üksuse skeem automaatselt muudatuste salvestamisel"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:138
+#: lib/phoenix_kit_entities/web/project_data_live.ex:141
 #, elixir-autogen, elixir-format
 msgid "Available entities:"
 msgstr "Saadaval olevad üksused:"
@@ -1452,7 +1452,7 @@ msgid "New Entity"
 msgstr "Uus üksus"
 
 #: lib/phoenix_kit_entities/web/data_form.ex:141
-#: lib/phoenix_kit_entities/web/project_data_live.ex:71
+#: lib/phoenix_kit_entities/web/project_data_live.ex:74
 #, elixir-autogen, elixir-format
 msgid "New record"
 msgstr "Uus kirje"
@@ -1509,7 +1509,7 @@ msgstr "Üksusi pole veel määratletud"
 msgid "No entities found to import"
 msgstr "Importimiseks ei leitud ühtegi üksust"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:130
+#: lib/phoenix_kit_entities/web/project_data_live.ex:133
 #, elixir-autogen, elixir-format
 msgid "No entity linked to this project yet."
 msgstr "Selle projektiga ei ole veel ühtegi üksust seotud."
@@ -1534,7 +1534,7 @@ msgstr "Avaldatud üksusi pole saadaval. Andmete loomiseks avalda kõigepealt ü
 msgid "No published entities available. Publish an entity first."
 msgstr "Avaldatud üksusi pole saadaval. Avalda kõigepealt üksus."
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:156
+#: lib/phoenix_kit_entities/web/project_data_live.ex:159
 #, elixir-autogen, elixir-format
 msgid "No records"
 msgstr "Kirjeid ei ole"
@@ -1549,7 +1549,7 @@ msgstr "Kirjeid ei ole"
 msgid "No records selected"
 msgstr "Ühtegi kirjet pole valitud"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:84
+#: lib/phoenix_kit_entities/web/project_data_live.ex:87
 #, elixir-autogen, elixir-format
 msgid "No records yet."
 msgstr "Kirjeid pole veel."
@@ -1596,7 +1596,7 @@ msgstr "Numbriline sisend (täisarv või kümnendmurd)"
 msgid "Only published can be used"
 msgstr "Kasutada saab ainult avaldatuid"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:77
+#: lib/phoenix_kit_entities/web/project_data_live.ex:80
 #, elixir-autogen, elixir-format
 msgid "Open in Entities"
 msgstr "Ava Üksustes"
@@ -1626,7 +1626,7 @@ msgstr "Muu"
 msgid "Parent"
 msgstr "Ülem"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:133
+#: lib/phoenix_kit_entities/web/project_data_live.ex:136
 #, elixir-autogen, elixir-format
 msgid "Paste an entity UUID into this tab's settings in the project's Modules & features panel."
 msgstr "Kleepige üksuse UUID selle vahekaardi seadetesse projekti paneelil „Moodulid ja funktsioonid“."
@@ -1925,7 +1925,7 @@ msgstr "Vali, millised väljad kaasata avalikule vormile. Valimata väljad on n�
 msgid "Show detailed error messages when security checks fail (for troubleshooting only)"
 msgstr "Näita üksikasjalikke veateateid, kui turvakontrollid ebaõnnestuvad (ainult tõrkeotsinguks)"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:120
+#: lib/phoenix_kit_entities/web/project_data_live.ex:123
 #, elixir-autogen, elixir-format
 msgid "Showing %{shown} of %{total} — the full list lives in the Entities admin."
 msgstr "Kuvatud %{shown} %{total}-st — täielik nimekiri asub Üksuste haldusliideses."
@@ -1977,7 +1977,7 @@ msgstr "Midagi läks valesti. Palun proovige uuesti."
 #: lib/phoenix_kit_entities/web/entities_settings.ex:1156
 #: lib/phoenix_kit_entities/web/entity_form.ex:1603
 #: lib/phoenix_kit_entities/web/entity_form.ex:2285
-#: lib/phoenix_kit_entities/web/project_data_live.ex:93
+#: lib/phoenix_kit_entities/web/project_data_live.ex:96
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr "Olek"
@@ -2113,7 +2113,7 @@ msgstr "Ajapõhine valideerimine"
 #: lib/phoenix_kit_entities/web/data_form.ex:2069
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1461
 #: lib/phoenix_kit_entities/web/entities_settings.ex:1158
-#: lib/phoenix_kit_entities/web/project_data_live.ex:92
+#: lib/phoenix_kit_entities/web/project_data_live.ex:95
 #, elixir-autogen, elixir-format
 msgid "Title"
 msgstr "Pealkiri"
@@ -2200,7 +2200,7 @@ msgid "Update data for the %{entity} entity"
 msgstr "Uuendage üksuse %{entity} andmeid"
 
 #: lib/phoenix_kit_entities/web/data_show.ex:318
-#: lib/phoenix_kit_entities/web/project_data_live.ex:94
+#: lib/phoenix_kit_entities/web/project_data_live.ex:97
 #, elixir-autogen, elixir-format
 msgid "Updated"
 msgstr "Uuendatud"

@@ -28,7 +28,10 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
 
   @impl true
   def mount(_params, session, socket) do
-    put_locale(session["locale"])
+    # The connected LiveView is a fresh process. The static render runs in the
+    # host page's process, which keeps whatever locale it has: never write there.
+    if connected?(socket), do: put_locale(session["locale"])
+
     entity_uuid = get_in(session, ["config", "entity_uuid"])
     entity = entity_uuid && safe(fn -> PhoenixKitEntities.get_entity(entity_uuid) end)
 
@@ -163,8 +166,7 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
 
   # The hub embeds this LiveView in its own process, which starts with no
   # locale, and passes the page's language (a dialect or a base code) in the
-  # session. The static render runs in the host page's process, which already
-  # has one and keeps it.
+  # session. A process that already has a locale keeps it.
   defp put_locale(locale) when is_binary(locale) and locale != "" do
     if process_locale?() do
       :ok

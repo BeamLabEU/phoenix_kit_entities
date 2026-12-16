@@ -183,6 +183,9 @@ defmodule PhoenixKitEntities.Web.StatusTranslationLiveTest do
     "Exact decimal number — money, rates, anything that must not round",
     "Failed to enable entities: %{reason}",
     "Failed to disable entities: %{reason}",
+    "Entities system enabled successfully",
+    "Entities system disabled successfully",
+    "Nothing was imported: %{reason}",
     "a record is not valid (%{errors})"
   ]
 

@@ -35,7 +35,7 @@ msgid_plural "%{count} icons available"
 msgstr[0] "%{count} icon available"
 msgstr[1] "%{count} icons available"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:157
+#: lib/phoenix_kit_entities/web/project_data_live.ex:160
 #, elixir-autogen, elixir-format
 msgid "%{count} record"
 msgid_plural "%{count} records"
@@ -230,7 +230,7 @@ msgstr "Automatically export data records when they are created or updated"
 msgid "Automatically export entity schema when changes are saved"
 msgstr "Automatically export entity schema when changes are saved"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:138
+#: lib/phoenix_kit_entities/web/project_data_live.ex:141
 #, elixir-autogen, elixir-format
 msgid "Available entities:"
 msgstr "Available entities:"
@@ -1452,7 +1452,7 @@ msgid "New Entity"
 msgstr "New Entity"
 
 #: lib/phoenix_kit_entities/web/data_form.ex:141
-#: lib/phoenix_kit_entities/web/project_data_live.ex:71
+#: lib/phoenix_kit_entities/web/project_data_live.ex:74
 #, elixir-autogen, elixir-format
 msgid "New record"
 msgstr "New record"
@@ -1509,7 +1509,7 @@ msgstr "No entities defined yet"
 msgid "No entities found to import"
 msgstr "No entities found to import"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:130
+#: lib/phoenix_kit_entities/web/project_data_live.ex:133
 #, elixir-autogen, elixir-format
 msgid "No entity linked to this project yet."
 msgstr "No entity linked to this project yet."
@@ -1534,7 +1534,7 @@ msgstr "No published entities available. Publish an entity first to create data.
 msgid "No published entities available. Publish an entity first."
 msgstr "No published entities available. Publish an entity first."
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:156
+#: lib/phoenix_kit_entities/web/project_data_live.ex:159
 #, elixir-autogen, elixir-format
 msgid "No records"
 msgstr "No records"
@@ -1549,7 +1549,7 @@ msgstr "No records"
 msgid "No records selected"
 msgstr "No records selected"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:84
+#: lib/phoenix_kit_entities/web/project_data_live.ex:87
 #, elixir-autogen, elixir-format
 msgid "No records yet."
 msgstr "No records yet."
@@ -1596,7 +1596,7 @@ msgstr "Numeric input (integer or decimal)"
 msgid "Only published can be used"
 msgstr "Only published can be used"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:77
+#: lib/phoenix_kit_entities/web/project_data_live.ex:80
 #, elixir-autogen, elixir-format
 msgid "Open in Entities"
 msgstr "Open in Entities"
@@ -1626,7 +1626,7 @@ msgstr "Other"
 msgid "Parent"
 msgstr "Parent"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:133
+#: lib/phoenix_kit_entities/web/project_data_live.ex:136
 #, elixir-autogen, elixir-format
 msgid "Paste an entity UUID into this tab's settings in the project's Modules & features panel."
 msgstr "Paste an entity UUID into this tab's settings in the project's Modules & features panel."
@@ -1925,7 +1925,7 @@ msgstr "Select which fields to include in the public form. Fields not selected w
 msgid "Show detailed error messages when security checks fail (for troubleshooting only)"
 msgstr "Show detailed error messages when security checks fail (for troubleshooting only)"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:120
+#: lib/phoenix_kit_entities/web/project_data_live.ex:123
 #, elixir-autogen, elixir-format
 msgid "Showing %{shown} of %{total} — the full list lives in the Entities admin."
 msgstr "Showing %{shown} of %{total} — the full list lives in the Entities admin."
@@ -1977,7 +1977,7 @@ msgstr "Something went wrong. Please try again."
 #: lib/phoenix_kit_entities/web/entities_settings.ex:1156
 #: lib/phoenix_kit_entities/web/entity_form.ex:1603
 #: lib/phoenix_kit_entities/web/entity_form.ex:2285
-#: lib/phoenix_kit_entities/web/project_data_live.ex:93
+#: lib/phoenix_kit_entities/web/project_data_live.ex:96
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr "Status"
@@ -2113,7 +2113,7 @@ msgstr "Time-based Validation"
 #: lib/phoenix_kit_entities/web/data_form.ex:2069
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1461
 #: lib/phoenix_kit_entities/web/entities_settings.ex:1158
-#: lib/phoenix_kit_entities/web/project_data_live.ex:92
+#: lib/phoenix_kit_entities/web/project_data_live.ex:95
 #, elixir-autogen, elixir-format
 msgid "Title"
 msgstr "Title"
@@ -2200,7 +2200,7 @@ msgid "Update data for the %{entity} entity"
 msgstr "Update data for the %{entity} entity"
 
 #: lib/phoenix_kit_entities/web/data_show.ex:318
-#: lib/phoenix_kit_entities/web/project_data_live.ex:94
+#: lib/phoenix_kit_entities/web/project_data_live.ex:97
 #, elixir-autogen, elixir-format
 msgid "Updated"
 msgstr "Updated"

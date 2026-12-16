@@ -239,7 +239,7 @@ msgstr "Unbekannt"
 #: lib/phoenix_kit_entities/web/data_navigator.ex:405
 #, elixir-autogen, elixir-format
 msgid "Status updated to %{status}"
-msgstr "Status geändert in %{status}"
+msgstr "Status auf %{status} geändert"
 
 #: lib/phoenix_kit_entities/web/entities_settings.ex:142
 #, elixir-autogen, elixir-format
@@ -256,3 +256,18 @@ msgstr "Entitäten konnten nicht deaktiviert werden: %{reason}"
 #, elixir-autogen, elixir-format
 msgid "a record is not valid (%{errors})"
 msgstr "ein Datensatz ist ungültig (%{errors})"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:133
+#, elixir-autogen, elixir-format
+msgid "Entities system enabled successfully"
+msgstr "Entitätensystem erfolgreich aktiviert"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:158
+#, elixir-autogen, elixir-format
+msgid "Entities system disabled successfully"
+msgstr "Entitätensystem erfolgreich deaktiviert"
+
+#: lib/phoenix_kit_entities/errors.ex:137
+#, elixir-autogen, elixir-format
+msgid "Nothing was imported: %{reason}"
+msgstr "Es wurde nichts importiert: %{reason}"

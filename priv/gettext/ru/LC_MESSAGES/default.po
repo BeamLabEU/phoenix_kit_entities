@@ -37,7 +37,7 @@ msgstr[0] "%{count} значок доступен"
 msgstr[1] "%{count} значка доступно"
 msgstr[2] "%{count} значков доступно"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:157
+#: lib/phoenix_kit_entities/web/project_data_live.ex:160
 #, elixir-autogen, elixir-format
 msgid "%{count} record"
 msgid_plural "%{count} records"
@@ -233,7 +233,7 @@ msgstr "Автоматически экспортировать записи д�
 msgid "Automatically export entity schema when changes are saved"
 msgstr "Автоматически экспортировать схему сущности при сохранении изменений"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:138
+#: lib/phoenix_kit_entities/web/project_data_live.ex:141
 #, elixir-autogen, elixir-format
 msgid "Available entities:"
 msgstr "Доступные сущности:"
@@ -1455,7 +1455,7 @@ msgid "New Entity"
 msgstr "Новая сущность"
 
 #: lib/phoenix_kit_entities/web/data_form.ex:141
-#: lib/phoenix_kit_entities/web/project_data_live.ex:71
+#: lib/phoenix_kit_entities/web/project_data_live.ex:74
 #, elixir-autogen, elixir-format
 msgid "New record"
 msgstr "Новая запись"
@@ -1512,7 +1512,7 @@ msgstr "Сущности ещё не определены"
 msgid "No entities found to import"
 msgstr "Не найдено сущностей для импорта"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:130
+#: lib/phoenix_kit_entities/web/project_data_live.ex:133
 #, elixir-autogen, elixir-format
 msgid "No entity linked to this project yet."
 msgstr "К этому проекту пока не привязана сущность."
@@ -1537,7 +1537,7 @@ msgstr "Нет доступных опубликованных сущносте�
 msgid "No published entities available. Publish an entity first."
 msgstr "Нет доступных опубликованных сущностей. Сначала опубликуйте сущность."
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:156
+#: lib/phoenix_kit_entities/web/project_data_live.ex:159
 #, elixir-autogen, elixir-format
 msgid "No records"
 msgstr "Нет записей"
@@ -1552,7 +1552,7 @@ msgstr "Нет записей"
 msgid "No records selected"
 msgstr "Записи не выбраны"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:84
+#: lib/phoenix_kit_entities/web/project_data_live.ex:87
 #, elixir-autogen, elixir-format
 msgid "No records yet."
 msgstr "Записей пока нет."
@@ -1599,7 +1599,7 @@ msgstr "Числовой ввод (целое число или десятичн
 msgid "Only published can be used"
 msgstr "Использовать можно только опубликованные"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:77
+#: lib/phoenix_kit_entities/web/project_data_live.ex:80
 #, elixir-autogen, elixir-format
 msgid "Open in Entities"
 msgstr "Открыть в «Сущностях»"
@@ -1629,7 +1629,7 @@ msgstr "Другое"
 msgid "Parent"
 msgstr "Родитель"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:133
+#: lib/phoenix_kit_entities/web/project_data_live.ex:136
 #, elixir-autogen, elixir-format
 msgid "Paste an entity UUID into this tab's settings in the project's Modules & features panel."
 msgstr "Вставьте UUID сущности в настройки этой вкладки на панели «Модули и функции» проекта."
@@ -1928,7 +1928,7 @@ msgstr "Выберите, какие поля включить в публичн
 msgid "Show detailed error messages when security checks fail (for troubleshooting only)"
 msgstr "Показывать подробные сообщения об ошибках при сбое проверок безопасности (только для отладки)"
 
-#: lib/phoenix_kit_entities/web/project_data_live.ex:120
+#: lib/phoenix_kit_entities/web/project_data_live.ex:123
 #, elixir-autogen, elixir-format
 msgid "Showing %{shown} of %{total} — the full list lives in the Entities admin."
 msgstr "Показано %{shown} из %{total} — полный список доступен в админке «Сущности»."
@@ -1980,7 +1980,7 @@ msgstr "Что-то пошло не так. Пожалуйста, попробу
 #: lib/phoenix_kit_entities/web/entities_settings.ex:1156
 #: lib/phoenix_kit_entities/web/entity_form.ex:1603
 #: lib/phoenix_kit_entities/web/entity_form.ex:2285
-#: lib/phoenix_kit_entities/web/project_data_live.ex:93
+#: lib/phoenix_kit_entities/web/project_data_live.ex:96
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr "Статус"
@@ -2116,7 +2116,7 @@ msgstr "Проверка по времени"
 #: lib/phoenix_kit_entities/web/data_form.ex:2069
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1461
 #: lib/phoenix_kit_entities/web/entities_settings.ex:1158
-#: lib/phoenix_kit_entities/web/project_data_live.ex:92
+#: lib/phoenix_kit_entities/web/project_data_live.ex:95
 #, elixir-autogen, elixir-format
 msgid "Title"
 msgstr "Заголовок"
@@ -2203,7 +2203,7 @@ msgid "Update data for the %{entity} entity"
 msgstr "Обновление данных для сущности «%{entity}»"
 
 #: lib/phoenix_kit_entities/web/data_show.ex:318
-#: lib/phoenix_kit_entities/web/project_data_live.ex:94
+#: lib/phoenix_kit_entities/web/project_data_live.ex:97
 #, elixir-autogen, elixir-format
 msgid "Updated"
 msgstr "Обновлён"

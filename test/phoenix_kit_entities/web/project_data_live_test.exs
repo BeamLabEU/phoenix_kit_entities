@@ -58,11 +58,26 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
   end
 
   # The static render runs in the host page's process (here, the test's).
-  test "leaves a process that already has a locale alone", %{conn: conn} = ctx do
-    Gettext.put_locale("et")
+  test "leaves a process with no locale without one", %{conn: conn} = ctx do
+    refute Process.get(Gettext)
+    refute Process.get(PhoenixKitEntities.Gettext)
 
-    {:ok, _view, _html} = live_isolated(conn, ProjectDataLive, session: ctx.session)
+    {:ok, _view, html} = live_isolated(conn, ProjectDataLive, session: ctx.session)
 
-    assert Gettext.get_locale(PhoenixKitEntities.Gettext) == "et"
+    assert html =~ "Опубликован"
+    assert Process.get(PhoenixKitEntities.Gettext) == nil
+  end
+
+  # A connected mount that finds a locale already set keeps it. Called directly,
+  # so the process can be given one first.
+  for {label, key} <- [{"the global key", Gettext}, {"core's backend", PhoenixKitWeb.Gettext}] do
+    test "a connected mount keeps a locale set on #{label}", ctx do
+      Process.put(unquote(key), "et")
+      socket = %Phoenix.LiveView.Socket{transport_pid: self()}
+
+      {:ok, _socket} = ProjectDataLive.mount(%{}, ctx.session, socket)
+
+      assert Process.get(PhoenixKitEntities.Gettext) == nil
+    end
   end
 end

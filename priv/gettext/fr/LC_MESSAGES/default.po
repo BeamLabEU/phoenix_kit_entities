@@ -256,3 +256,18 @@ msgstr "Impossible de désactiver les entités : %{reason}"
 #, elixir-autogen, elixir-format
 msgid "a record is not valid (%{errors})"
 msgstr "un enregistrement n'est pas valide (%{errors})"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:133
+#, elixir-autogen, elixir-format
+msgid "Entities system enabled successfully"
+msgstr "Système d'entités activé avec succès"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:158
+#, elixir-autogen, elixir-format
+msgid "Entities system disabled successfully"
+msgstr "Système d'entités désactivé avec succès"
+
+#: lib/phoenix_kit_entities/errors.ex:137
+#, elixir-autogen, elixir-format
+msgid "Nothing was imported: %{reason}"
+msgstr "Rien n'a été importé : %{reason}"
