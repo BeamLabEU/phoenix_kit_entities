@@ -11,17 +11,17 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100 != 11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10||n%100>=20) ? 1 : 2);\n"
 
-#: lib/phoenix_kit_entities/components/entity_form.ex
+#: lib/phoenix_kit_entities/components/entity_form.ex:165
 #, elixir-autogen, elixir-format
 msgid "Leave this field empty"
 msgstr "Оставьте это поле пустым"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:2572
 #, elixir-autogen, elixir-format
 msgid "These texts are for the selected language. Leave one empty to use the primary language's text."
 msgstr "Эти тексты относятся к выбранному языку. Оставьте поле пустым, чтобы использовать текст основного языка."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2209
+#: lib/phoenix_kit_entities/web/entity_form.ex:2360
 #, elixir-autogen, elixir-format
 msgid "%{count} Field Definition"
 msgid_plural "%{count} Field Definitions"
@@ -29,7 +29,7 @@ msgstr[0] "%{count} определение поля"
 msgstr[1] "%{count} определения поля"
 msgstr[2] "%{count} определений поля"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3492
+#: lib/phoenix_kit_entities/web/entity_form.ex:3879
 #, elixir-autogen, elixir-format
 msgid "%{count} icon available"
 msgid_plural "%{count} icons available"
@@ -45,32 +45,32 @@ msgstr[0] "%{count} запись"
 msgstr[1] "%{count} записи"
 msgstr[2] "%{count} записей"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:466
+#: lib/phoenix_kit_entities/web/data_navigator.ex:467
 #, elixir-autogen, elixir-format
 msgid "%{count} records archived"
 msgstr "%{count} записей архивировано"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:511
+#: lib/phoenix_kit_entities/web/data_navigator.ex:512
 #, elixir-autogen, elixir-format
 msgid "%{count} records moved to trash"
 msgstr "%{count} записей перемещено в корзину"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:593
+#: lib/phoenix_kit_entities/web/data_navigator.ex:594
 #, elixir-autogen, elixir-format
 msgid "%{count} records permanently deleted"
 msgstr "%{count} записей удалено навсегда"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:484
+#: lib/phoenix_kit_entities/web/data_navigator.ex:485
 #, elixir-autogen, elixir-format
 msgid "%{count} records restored"
 msgstr "%{count} записей восстановлено"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:529
+#: lib/phoenix_kit_entities/web/data_navigator.ex:530
 #, elixir-autogen, elixir-format
 msgid "%{count} records restored from trash"
 msgstr "%{count} записей восстановлено из корзины"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:579
+#: lib/phoenix_kit_entities/web/data_navigator.ex:580
 #, elixir-autogen, elixir-format
 msgid "%{count} records updated"
 msgstr "%{count} записей обновлено"
@@ -80,36 +80,36 @@ msgstr "%{count} записей обновлено"
 msgid "%{count} selected"
 msgstr "Выбрано: %{count}"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:983
+#: lib/phoenix_kit_entities/web/entities_settings.ex:989
 #, elixir-autogen, elixir-format
 msgid "%{defs} definitions, %{data} data records"
 msgstr "%{defs} определений, %{data} записей данных"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1021
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1032
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1027
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1038
 #, elixir-autogen, elixir-format
 msgid "%{new} new, %{identical} identical, %{conflicts} changed"
 msgstr "%{new} новых, %{identical} идентичных, %{conflicts} изменено"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3258
+#: lib/phoenix_kit_entities/web/entity_form.ex:3645
 #, elixir-autogen, elixir-format
 msgid "Accepted File Types"
 msgstr "Допустимые типы файлов"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1131
+#: lib/phoenix_kit_entities/form_builder.ex:1168
 #, elixir-autogen, elixir-format
 msgid "Accepted types:"
 msgstr "Допустимые типы:"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1153
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1159
 #, elixir-autogen, elixir-format
 msgid "Action"
 msgstr "Действие"
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1468
-#: lib/phoenix_kit_entities/web/entities.ex:354
-#: lib/phoenix_kit_entities/web/entities_settings.ex:845
-#: lib/phoenix_kit_entities/web/entity_form.ex:1565
+#: lib/phoenix_kit_entities/web/entities.ex:355
+#: lib/phoenix_kit_entities/web/entities_settings.ex:851
+#: lib/phoenix_kit_entities/web/entity_form.ex:1596
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Действия"
@@ -122,70 +122,70 @@ msgstr "Действия"
 msgid "Add"
 msgstr "Добавить"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2222
-#: lib/phoenix_kit_entities/web/entity_form.ex:3387
+#: lib/phoenix_kit_entities/web/entity_form.ex:2373
+#: lib/phoenix_kit_entities/web/entity_form.ex:3774
 #, elixir-autogen, elixir-format
 msgid "Add Field"
 msgstr "Добавить поле"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3096
+#: lib/phoenix_kit_entities/web/entity_form.ex:3457
 #, elixir-autogen, elixir-format
 msgid "Add New Field"
 msgstr "Добавить новое поле"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3325
+#: lib/phoenix_kit_entities/web/entity_form.ex:3712
 #, elixir-autogen, elixir-format
 msgid "Add Option"
 msgstr "Добавить вариант"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2242
+#: lib/phoenix_kit_entities/web/entity_form.ex:2393
 #, elixir-autogen, elixir-format
 msgid "Add Your First Field"
 msgstr "Добавить первое поле"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2624
+#: lib/phoenix_kit_entities/web/entity_form.ex:2860
 #, elixir-autogen, elixir-format
 msgid "Add a hidden field that bots typically fill out"
 msgstr "Добавить скрытое поле, которое обычно заполняют боты"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:141
+#: lib/phoenix_kit_entities/web/data_form.ex:142
 #, elixir-autogen, elixir-format
 msgid "Add data for the %{entity} entity"
 msgstr "Добавление данных для сущности «%{entity}»"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2234
+#: lib/phoenix_kit_entities/web/entity_form.ex:2385
 #, elixir-autogen, elixir-format
 msgid "Add fields to define what data this entity can store"
 msgstr "Добавьте поля, чтобы определить, какие данные может хранить эта сущность"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2513
+#: lib/phoenix_kit_entities/web/entity_form.ex:2749
 #, elixir-autogen, elixir-format
 msgid "Add fields to this entity first before configuring the public form."
 msgstr "Сначала добавьте поля к этой сущности, прежде чем настраивать публичную форму."
 
 #: lib/phoenix_kit_entities/field_types.ex:397
-#: lib/phoenix_kit_entities/web/entity_form.ex:1548
+#: lib/phoenix_kit_entities/web/entity_form.ex:1579
 #, elixir-autogen, elixir-format
 msgid "Advanced"
 msgstr "Расширенный"
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1161
-#: lib/phoenix_kit_entities/web/entity_form.ex:1562
+#: lib/phoenix_kit_entities/web/entity_form.ex:1593
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr "Все"
 
-#: lib/phoenix_kit_entities/web/entities.ex:284
+#: lib/phoenix_kit_entities/web/entities.ex:285
 #, elixir-autogen, elixir-format
 msgid "All Entities"
 msgstr "Все сущности"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2393
+#: lib/phoenix_kit_entities/web/entity_form.ex:2544
 #, elixir-autogen, elixir-format
 msgid "Allow this entity to be embedded as a form on public pages"
 msgstr "Разрешить встраивать эту сущность как форму на публичных страницах"
 
-#: lib/phoenix_kit_entities/errors.ex:88
+#: lib/phoenix_kit_entities/errors.ex:90
 #, elixir-autogen, elixir-format
 msgid "An unexpected error occurred."
 msgstr "Произошла непредвиденная ошибка."
@@ -193,42 +193,42 @@ msgstr "Произошла непредвиденная ошибка."
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1276
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1599
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1794
-#: lib/phoenix_kit_entities/web/entities.ex:270
+#: lib/phoenix_kit_entities/web/entities.ex:271
 #, elixir-autogen, elixir-format
 msgid "Archive"
 msgstr "Архивировать"
 
 #: lib/phoenix_kit_entities/relations.ex:704
-#: lib/phoenix_kit_entities/web/data_form.ex:2014
-#: lib/phoenix_kit_entities/web/data_form.ex:2165
-#: lib/phoenix_kit_entities/web/data_navigator.ex:923
+#: lib/phoenix_kit_entities/web/data_form.ex:2012
+#: lib/phoenix_kit_entities/web/data_form.ex:2163
+#: lib/phoenix_kit_entities/web/data_navigator.ex:921
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1181
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1329
 #, elixir-autogen, elixir-format
 msgid "Archived"
 msgstr "Архивирован"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2149
+#: lib/phoenix_kit_entities/web/entity_form.ex:2300
 #, elixir-autogen, elixir-format
 msgid "Archived (hidden)"
 msgstr "Архивирован (скрыт)"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:681
+#: lib/phoenix_kit_entities/web/entities_settings.ex:687
 #, elixir-autogen, elixir-format
 msgid "Are you sure you want to disable the entities system? This will make all entities and data inaccessible."
 msgstr "Вы уверены, что хотите отключить систему сущностей? Это сделает все сущности и данные недоступными."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2183
+#: lib/phoenix_kit_entities/web/entity_form.ex:2334
 #, elixir-autogen, elixir-format
 msgid "Automatic (by creation date)"
 msgstr "Автоматически (по дате создания)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3015
+#: lib/phoenix_kit_entities/web/entity_form.ex:3376
 #, elixir-autogen, elixir-format
 msgid "Automatically export data records when they are created or updated"
 msgstr "Автоматически экспортировать записи данных при создании или обновлении"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2991
+#: lib/phoenix_kit_entities/web/entity_form.ex:3352
 #, elixir-autogen, elixir-format
 msgid "Automatically export entity schema when changes are saved"
 msgstr "Автоматически экспортировать схему сущности при сохранении изменений"
@@ -238,123 +238,122 @@ msgstr "Автоматически экспортировать схему су�
 msgid "Available entities:"
 msgstr "Доступные сущности:"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2954
+#: lib/phoenix_kit_entities/web/entity_form.ex:3315
 #, elixir-autogen, elixir-format
 msgid "Backup Settings"
 msgstr "Настройки резервного копирования"
 
 #: lib/phoenix_kit_entities/field_types.ex:392
-#: lib/phoenix_kit_entities/web/entity_form.ex:1543
+#: lib/phoenix_kit_entities/web/entity_form.ex:1574
 #, elixir-autogen, elixir-format
 msgid "Basic"
 msgstr "Базовый"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1884
-#: lib/phoenix_kit_entities/web/data_form.ex:2065
+#: lib/phoenix_kit_entities/web/data_form.ex:1882
+#: lib/phoenix_kit_entities/web/data_form.ex:2063
 #, elixir-autogen, elixir-format
 msgid "Basic Information"
 msgstr "Основная информация"
 
 #: lib/phoenix_kit_entities/field_types.ex:394
 #: lib/phoenix_kit_entities/field_types.ex:459
-#: lib/phoenix_kit_entities/web/entity_form.ex:1545
+#: lib/phoenix_kit_entities/web/entity_form.ex:1576
 #, elixir-autogen, elixir-format
 msgid "Boolean"
 msgstr "Логическое значение"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1980
+#: lib/phoenix_kit_entities/web/entity_form.ex:2131
 #, elixir-autogen, elixir-format
 msgid "Brand"
 msgstr "Бренд"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2000
+#: lib/phoenix_kit_entities/web/entity_form.ex:2151
 #, elixir-autogen, elixir-format
 msgid "Brands"
 msgstr "Бренды"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2103
+#: lib/phoenix_kit_entities/web/entity_form.ex:2254
 #, elixir-autogen, elixir-format
 msgid "Browse icons"
 msgstr "Просмотреть иконки"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1569
+#: lib/phoenix_kit_entities/web/entity_form.ex:1600
 #, elixir-autogen, elixir-format
 msgid "Business"
 msgstr "Бизнес"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1076
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1171
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1082
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1177
 #, elixir-autogen, elixir-format
 msgid "CHANGED"
 msgstr "ИЗМЕНЕНО"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:2237
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1269
-#: lib/phoenix_kit_entities/web/entity_form.ex:2312
-#: lib/phoenix_kit_entities/web/entity_form.ex:3053
-#: lib/phoenix_kit_entities/web/entity_form.ex:3381
-#: lib/phoenix_kit_entities/web/entity_form.ex:3500
+#: lib/phoenix_kit_entities/web/data_form.ex:2235
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1275
+#: lib/phoenix_kit_entities/web/entity_form.ex:2463
+#: lib/phoenix_kit_entities/web/entity_form.ex:3414
+#: lib/phoenix_kit_entities/web/entity_form.ex:3768
+#: lib/phoenix_kit_entities/web/entity_form.ex:3887
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Отмена"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:556
+#: lib/phoenix_kit_entities/web/entity_form.ex:569
 #, elixir-autogen, elixir-format
 msgid "Cannot delete field - you are spectating"
 msgstr "Невозможно удалить поле — вы в режиме наблюдения"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:466
-#: lib/phoenix_kit_entities/web/entity_form.ex:485
-#: lib/phoenix_kit_entities/web/entity_form.ex:732
-#: lib/phoenix_kit_entities/web/entity_form.ex:802
-#: lib/phoenix_kit_entities/web/entity_form.ex:829
-#: lib/phoenix_kit_entities/web/entity_form.ex:853
-#: lib/phoenix_kit_entities/web/entity_form.ex:873
-#: lib/phoenix_kit_entities/web/entity_form.ex:901
-#: lib/phoenix_kit_entities/web/entity_form.ex:923
+#: lib/phoenix_kit_entities/web/entity_form.ex:475
+#: lib/phoenix_kit_entities/web/entity_form.ex:494
+#: lib/phoenix_kit_entities/web/entity_form.ex:745
+#: lib/phoenix_kit_entities/web/entity_form.ex:792
+#: lib/phoenix_kit_entities/web/entity_form.ex:821
+#: lib/phoenix_kit_entities/web/entity_form.ex:835
+#: lib/phoenix_kit_entities/web/entity_form.ex:855
+#: lib/phoenix_kit_entities/web/entity_form.ex:976
 #, elixir-autogen, elixir-format
 msgid "Cannot edit - you are spectating"
 msgstr "Невозможно редактировать — вы в режиме наблюдения"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:952
+#: lib/phoenix_kit_entities/web/entity_form.ex:975
 #, elixir-autogen, elixir-format
 msgid "Cannot export - you are spectating"
 msgstr "Невозможно экспортировать — вы в режиме наблюдения"
 
-#: lib/phoenix_kit_entities/errors.ex:99
+#: lib/phoenix_kit_entities/errors.ex:101
 #, elixir-autogen, elixir-format
 msgid "Cannot permanently delete: this record has child records. Reassign or delete its children first."
 msgstr "Невозможно удалить навсегда: у этой записи есть дочерние записи. Сначала переназначьте или удалите их."
 
-#: lib/phoenix_kit_entities/errors.ex:93
+#: lib/phoenix_kit_entities/errors.ex:95
 #, elixir-autogen, elixir-format
 msgid "Cannot permanently delete: this record is referenced by other tables in the parent application. Restore it or remove the references first."
 msgstr "Невозможно удалить навсегда: на эту запись ссылаются другие таблицы в родительском приложении. Сначала восстановите запись или удалите ссылки."
 
-#: lib/phoenix_kit_entities/errors.ex:83
+#: lib/phoenix_kit_entities/errors.ex:85
 #, elixir-autogen, elixir-format
 msgid "Cannot remove the primary language."
 msgstr "Невозможно удалить основной язык."
 
-#: lib/phoenix_kit_entities/web/data_form.ex:429
-#: lib/phoenix_kit_entities/web/entity_form.ex:337
+#: lib/phoenix_kit_entities/web/data_form.ex:430
+#: lib/phoenix_kit_entities/web/entity_form.ex:346
 #, elixir-autogen, elixir-format
 msgid "Cannot reset - you are spectating"
 msgstr "Невозможно сбросить — вы в режиме наблюдения"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:380
-#: lib/phoenix_kit_entities/web/entity_form.ex:302
+#: lib/phoenix_kit_entities/web/data_form.ex:381
+#: lib/phoenix_kit_entities/web/entity_form.ex:310
 #, elixir-autogen, elixir-format
 msgid "Cannot save - you are spectating"
 msgstr "Невозможно сохранить — вы в режиме наблюдения"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:531
+#: lib/phoenix_kit_entities/web/entity_form.ex:544
 #, elixir-autogen, elixir-format
 msgid "Cannot save field - you are spectating"
 msgstr "Невозможно сохранить поле — вы в режиме наблюдения"
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1070
-#: lib/phoenix_kit_entities/web/entities.ex:298
+#: lib/phoenix_kit_entities/web/entities.ex:299
 #, elixir-autogen, elixir-format
 msgid "Card view"
 msgstr "Вид карточками"
@@ -364,13 +363,13 @@ msgstr "Вид карточками"
 msgid "Change Status"
 msgstr "Изменить статус"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:424
-#: lib/phoenix_kit_entities/web/entity_form.ex:333
+#: lib/phoenix_kit_entities/web/data_form.ex:425
+#: lib/phoenix_kit_entities/web/entity_form.ex:342
 #, elixir-autogen, elixir-format
 msgid "Changes reset to last saved state"
 msgstr "Изменения сброшены до последнего сохранённого состояния"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2701
+#: lib/phoenix_kit_entities/web/entity_form.ex:2936
 #, elixir-autogen, elixir-format
 msgid "Check if submission happens too quickly (less than 3 seconds)"
 msgstr "Проверять, не отправлена ли форма слишком быстро (менее 3 секунд)"
@@ -386,13 +385,13 @@ msgid "Checkboxes"
 msgstr "Флажки"
 
 #: lib/phoenix_kit_entities/field_types.ex:396
-#: lib/phoenix_kit_entities/web/entity_form.ex:1547
+#: lib/phoenix_kit_entities/web/entity_form.ex:1578
 #, elixir-autogen, elixir-format
 msgid "Choice"
 msgstr "Выбор"
 
 #: lib/phoenix_kit_entities/components/field_input.ex:357
-#: lib/phoenix_kit_entities/form_builder.ex:1040
+#: lib/phoenix_kit_entities/form_builder.ex:1077
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1336
 #, elixir-autogen, elixir-format
 msgid "Clear"
@@ -408,71 +407,71 @@ msgstr "Очистить все фильтры"
 msgid "Clear Filters"
 msgstr "Очистить фильтры"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2113
+#: lib/phoenix_kit_entities/web/entity_form.ex:2264
 #, elixir-autogen, elixir-format
 msgid "Clear icon"
 msgstr "Очистить иконку"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2559
+#: lib/phoenix_kit_entities/web/entity_form.ex:2795
 #, elixir-autogen, elixir-format
 msgid "Collect Submission Metadata"
 msgstr "Собирать метаданные отправки"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3268
+#: lib/phoenix_kit_entities/web/entity_form.ex:3655
 #, elixir-autogen, elixir-format
 msgid "Comma-separated list of extensions (e.g., .pdf, .jpg, .png, .step, .dwg)"
 msgstr "Список расширений через запятую (например, .pdf, .jpg, .png, .step, .dwg)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1567
+#: lib/phoenix_kit_entities/web/entity_form.ex:1598
 #, elixir-autogen, elixir-format
 msgid "Communication"
 msgstr "Коммуникация"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2957
+#: lib/phoenix_kit_entities/web/entity_form.ex:3318
 #, elixir-autogen, elixir-format
 msgid "Configure automatic backup to file for this entity"
 msgstr "Настроить автоматическое резервное копирование в файл для этой сущности"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:52
+#: lib/phoenix_kit_entities/web/entities_settings.ex:56
 #, elixir-autogen, elixir-format
 msgid "Configure the entities system behavior and preferences"
 msgstr "Настройте поведение и параметры системы сущностей"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2304
+#: lib/phoenix_kit_entities/web/entity_form.ex:2455
 #, elixir-autogen, elixir-format
 msgid "Confirm?"
 msgstr "Подтвердить?"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1564
+#: lib/phoenix_kit_entities/web/entity_form.ex:1595
 #, elixir-autogen, elixir-format
 msgid "Content"
 msgstr "Контент"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1834
-#: lib/phoenix_kit_entities/web/data_form.ex:2256
+#: lib/phoenix_kit_entities/web/data_form.ex:1832
+#: lib/phoenix_kit_entities/web/data_form.ex:2254
 #, elixir-autogen, elixir-format
 msgid "Create %{entity}"
 msgstr "Создать %{entity}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1882
-#: lib/phoenix_kit_entities/web/entity_form.ex:3069
+#: lib/phoenix_kit_entities/web/entity_form.ex:2033
+#: lib/phoenix_kit_entities/web/entity_form.ex:3430
 #, elixir-autogen, elixir-format
 msgid "Create Entity"
 msgstr "Создать сущность"
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1360
-#: lib/phoenix_kit_entities/web/entities.ex:338
+#: lib/phoenix_kit_entities/web/entities.ex:339
 #, elixir-autogen, elixir-format
 msgid "Create Your First Entity"
 msgstr "Создайте свою первую сущность"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1894
-#: lib/phoenix_kit_entities/web/entity_form.ex:3081
+#: lib/phoenix_kit_entities/web/entity_form.ex:2045
+#: lib/phoenix_kit_entities/web/entity_form.ex:3442
 #, elixir-autogen, elixir-format
 msgid "Create and Return"
 msgstr "Создать и вернуться"
 
-#: lib/phoenix_kit_entities/web/entities.ex:38
+#: lib/phoenix_kit_entities/web/entities.ex:39
 #, elixir-autogen, elixir-format
 msgid "Create and manage custom content types with dynamic fields"
 msgstr "Создавайте и управляйте пользовательскими типами контента с динамическими полями"
@@ -484,18 +483,18 @@ msgstr "Создайте свою первую сущность, чтобы на
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1466
 #: lib/phoenix_kit_entities/web/data_show.ex:315
-#: lib/phoenix_kit_entities/web/entities.ex:352
+#: lib/phoenix_kit_entities/web/entities.ex:353
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr "Создан"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1088
+#: lib/phoenix_kit_entities/form_builder.ex:1125
 #, elixir-autogen, elixir-format
 msgid "Current files:"
 msgstr "Текущие файлы:"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1965
-#: lib/phoenix_kit_entities/web/data_form.ex:2215
+#: lib/phoenix_kit_entities/web/data_form.ex:1963
+#: lib/phoenix_kit_entities/web/data_form.ex:2213
 #, elixir-autogen, elixir-format
 msgid "Custom Fields"
 msgstr "Пользовательские поля"
@@ -505,46 +504,47 @@ msgstr "Пользовательские поля"
 msgid "Cycle status"
 msgstr "Переключить статус"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:49
-#: lib/phoenix_kit_entities/web/data_navigator.ex:88
+#: lib/phoenix_kit_entities/web/data_navigator.ex:50
+#: lib/phoenix_kit_entities/web/data_navigator.ex:89
 #, elixir-autogen, elixir-format
 msgid "Data Navigator"
 msgstr "Навигатор данных"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:709
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1029
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1124
+#: lib/phoenix_kit_entities/web/entities_settings.ex:715
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1035
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1130
 #, elixir-autogen, elixir-format
 msgid "Data Records"
 msgstr "Записи данных"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:267
+#: lib/phoenix_kit_entities/web/data_navigator.ex:268
 #, elixir-autogen, elixir-format
 msgid "Data record archived successfully"
 msgstr "Запись данных успешно архивирована"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1046
+#: lib/phoenix_kit_entities/web/data_form.ex:1047
 #, elixir-autogen, elixir-format
 msgid "Data record created successfully"
 msgstr "Запись данных успешно создана"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:289
+#: lib/phoenix_kit_entities/web/data_navigator.ex:290
 #, elixir-autogen, elixir-format
 msgid "Data record restored successfully"
 msgstr "Запись данных успешно восстановлена"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1040
+#: lib/phoenix_kit_entities/web/data_form.ex:1041
 #, elixir-autogen, elixir-format
 msgid "Data record saved successfully"
 msgstr "Запись данных успешно сохранена"
 
 #: lib/phoenix_kit_entities/field_types.ex:460
+#: lib/phoenix_kit_entities/web/entity_form.ex:1774
 #, elixir-autogen, elixir-format
 msgid "Date"
 msgstr "Дата"
 
 #: lib/phoenix_kit_entities/field_types.ex:395
-#: lib/phoenix_kit_entities/web/entity_form.ex:1546
+#: lib/phoenix_kit_entities/web/entity_form.ex:1577
 #, elixir-autogen, elixir-format
 msgid "Date & Time"
 msgstr "Дата и время"
@@ -554,39 +554,39 @@ msgstr "Дата и время"
 msgid "Date picker"
 msgstr "Выбор даты"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2584
+#: lib/phoenix_kit_entities/web/entity_form.ex:2820
 #, elixir-autogen, elixir-format
 msgid "Debug Mode"
 msgstr "Режим отладки"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2599
+#: lib/phoenix_kit_entities/web/entity_form.ex:2835
 #, elixir-autogen, elixir-format
 msgid "Debug mode is enabled. Detailed security errors will be shown to users. Disable this in production."
 msgstr "Режим отладки включён. Пользователям будут показаны подробные ошибки безопасности. Отключите это в продакшене."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3200
+#: lib/phoenix_kit_entities/web/entity_form.ex:3561
 #, elixir-autogen, elixir-format
 msgid "Default Value (Optional)"
 msgstr "Значение по умолчанию (необязательно)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:194
+#: lib/phoenix_kit_entities/web/entity_form.ex:196
 #, elixir-autogen, elixir-format
 msgid "Define your custom content type with dynamic fields"
 msgstr "Определите свой пользовательский тип контента с динамическими полями"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:873
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1064
+#: lib/phoenix_kit_entities/web/entities_settings.ex:879
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1070
 #, elixir-autogen, elixir-format
 msgid "Definition"
 msgstr "Определение"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:743
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1018
+#: lib/phoenix_kit_entities/web/entities_settings.ex:749
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1024
 #, elixir-autogen, elixir-format
 msgid "Definitions"
 msgstr "Определения"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2332
+#: lib/phoenix_kit_entities/web/entity_form.ex:2483
 #, elixir-autogen, elixir-format
 msgid "Delete field"
 msgstr "Удалить поле"
@@ -598,70 +598,70 @@ msgstr "Удалить поле"
 msgid "Delete forever"
 msgstr "Удалить навсегда"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2068
+#: lib/phoenix_kit_entities/web/entity_form.ex:2219
 #, elixir-autogen, elixir-format
 msgid "Describe what this entity represents..."
 msgstr "Опишите, что представляет эта сущность..."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2424
+#: lib/phoenix_kit_entities/web/entity_form.ex:2627
 #, elixir-autogen, elixir-format
 msgid "Describe what this form is for..."
 msgstr "Опишите, для чего предназначена эта форма..."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2067
+#: lib/phoenix_kit_entities/web/entity_form.ex:2218
 #, elixir-autogen, elixir-format
 msgid "Description (Optional)"
 msgstr "Описание (необязательно)"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:885
-#: lib/phoenix_kit_entities/web/entities_settings.ex:918
+#: lib/phoenix_kit_entities/web/entities_settings.ex:891
+#: lib/phoenix_kit_entities/web/entities_settings.ex:924
 #, elixir-autogen, elixir-format
 msgid "Disable"
 msgstr "Отключить"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:767
-#: lib/phoenix_kit_entities/web/entities_settings.ex:800
+#: lib/phoenix_kit_entities/web/entities_settings.ex:773
+#: lib/phoenix_kit_entities/web/entities_settings.ex:806
 #, elixir-autogen, elixir-format
 msgid "Disable All"
 msgstr "Отключить все"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:881
+#: lib/phoenix_kit_entities/web/entities_settings.ex:887
 #, elixir-autogen, elixir-format
 msgid "Disable Definition sync"
 msgstr "Отключить синхронизацию определений"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:914
+#: lib/phoenix_kit_entities/web/entities_settings.ex:920
 #, elixir-autogen, elixir-format
 msgid "Disable Records sync"
 msgstr "Отключить синхронизацию записей"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:686
+#: lib/phoenix_kit_entities/web/entities_settings.ex:692
 #, elixir-autogen, elixir-format
 msgid "Disable System"
 msgstr "Отключить систему"
 
-#: lib/phoenix_kit_entities/form_builder.ex:733
-#: lib/phoenix_kit_entities/web/entities_settings.ex:610
+#: lib/phoenix_kit_entities/form_builder.ex:770
+#: lib/phoenix_kit_entities/web/entities_settings.ex:616
 #, elixir-autogen, elixir-format
 msgid "Disabled"
 msgstr "Отключено"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:261
+#: lib/phoenix_kit_entities/web/entities_settings.ex:267
 #, elixir-autogen, elixir-format
 msgid "Disabled data sync for %{count} entities"
 msgstr "Синхронизация данных отключена для %{count} сущностей"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:233
+#: lib/phoenix_kit_entities/web/entities_settings.ex:239
 #, elixir-autogen, elixir-format
 msgid "Disabled definition sync for %{count} entities"
 msgstr "Синхронизация определений отключена для %{count} сущностей"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:679
+#: lib/phoenix_kit_entities/web/entities_settings.ex:685
 #, elixir-autogen, elixir-format
 msgid "Disabling…"
 msgstr "Отключение…"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3152
+#: lib/phoenix_kit_entities/web/entity_form.ex:3513
 #, elixir-autogen, elixir-format
 msgid "Display name for users"
 msgstr "Отображаемое имя для пользователей"
@@ -672,29 +672,29 @@ msgid "Display-only section heading (no data)"
 msgstr "Заголовок раздела только для отображения (без данных)"
 
 #: lib/phoenix_kit_entities/relations.ex:703
-#: lib/phoenix_kit_entities/web/data_form.ex:2002
-#: lib/phoenix_kit_entities/web/data_form.ex:2153
-#: lib/phoenix_kit_entities/web/data_navigator.ex:922
+#: lib/phoenix_kit_entities/web/data_form.ex:2000
+#: lib/phoenix_kit_entities/web/data_form.ex:2151
+#: lib/phoenix_kit_entities/web/data_navigator.ex:920
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1324
 #, elixir-autogen, elixir-format
 msgid "Draft"
 msgstr "Черновик"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2146
+#: lib/phoenix_kit_entities/web/entity_form.ex:2297
 #, elixir-autogen, elixir-format
 msgid "Draft (not visible)"
 msgstr "Черновик (не виден)"
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1174
-#: lib/phoenix_kit_entities/web/entities_settings.ex:717
+#: lib/phoenix_kit_entities/web/entities_settings.ex:723
 #, elixir-autogen, elixir-format
 msgid "Drafts"
 msgstr "Черновики"
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1489
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1634
-#: lib/phoenix_kit_entities/web/entities.ex:372
-#: lib/phoenix_kit_entities/web/entities.ex:481
+#: lib/phoenix_kit_entities/web/entities.ex:373
+#: lib/phoenix_kit_entities/web/entities.ex:482
 #, elixir-autogen, elixir-format
 msgid "Drag to reorder"
 msgstr "Перетащите для изменения порядка"
@@ -704,19 +704,19 @@ msgstr "Перетащите для изменения порядка"
 msgid "Dropdown selection (single choice)"
 msgstr "Выпадающий список (один вариант)"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1080
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1175
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1086
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1181
 #, elixir-autogen, elixir-format
 msgid "ERROR"
 msgstr "ОШИБКА"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:137
+#: lib/phoenix_kit_entities/web/data_form.ex:138
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1558
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1753
 #: lib/phoenix_kit_entities/web/data_show.ex:277
-#: lib/phoenix_kit_entities/web/entities.ex:449
-#: lib/phoenix_kit_entities/web/entities.ex:561
-#: lib/phoenix_kit_entities/web/entity_form.ex:62
+#: lib/phoenix_kit_entities/web/entities.ex:450
+#: lib/phoenix_kit_entities/web/entities.ex:562
+#: lib/phoenix_kit_entities/web/entity_form.ex:81
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Редактировать"
@@ -726,7 +726,7 @@ msgstr "Редактировать"
 msgid "Edit Entity"
 msgstr "Редактировать сущность"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3096
+#: lib/phoenix_kit_entities/web/entity_form.ex:3457
 #, elixir-autogen, elixir-format
 msgid "Edit Field"
 msgstr "Редактировать поле"
@@ -741,400 +741,393 @@ msgstr "Email"
 msgid "Email address with validation"
 msgstr "Email-адрес с проверкой"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2525
+#: lib/phoenix_kit_entities/web/entity_form.ex:2761
 #, elixir-autogen, elixir-format
 msgid "Embed this form:"
 msgstr "Встроить эту форму:"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:897
-#: lib/phoenix_kit_entities/web/entities_settings.ex:931
+#: lib/phoenix_kit_entities/web/entities_settings.ex:903
+#: lib/phoenix_kit_entities/web/entities_settings.ex:937
 #, elixir-autogen, elixir-format
 msgid "Enable"
 msgstr "Включить"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:757
-#: lib/phoenix_kit_entities/web/entities_settings.ex:790
+#: lib/phoenix_kit_entities/web/entities_settings.ex:763
+#: lib/phoenix_kit_entities/web/entities_settings.ex:796
 #, elixir-autogen, elixir-format
 msgid "Enable All"
 msgstr "Включить все"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:894
+#: lib/phoenix_kit_entities/web/entities_settings.ex:900
 #, elixir-autogen, elixir-format
 msgid "Enable Definition sync"
 msgstr "Включить синхронизацию определений"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2390
+#: lib/phoenix_kit_entities/web/entity_form.ex:2541
 #, elixir-autogen, elixir-format
 msgid "Enable Public Form"
 msgstr "Включить публичную форму"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:927
+#: lib/phoenix_kit_entities/web/entities_settings.ex:933
 #, elixir-autogen, elixir-format
 msgid "Enable Records sync"
 msgstr "Включить синхронизацию записей"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:694
+#: lib/phoenix_kit_entities/web/entities_settings.ex:700
 #, elixir-autogen, elixir-format
 msgid "Enable System"
 msgstr "Включить систему"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:939
+#: lib/phoenix_kit_entities/web/entities_settings.ex:945
 #, elixir-autogen, elixir-format
 msgid "Enable definition sync first"
 msgstr "Сначала включите синхронизацию определений"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:666
+#: lib/phoenix_kit_entities/web/entities_settings.ex:672
 #, elixir-autogen, elixir-format
 msgid "Enable or disable the entire entities module"
 msgstr "Включить или отключить весь модуль сущностей"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2372
+#: lib/phoenix_kit_entities/web/entity_form.ex:2523
 #, elixir-autogen, elixir-format
 msgid "Enable this entity to be used as an embeddable form on public pages"
 msgstr "Разрешить использовать эту сущность как встраиваемую форму на публичных страницах"
 
-#: lib/phoenix_kit_entities/form_builder.ex:733
-#: lib/phoenix_kit_entities/web/entities_settings.ex:610
+#: lib/phoenix_kit_entities/form_builder.ex:770
+#: lib/phoenix_kit_entities/web/entities_settings.ex:616
 #, elixir-autogen, elixir-format
 msgid "Enabled"
 msgstr "Включено"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:250
+#: lib/phoenix_kit_entities/web/entities_settings.ex:256
 #, elixir-autogen, elixir-format
 msgid "Enabled data sync for %{count} entities"
 msgstr "Синхронизация данных включена для %{count} сущностей"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:220
+#: lib/phoenix_kit_entities/web/entities_settings.ex:226
 #, elixir-autogen, elixir-format
 msgid "Enabled definition sync for %{count} entities"
 msgstr "Синхронизация определений включена для %{count} сущностей"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:692
+#: lib/phoenix_kit_entities/web/entities_settings.ex:698
 #, elixir-autogen, elixir-format
 msgid "Enabling…"
 msgstr "Включение…"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1902
-#: lib/phoenix_kit_entities/web/data_form.ex:2084
+#: lib/phoenix_kit_entities/web/data_form.ex:1900
+#: lib/phoenix_kit_entities/web/data_form.ex:2082
 #, elixir-autogen, elixir-format
 msgid "Enter a title for this record"
 msgstr "Введите заголовок для этой записи"
 
-#: lib/phoenix_kit_entities/form_builder.ex:820
-#: lib/phoenix_kit_entities/form_builder.ex:884
-#: lib/phoenix_kit_entities/form_builder.ex:948
+#: lib/phoenix_kit_entities/form_builder.ex:857
+#: lib/phoenix_kit_entities/form_builder.ex:921
+#: lib/phoenix_kit_entities/form_builder.ex:985
 #, elixir-autogen, elixir-format
 msgid "Enter custom value"
 msgstr "Введите своё значение"
 
-#: lib/phoenix_kit_entities/form_builder.ex:599
+#: lib/phoenix_kit_entities/form_builder.ex:636
 #, elixir-autogen, elixir-format
 msgid "Enter rich text content..."
 msgstr "Введите форматированный текст..."
 
-#: lib/phoenix_kit_entities.ex:1360
-#: lib/phoenix_kit_entities.ex:1490
-#: lib/phoenix_kit_entities.ex:1631
-#: lib/phoenix_kit_entities/web/data_form.ex:180
-#: lib/phoenix_kit_entities/web/data_navigator.ex:50
+#: lib/phoenix_kit_entities.ex:1427
+#: lib/phoenix_kit_entities.ex:1602
+#: lib/phoenix_kit_entities.ex:1743
+#: lib/phoenix_kit_entities/web/data_form.ex:181
+#: lib/phoenix_kit_entities/web/data_navigator.ex:51
 #: lib/phoenix_kit_entities/web/data_show.ex:56
-#: lib/phoenix_kit_entities/web/entities.ex:35
-#: lib/phoenix_kit_entities/web/entities_settings.ex:51
-#: lib/phoenix_kit_entities/web/entities_settings.ex:705
-#: lib/phoenix_kit_entities/web/entity_form.ex:195
+#: lib/phoenix_kit_entities/web/entities.ex:36
+#: lib/phoenix_kit_entities/web/entities_settings.ex:55
+#: lib/phoenix_kit_entities/web/entities_settings.ex:711
+#: lib/phoenix_kit_entities/web/entity_form.ex:197
 #, elixir-autogen, elixir-format
 msgid "Entities"
 msgstr "Сущности"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:664
+#: lib/phoenix_kit_entities/web/entities_settings.ex:670
 #, elixir-autogen, elixir-format
 msgid "Entities System"
 msgstr "Система сущностей"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:152
+#: lib/phoenix_kit_entities/web/entities_settings.ex:158
 #, elixir-autogen, elixir-format
 msgid "Entities system disabled successfully"
 msgstr "Система сущностей успешно отключена"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:127
+#: lib/phoenix_kit_entities/web/entities_settings.ex:133
 #, elixir-autogen, elixir-format
 msgid "Entities system enabled successfully"
 msgstr "Система сущностей успешно включена"
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1463
-#: lib/phoenix_kit_entities/web/entities.ex:349
-#: lib/phoenix_kit_entities/web/entities_settings.ex:842
+#: lib/phoenix_kit_entities/web/entities.ex:350
+#: lib/phoenix_kit_entities/web/entities_settings.ex:848
 #, elixir-autogen, elixir-format
 msgid "Entity"
 msgstr "Сущность"
 
-#: lib/phoenix_kit_entities/web/entities.ex:80
+#: lib/phoenix_kit_entities/web/entities.ex:81
 #, elixir-autogen, elixir-format
 msgid "Entity '%{name}' archived successfully"
 msgstr "Сущность «%{name}» успешно архивирована"
 
-#: lib/phoenix_kit_entities/web/entities.ex:105
+#: lib/phoenix_kit_entities/web/entities.ex:106
 #, elixir-autogen, elixir-format
 msgid "Entity '%{name}' restored successfully"
 msgstr "Сущность «%{name}» успешно восстановлена"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1197
-#: lib/phoenix_kit_entities/web/data_navigator.ex:693
-#: lib/phoenix_kit_entities/web/entity_form.ex:1253
-#, elixir-autogen, elixir-format
-msgid "Entity '%{name}' was %{status} in another session."
-msgstr "Сущность «%{name}» была %{status} в другой сессии."
-
-#: lib/phoenix_kit_entities/web/entity_form.ex:1902
+#: lib/phoenix_kit_entities/web/entity_form.ex:2053
 #, elixir-autogen, elixir-format
 msgid "Entity Information"
 msgstr "Информация о сущности"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1999
+#: lib/phoenix_kit_entities/web/entity_form.ex:2150
 #, elixir-autogen, elixir-format
 msgid "Entity Name (Plural)"
 msgstr "Название сущности (множественное число)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1979
+#: lib/phoenix_kit_entities/web/entity_form.ex:2130
 #, elixir-autogen, elixir-format
 msgid "Entity Name (Singular)"
 msgstr "Название сущности (единственное число)"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:2043
-#: lib/phoenix_kit_entities/web/data_form.ex:2194
+#: lib/phoenix_kit_entities/web/data_form.ex:2041
+#: lib/phoenix_kit_entities/web/data_form.ex:2192
 #, elixir-autogen, elixir-format
 msgid "Entity Type"
 msgstr "Тип сущности"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1104
-#: lib/phoenix_kit_entities/web/entity_form.ex:1138
+#: lib/phoenix_kit_entities/web/entity_form.ex:1132
+#: lib/phoenix_kit_entities/web/entity_form.ex:1166
 #, elixir-autogen, elixir-format
 msgid "Entity created successfully"
 msgstr "Сущность успешно создана"
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:66
-#: lib/phoenix_kit_entities/web/entities_settings.ex:177
-#: lib/phoenix_kit_entities/web/entities_settings.ex:191
-#: lib/phoenix_kit_entities/web/entities_settings.ex:201
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:82
+#: lib/phoenix_kit_entities/web/entities_settings.ex:183
+#: lib/phoenix_kit_entities/web/entities_settings.ex:197
+#: lib/phoenix_kit_entities/web/entities_settings.ex:207
 #, elixir-autogen, elixir-format
 msgid "Entity not found"
 msgstr "Сущность не найдена"
 
-#: lib/phoenix_kit_entities/errors.ex:85
+#: lib/phoenix_kit_entities/errors.ex:87
 #, elixir-autogen, elixir-format
 msgid "Entity not found."
 msgstr "Сущность не найдена."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1103
 #: lib/phoenix_kit_entities/web/entity_form.ex:1131
+#: lib/phoenix_kit_entities/web/entity_form.ex:1159
 #, elixir-autogen, elixir-format
 msgid "Entity saved successfully"
 msgstr "Сущность успешно сохранена"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1209
+#: lib/phoenix_kit_entities/web/data_form.ex:1207
 #, elixir-autogen, elixir-format
 msgid "Entity schema updated. Form revalidated."
 msgstr "Схема сущности обновлена. Форма перепроверена."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1263
+#: lib/phoenix_kit_entities/web/entity_form.ex:1289
 #, elixir-autogen, elixir-format
 msgid "Entity updated in another session."
 msgstr "Сущность была обновлена в другой сессии."
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1222
-#: lib/phoenix_kit_entities/web/data_navigator.ex:721
+#: lib/phoenix_kit_entities/web/data_form.ex:1220
+#: lib/phoenix_kit_entities/web/data_navigator.ex:719
 #: lib/phoenix_kit_entities/web/data_show.ex:141
 #, elixir-autogen, elixir-format
 msgid "Entity was deleted in another session."
 msgstr "Сущность была удалена в другой сессии."
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:817
+#: lib/phoenix_kit_entities/web/entities_settings.ex:823
 #, elixir-autogen, elixir-format
 msgid "Export All"
 msgstr "Экспортировать все"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2969
+#: lib/phoenix_kit_entities/web/entity_form.ex:3330
 #, elixir-autogen, elixir-format
 msgid "Export Now"
 msgstr "Экспортировать сейчас"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:975
+#: lib/phoenix_kit_entities/web/entities_settings.ex:981
 #, elixir-autogen, elixir-format
 msgid "Export Path"
 msgstr "Путь экспорта"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:480
+#: lib/phoenix_kit_entities/web/entities_settings.ex:486
 #, elixir-autogen, elixir-format
 msgid "Export complete. %{defs} definitions, %{data} records."
 msgstr "Экспорт завершён. %{defs} определений, %{data} записей."
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:400
-#: lib/phoenix_kit_entities/web/entity_form.ex:947
+#: lib/phoenix_kit_entities/web/entities_settings.ex:406
+#: lib/phoenix_kit_entities/web/entity_form.ex:959
 #, elixir-autogen, elixir-format
 msgid "Export failed"
 msgstr "Ошибка экспорта"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:953
-#: lib/phoenix_kit_entities/web/entities_settings.ex:956
+#: lib/phoenix_kit_entities/web/entities_settings.ex:959
+#: lib/phoenix_kit_entities/web/entities_settings.ex:962
 #, elixir-autogen, elixir-format
 msgid "Export now"
 msgstr "Экспортировать сейчас"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3028
+#: lib/phoenix_kit_entities/web/entity_form.ex:3389
 #, elixir-autogen, elixir-format
 msgid "Export path"
 msgstr "Путь экспорта"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:387
-#: lib/phoenix_kit_entities/web/entity_form.ex:934
+#: lib/phoenix_kit_entities/web/entities_settings.ex:393
+#: lib/phoenix_kit_entities/web/entity_form.ex:946
 #, elixir-autogen, elixir-format
 msgid "Exported %{name} (definition + records)"
 msgstr "Экспортировано: %{name} (определение + записи)"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:390
-#: lib/phoenix_kit_entities/web/entity_form.ex:937
+#: lib/phoenix_kit_entities/web/entities_settings.ex:396
+#: lib/phoenix_kit_entities/web/entity_form.ex:949
 #, elixir-autogen, elixir-format
 msgid "Exported %{name} (definition only)"
 msgstr "Экспортировано: %{name} (только определение)"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:981
+#: lib/phoenix_kit_entities/web/entities_settings.ex:987
 #, elixir-autogen, elixir-format
 msgid "Exported Files"
 msgstr "Экспортированные файлы"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:814
+#: lib/phoenix_kit_entities/web/entities_settings.ex:820
 #, elixir-autogen, elixir-format
 msgid "Exporting..."
 msgstr "Экспорт..."
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:809
-#: lib/phoenix_kit_entities/web/entity_form.ex:2965
+#: lib/phoenix_kit_entities/web/entities_settings.ex:815
+#: lib/phoenix_kit_entities/web/entity_form.ex:3326
 #, elixir-autogen, elixir-format
 msgid "Exporting…"
 msgstr "Экспорт…"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:272
+#: lib/phoenix_kit_entities/web/data_navigator.ex:273
 #, elixir-autogen, elixir-format
 msgid "Failed to archive data record"
 msgstr "Не удалось архивировать запись данных"
 
-#: lib/phoenix_kit_entities/web/entities.ex:86
+#: lib/phoenix_kit_entities/web/entities.ex:87
 #, elixir-autogen, elixir-format
 msgid "Failed to archive entity"
 msgstr "Не удалось архивировать сущность"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:371
+#: lib/phoenix_kit_entities/web/data_navigator.ex:372
 #, elixir-autogen, elixir-format
 msgid "Failed to delete record"
 msgstr "Не удалось удалить запись"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:161
+#: lib/phoenix_kit_entities/web/entities_settings.ex:167
 #, elixir-autogen, elixir-format
 msgid "Failed to disable entities: %{reason}"
 msgstr "Не удалось отключить сущности: %{reason}"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:136
+#: lib/phoenix_kit_entities/web/entities_settings.ex:142
 #, elixir-autogen, elixir-format
 msgid "Failed to enable entities: %{reason}"
 msgstr "Не удалось включить сущности: %{reason}"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:294
+#: lib/phoenix_kit_entities/web/data_navigator.ex:295
 #, elixir-autogen, elixir-format
 msgid "Failed to restore data record"
 msgstr "Не удалось восстановить запись данных"
 
-#: lib/phoenix_kit_entities/web/entities.ex:111
+#: lib/phoenix_kit_entities/web/entities.ex:112
 #, elixir-autogen, elixir-format
 msgid "Failed to restore entity"
 msgstr "Не удалось восстановить сущность"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:341
+#: lib/phoenix_kit_entities/web/data_navigator.ex:342
 #, elixir-autogen, elixir-format
 msgid "Failed to restore record"
 msgstr "Не удалось восстановить запись"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:446
-#: lib/phoenix_kit_entities/web/data_navigator.ex:640
-#: lib/phoenix_kit_entities/web/entities.ex:140
-#: lib/phoenix_kit_entities/web/entities.ex:157
+#: lib/phoenix_kit_entities/web/data_navigator.ex:447
+#: lib/phoenix_kit_entities/web/data_navigator.ex:641
+#: lib/phoenix_kit_entities/web/entities.ex:141
+#: lib/phoenix_kit_entities/web/entities.ex:158
 #, elixir-autogen, elixir-format
 msgid "Failed to save the new order"
 msgstr "Не удалось сохранить новый порядок"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:318
+#: lib/phoenix_kit_entities/web/data_navigator.ex:319
 #, elixir-autogen, elixir-format
 msgid "Failed to trash record"
 msgstr "Не удалось переместить запись в корзину"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:898
-#: lib/phoenix_kit_entities/web/entity_form.ex:920
+#: lib/phoenix_kit_entities/web/entity_form.ex:918
+#: lib/phoenix_kit_entities/web/entity_form.ex:936
 #, elixir-autogen, elixir-format
 msgid "Failed to update backup settings"
 msgstr "Не удалось обновить настройки резервного копирования"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:180
-#: lib/phoenix_kit_entities/web/entities_settings.ex:194
+#: lib/phoenix_kit_entities/web/entities_settings.ex:186
+#: lib/phoenix_kit_entities/web/entities_settings.ex:200
 #, elixir-autogen, elixir-format
 msgid "Failed to update mirror settings"
 msgstr "Не удалось обновить настройки зеркалирования"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:410
+#: lib/phoenix_kit_entities/web/data_navigator.ex:411
 #, elixir-autogen, elixir-format
 msgid "Failed to update status"
 msgstr "Не удалось обновить статус"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1129
+#: lib/phoenix_kit_entities/form_builder.ex:1166
 #, elixir-autogen, elixir-format
 msgid "Field Configuration:"
 msgstr "Настройка поля:"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3141
+#: lib/phoenix_kit_entities/web/entity_form.ex:3502
 #, elixir-autogen, elixir-format
 msgid "Field Label"
 msgstr "Подпись поля"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3146
+#: lib/phoenix_kit_entities/web/entity_form.ex:3507
 #, elixir-autogen, elixir-format
 msgid "Field Name"
 msgstr "Имя поля"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3116
+#: lib/phoenix_kit_entities/web/entity_form.ex:3477
 #, elixir-autogen, elixir-format
 msgid "Field Type"
 msgstr "Тип поля"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1475
+#: lib/phoenix_kit_entities/web/entity_form.ex:1506
 #, elixir-autogen, elixir-format
 msgid "Field key '%{key}' already exists. Please use a unique key."
 msgstr "Ключ поля '%{key}' уже существует. Используйте уникальный ключ."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1412
+#: lib/phoenix_kit_entities/web/entity_form.ex:1441
 #, elixir-autogen, elixir-format
 msgid "Field type '%{type}' requires at least one option"
 msgstr "Тип поля '%{type}' требует как минимум одного варианта"
 
-#: lib/phoenix_kit_entities/errors.ex:166
+#: lib/phoenix_kit_entities/errors.ex:168
 #, elixir-autogen, elixir-format
 msgid "Field type '%{type}' requires options"
 msgstr "Тип поля '%{type}' требует указания вариантов"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:678
-#: lib/phoenix_kit_entities/web/data_form.ex:1023
+#: lib/phoenix_kit_entities/web/data_form.ex:679
+#: lib/phoenix_kit_entities/web/data_form.ex:1024
 #, elixir-autogen, elixir-format
 msgid "Field validation errors: %{errors}"
 msgstr "Ошибки валидации полей: %{errors}"
 
-#: lib/phoenix_kit_entities/web/entities.ex:351
+#: lib/phoenix_kit_entities/web/entities.ex:352
 #, elixir-autogen, elixir-format
 msgid "Fields"
 msgstr "Поля"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3216
+#: lib/phoenix_kit_entities/web/entity_form.ex:3603
 #, elixir-autogen, elixir-format
 msgid "File Upload Settings"
 msgstr "Настройки загрузки файлов"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:858
+#: lib/phoenix_kit_entities/web/entities_settings.ex:864
 #, elixir-autogen, elixir-format
 msgid "File exists"
 msgstr "Файл уже существует"
@@ -1144,77 +1137,79 @@ msgstr "Файл уже существует"
 msgid "File upload field with configurable constraints"
 msgstr "Поле загрузки файла с настраиваемыми ограничениями"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1121
+#: lib/phoenix_kit_entities/form_builder.ex:1158
 #, elixir-autogen, elixir-format
 msgid "File upload in admin forms requires LiveView upload configuration"
 msgstr "Загрузка файлов в формах администратора требует настройки LiveView upload"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1124
+#: lib/phoenix_kit_entities/form_builder.ex:1161
 #, elixir-autogen, elixir-format
 msgid "File uploads work in public forms (contact forms, etc.)"
 msgstr "Загрузка файлов работает в публичных формах (формы обратной связи и т.д.)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2421
+#: lib/phoenix_kit_entities/web/entity_form.ex:2611
 #, elixir-autogen, elixir-format
 msgid "Form Description (Optional)"
 msgstr "Описание формы (необязательно)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2467
+#: lib/phoenix_kit_entities/web/entity_form.ex:2703
 #, elixir-autogen, elixir-format
 msgid "Form Fields"
 msgstr "Поля формы"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2852
+#: lib/phoenix_kit_entities/web/entity_form.ex:3183
 #, elixir-autogen, elixir-format
 msgid "Form Statistics"
 msgstr "Статистика формы"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2406
+#: lib/phoenix_kit_entities/web/entity_form.ex:2579
 #, elixir-autogen, elixir-format
 msgid "Form Title"
 msgstr "Заголовок формы"
 
-#: lib/phoenix_kit_entities/components/entity_form.ex:81
-#: lib/phoenix_kit_entities/components/entity_form.ex:88
+#: lib/phoenix_kit_entities/components/entity_form.ex:121
+#: lib/phoenix_kit_entities/components/entity_form.ex:128
 #, elixir-autogen, elixir-format
 msgid "Form configuration error."
 msgstr "Ошибка конфигурации формы."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:869
+#: lib/phoenix_kit_entities/web/entity_form.ex:851
 #, elixir-autogen, elixir-format
 msgid "Form statistics have been reset"
 msgstr "Статистика формы сброшена"
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:285
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:391
+#: lib/phoenix_kit_entities/web/entity_form.ex:2678
+#: lib/phoenix_kit_entities/web/entity_form.ex:2690
 #, elixir-autogen, elixir-format
 msgid "Form submitted successfully!"
 msgstr "Форма успешно отправлена!"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1563
+#: lib/phoenix_kit_entities/web/entity_form.ex:1594
 #, elixir-autogen, elixir-format
 msgid "General"
 msgstr "Общие"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1942
-#: lib/phoenix_kit_entities/web/data_form.ex:2105
-#: lib/phoenix_kit_entities/web/entity_form.ex:2041
-#: lib/phoenix_kit_entities/web/entity_form.ex:3165
+#: lib/phoenix_kit_entities/web/data_form.ex:1940
+#: lib/phoenix_kit_entities/web/data_form.ex:2103
+#: lib/phoenix_kit_entities/web/entity_form.ex:2192
+#: lib/phoenix_kit_entities/web/entity_form.ex:3526
 #, elixir-autogen, elixir-format
 msgid "Generate"
 msgstr "Сгенерировать"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2038
+#: lib/phoenix_kit_entities/web/entity_form.ex:2189
 #, elixir-autogen, elixir-format
 msgid "Generate from Entity Name"
 msgstr "Сгенерировать из названия сущности"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3163
+#: lib/phoenix_kit_entities/web/entity_form.ex:3524
 #, elixir-autogen, elixir-format
 msgid "Generate from Field Label"
 msgstr "Сгенерировать из подписи поля"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1939
-#: lib/phoenix_kit_entities/web/data_form.ex:2102
+#: lib/phoenix_kit_entities/web/data_form.ex:1937
+#: lib/phoenix_kit_entities/web/data_form.ex:2100
 #, elixir-autogen, elixir-format
 msgid "Generate from title"
 msgstr "Сгенерировать из заголовка"
@@ -1224,188 +1219,188 @@ msgstr "Сгенерировать из заголовка"
 msgid "Get started by adding your first data record."
 msgstr "Начните с добавления вашей первой записи данных."
 
-#: lib/phoenix_kit_entities/web/entities.ex:329
+#: lib/phoenix_kit_entities/web/entities.ex:330
 #, elixir-autogen, elixir-format
 msgid "Get started by creating your first custom content type. Think brands, products, team members, or any structured content you need."
 msgstr "Начните с создания первого пользовательского типа контента. Подумайте о брендах, товарах, участниках команды или любом другом структурированном контенте, который вам нужен."
 
-#: lib/phoenix_kit_entities/web/entities.ex:442
-#: lib/phoenix_kit_entities/web/entities.ex:554
+#: lib/phoenix_kit_entities/web/entities.ex:443
+#: lib/phoenix_kit_entities/web/entities.ex:555
 #, elixir-autogen, elixir-format
 msgid "Go to Data"
 msgstr "Перейти к данным"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2127
+#: lib/phoenix_kit_entities/web/entity_form.ex:2278
 #, elixir-autogen, elixir-format
 msgid "Heroicon name or click Browse"
 msgstr "Название Heroicon или нажмите «Обзор»"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2621
+#: lib/phoenix_kit_entities/web/entity_form.ex:2857
 #, elixir-autogen, elixir-format
 msgid "Honeypot Protection"
 msgstr "Защита Honeypot"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1072
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1167
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1078
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1173
 #, elixir-autogen, elixir-format
 msgid "IDENTICAL"
 msgstr "ИДЕНТИЧНО"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2088
+#: lib/phoenix_kit_entities/web/entity_form.ex:2239
 #, elixir-autogen, elixir-format
 msgid "Icon (Optional)"
 msgstr "Значок (необязательно)"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:831
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1227
+#: lib/phoenix_kit_entities/web/entities_settings.ex:837
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1233
 #, elixir-autogen, elixir-format
 msgid "Import"
 msgstr "Импорт"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1141
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1147
 #, elixir-autogen, elixir-format
 msgid "Import All"
 msgstr "Импортировать все"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1288
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1294
 #, elixir-autogen, elixir-format
 msgid "Import All Entities"
 msgstr "Импортировать все сущности"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1011
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1017
 #, elixir-autogen, elixir-format
 msgid "Import Entities"
 msgstr "Импортировать сущности"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1279
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1285
 #, elixir-autogen, elixir-format
 msgid "Import This Entity"
 msgstr "Импортировать эту сущность"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:551
+#: lib/phoenix_kit_entities/web/entities_settings.ex:557
 #, elixir-autogen, elixir-format
 msgid "Import complete. Definitions: %{dc} created, %{du} updated, %{ds} skipped. Data: %{rc} created, %{ru} updated, %{rs} skipped."
 msgstr "Импорт завершён. Определения: создано %{dc}, обновлено %{du}, пропущено %{ds}. Данные: создано %{rc}, обновлено %{ru}, пропущено %{rs}."
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1105
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1111
 #, elixir-autogen, elixir-format
 msgid "Import/Overwrite"
 msgstr "Импорт/Перезапись"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:828
+#: lib/phoenix_kit_entities/web/entities_settings.ex:834
 #, elixir-autogen, elixir-format
 msgid "Importing..."
 msgstr "Импорт..."
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1275
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1284
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1281
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1290
 #, elixir-autogen, elixir-format
 msgid "Importing…"
 msgstr "Импорт…"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1570
+#: lib/phoenix_kit_entities/web/entity_form.ex:1601
 #, elixir-autogen, elixir-format
 msgid "Interface"
 msgstr "Интерфейс"
 
-#: lib/phoenix_kit_entities/errors.ex:162
+#: lib/phoenix_kit_entities/errors.ex:164
 #, elixir-autogen, elixir-format
 msgid "Invalid field type: %{type}"
 msgstr "Недопустимый тип поля: %{type}"
 
-#: lib/phoenix_kit_entities/errors.ex:87
+#: lib/phoenix_kit_entities/errors.ex:89
 #, elixir-autogen, elixir-format
 msgid "Invalid format."
 msgstr "Неверный формат."
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:992
+#: lib/phoenix_kit_entities/web/entities_settings.ex:998
 #, elixir-autogen, elixir-format
 msgid "Last Export"
 msgstr "Последний экспорт"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1928
-#: lib/phoenix_kit_entities/web/data_form.ex:2135
+#: lib/phoenix_kit_entities/web/data_form.ex:1926
+#: lib/phoenix_kit_entities/web/data_form.ex:2133
 #, elixir-autogen, elixir-format
 msgid "Leave empty to auto-generate from title"
 msgstr "Оставьте пустым для автоматической генерации из заголовка"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1930
+#: lib/phoenix_kit_entities/web/data_form.ex:1928
 #, elixir-autogen, elixir-format
 msgid "Leave empty to use the primary language slug"
 msgstr "Оставьте пустым для использования slug основного языка"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2782
+#: lib/phoenix_kit_entities/web/entity_form.ex:3016
 #, elixir-autogen, elixir-format
 msgid "Limit submissions to 5 per minute per IP address"
 msgstr "Ограничивать отправку до 5 заявок в минуту с одного IP-адреса"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:844
+#: lib/phoenix_kit_entities/web/entities_settings.ex:850
 #, elixir-autogen, elixir-format
 msgid "Live Sync"
 msgstr "Синхронизация в реальном времени"
 
-#: lib/phoenix_kit_entities/web/entities.ex:286
+#: lib/phoenix_kit_entities/web/entities.ex:287
 #, elixir-autogen, elixir-format
 msgid "Manage custom content types and field definitions"
 msgstr "Управляйте пользовательскими типами контента и определениями полей"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2189
+#: lib/phoenix_kit_entities/web/entity_form.ex:2340
 #, elixir-autogen, elixir-format
 msgid "Manual (custom order)"
 msgstr "Вручную (произвольный порядок)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2195
+#: lib/phoenix_kit_entities/web/entity_form.ex:2346
 #, elixir-autogen, elixir-format
 msgid "Manual mode enables drag-and-drop reordering of records"
 msgstr "Ручной режим позволяет менять порядок записей перетаскиванием"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3241
+#: lib/phoenix_kit_entities/web/entity_form.ex:3628
 #, elixir-autogen, elixir-format
 msgid "Max File Size (MB)"
 msgstr "Максимальный размер файла (МБ)"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1134
+#: lib/phoenix_kit_entities/form_builder.ex:1171
 #, elixir-autogen, elixir-format
 msgid "Max files:"
 msgstr "Макс. файлов:"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3234
+#: lib/phoenix_kit_entities/web/entity_form.ex:3621
 #, elixir-autogen, elixir-format
 msgid "Max number of files users can upload (1-20)"
 msgstr "Максимальное количество файлов, которые может загрузить пользователь (1-20)"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1137
+#: lib/phoenix_kit_entities/form_builder.ex:1174
 #, elixir-autogen, elixir-format
 msgid "Max size:"
 msgstr "Макс. размер:"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3221
+#: lib/phoenix_kit_entities/web/entity_form.ex:3608
 #, elixir-autogen, elixir-format
 msgid "Maximum Files"
 msgstr "Максимум файлов"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3251
+#: lib/phoenix_kit_entities/web/entity_form.ex:3638
 #, elixir-autogen, elixir-format
 msgid "Maximum size per file in megabytes (1-100 MB)"
 msgstr "Максимальный размер одного файла в мегабайтах (1-100 МБ)"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1113
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1239
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1119
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1245
 #, elixir-autogen, elixir-format
 msgid "Merge"
 msgstr "Объединить"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:730
+#: lib/phoenix_kit_entities/web/entities_settings.ex:736
 #, elixir-autogen, elixir-format
 msgid "Mirror & Export"
 msgstr "Зеркалирование и экспорт"
 
-#: lib/phoenix_kit_entities/errors.ex:170
+#: lib/phoenix_kit_entities/errors.ex:172
 #, elixir-autogen, elixir-format
 msgid "Missing required keys: %{keys}"
 msgstr "Отсутствуют обязательные ключи: %{keys}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2269
+#: lib/phoenix_kit_entities/web/entity_form.ex:2420
 #, elixir-autogen, elixir-format
 msgid "Move down"
 msgstr "Переместить вниз"
@@ -1423,12 +1418,12 @@ msgstr "Переместить выбранные записи в корзину
 msgid "Move to trash"
 msgstr "Переместить в корзину"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2259
+#: lib/phoenix_kit_entities/web/entity_form.ex:2410
 #, elixir-autogen, elixir-format
 msgid "Move up"
 msgstr "Переместить вверх"
 
-#: lib/phoenix_kit_entities/errors.ex:84
+#: lib/phoenix_kit_entities/errors.ex:86
 #, elixir-autogen, elixir-format
 msgid "Multi-language support is not enabled."
 msgstr "Поддержка нескольких языков не включена."
@@ -1438,34 +1433,35 @@ msgstr "Поддержка нескольких языков не включен
 msgid "Multi-line text input"
 msgstr "Многострочное текстовое поле"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1068
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1163
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1074
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1169
 #, elixir-autogen, elixir-format
 msgid "NEW"
 msgstr "НОВОЕ"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1566
+#: lib/phoenix_kit_entities/web/entity_form.ex:1597
 #, elixir-autogen, elixir-format
 msgid "Navigation"
 msgstr "Навигация"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:997
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1003
 #, elixir-autogen, elixir-format
 msgid "Never"
 msgstr "Никогда"
 
-#: lib/phoenix_kit_entities/web/entities.ex:317
+#: lib/phoenix_kit_entities/web/entities.ex:318
 #, elixir-autogen, elixir-format
 msgid "New Entity"
 msgstr "Новая сущность"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:140
+#: lib/phoenix_kit_entities/web/data_form.ex:141
 #: lib/phoenix_kit_entities/web/project_data_live.ex:68
 #, elixir-autogen, elixir-format
 msgid "New record"
 msgstr "Новая запись"
 
 #: lib/phoenix_kit_entities/components/live_data_form.ex:1160
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1008
 #: lib/phoenix_kit_entities/web/data_show.ex:336
 #, elixir-autogen, elixir-format
 msgid "No"
@@ -1486,17 +1482,17 @@ msgstr "Пока нет записей данных"
 msgid "No Entities Created Yet"
 msgstr "Пока не создано ни одной сущности"
 
-#: lib/phoenix_kit_entities/web/entities.ex:327
+#: lib/phoenix_kit_entities/web/entities.ex:328
 #, elixir-autogen, elixir-format
 msgid "No Entities Yet"
 msgstr "Сущностей пока нет"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2231
+#: lib/phoenix_kit_entities/web/entity_form.ex:2382
 #, elixir-autogen, elixir-format
 msgid "No Fields Yet"
 msgstr "Полей пока нет"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1251
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1257
 #, elixir-autogen, elixir-format
 msgid "No data records"
 msgstr "Нет записей данных"
@@ -1506,12 +1502,12 @@ msgstr "Нет записей данных"
 msgid "No data records match your current filters. Try adjusting your search criteria or clearing the filters."
 msgstr "Ни одна запись данных не соответствует текущим фильтрам. Попробуйте изменить критерии поиска или очистить фильтры."
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:967
+#: lib/phoenix_kit_entities/web/entities_settings.ex:973
 #, elixir-autogen, elixir-format
 msgid "No entities defined yet"
 msgstr "Сущности ещё не определены"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1258
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1264
 #, elixir-autogen, elixir-format
 msgid "No entities found to import"
 msgstr "Не найдено сущностей для импорта"
@@ -1521,12 +1517,12 @@ msgstr "Не найдено сущностей для импорта"
 msgid "No entity linked to this project yet."
 msgstr "К этому проекту пока не привязана сущность."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3465
+#: lib/phoenix_kit_entities/web/entity_form.ex:3852
 #, elixir-autogen, elixir-format
 msgid "No icons found matching your search"
 msgstr "Значки, соответствующие запросу, не найдены"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3356
+#: lib/phoenix_kit_entities/web/entity_form.ex:3743
 #, elixir-autogen, elixir-format
 msgid "No options added yet. Click \"Add Option\" to get started."
 msgstr "Варианты пока не добавлены. Нажмите \"Добавить вариант\", чтобы начать."
@@ -1546,12 +1542,12 @@ msgstr "Нет доступных опубликованных сущносте�
 msgid "No records"
 msgstr "Нет записей"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:458
-#: lib/phoenix_kit_entities/web/data_navigator.ex:476
-#: lib/phoenix_kit_entities/web/data_navigator.ex:503
-#: lib/phoenix_kit_entities/web/data_navigator.ex:521
-#: lib/phoenix_kit_entities/web/data_navigator.ex:542
-#: lib/phoenix_kit_entities/web/data_navigator.ex:571
+#: lib/phoenix_kit_entities/web/data_navigator.ex:459
+#: lib/phoenix_kit_entities/web/data_navigator.ex:477
+#: lib/phoenix_kit_entities/web/data_navigator.ex:504
+#: lib/phoenix_kit_entities/web/data_navigator.ex:522
+#: lib/phoenix_kit_entities/web/data_navigator.ex:543
+#: lib/phoenix_kit_entities/web/data_navigator.ex:572
 #, elixir-autogen, elixir-format
 msgid "No records selected"
 msgstr "Записи не выбраны"
@@ -1561,33 +1557,34 @@ msgstr "Записи не выбраны"
 msgid "No records yet."
 msgstr "Записей пока нет."
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:276
-#: lib/phoenix_kit_entities/web/data_navigator.ex:298
-#: lib/phoenix_kit_entities/web/data_navigator.ex:321
-#: lib/phoenix_kit_entities/web/data_navigator.ex:344
-#: lib/phoenix_kit_entities/web/data_navigator.ex:374
-#: lib/phoenix_kit_entities/web/data_navigator.ex:414
-#: lib/phoenix_kit_entities/web/data_navigator.ex:429
-#: lib/phoenix_kit_entities/web/data_navigator.ex:469
-#: lib/phoenix_kit_entities/web/data_navigator.ex:487
-#: lib/phoenix_kit_entities/web/data_navigator.ex:514
-#: lib/phoenix_kit_entities/web/data_navigator.ex:532
-#: lib/phoenix_kit_entities/web/data_navigator.ex:539
-#: lib/phoenix_kit_entities/web/data_navigator.ex:582
-#: lib/phoenix_kit_entities/web/entities.ex:89
-#: lib/phoenix_kit_entities/web/entities.ex:114
-#: lib/phoenix_kit_entities/web/entities.ex:146
+#: lib/phoenix_kit_entities/web/data_navigator.ex:277
+#: lib/phoenix_kit_entities/web/data_navigator.ex:299
+#: lib/phoenix_kit_entities/web/data_navigator.ex:322
+#: lib/phoenix_kit_entities/web/data_navigator.ex:345
+#: lib/phoenix_kit_entities/web/data_navigator.ex:375
+#: lib/phoenix_kit_entities/web/data_navigator.ex:415
+#: lib/phoenix_kit_entities/web/data_navigator.ex:430
+#: lib/phoenix_kit_entities/web/data_navigator.ex:470
+#: lib/phoenix_kit_entities/web/data_navigator.ex:488
+#: lib/phoenix_kit_entities/web/data_navigator.ex:515
+#: lib/phoenix_kit_entities/web/data_navigator.ex:533
+#: lib/phoenix_kit_entities/web/data_navigator.ex:540
+#: lib/phoenix_kit_entities/web/data_navigator.ex:583
+#: lib/phoenix_kit_entities/web/entities.ex:90
+#: lib/phoenix_kit_entities/web/entities.ex:115
+#: lib/phoenix_kit_entities/web/entities.ex:147
 #, elixir-autogen, elixir-format
 msgid "Not authorized"
 msgstr "Нет доступа"
 
 #: lib/phoenix_kit_entities/field_types.ex:458
+#: lib/phoenix_kit_entities/web/entity_form.ex:1772
 #, elixir-autogen, elixir-format
 msgid "Number"
 msgstr "Число"
 
 #: lib/phoenix_kit_entities/field_types.ex:393
-#: lib/phoenix_kit_entities/web/entity_form.ex:1544
+#: lib/phoenix_kit_entities/web/entity_form.ex:1575
 #, elixir-autogen, elixir-format
 msgid "Numeric"
 msgstr "Числовой"
@@ -1597,7 +1594,7 @@ msgstr "Числовой"
 msgid "Numeric input (integer or decimal)"
 msgstr "Числовой ввод (целое число или десятичная дробь)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2164
+#: lib/phoenix_kit_entities/web/entity_form.ex:2315
 #, elixir-autogen, elixir-format
 msgid "Only published can be used"
 msgstr "Использовать можно только опубликованные"
@@ -1607,27 +1604,27 @@ msgstr "Использовать можно только опубликован�
 msgid "Open in Entities"
 msgstr "Открыть в «Сущностях»"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3340
+#: lib/phoenix_kit_entities/web/entity_form.ex:3727
 #, elixir-autogen, elixir-format
 msgid "Option value"
 msgstr "Значение варианта"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2350
-#: lib/phoenix_kit_entities/web/entity_form.ex:3319
+#: lib/phoenix_kit_entities/web/entity_form.ex:2501
+#: lib/phoenix_kit_entities/web/entity_form.ex:3706
 #, elixir-autogen, elixir-format
 msgid "Options"
 msgstr "Варианты"
 
 #: lib/phoenix_kit_entities/field_types.ex:571
-#: lib/phoenix_kit_entities/form_builder.ex:810
-#: lib/phoenix_kit_entities/form_builder.ex:879
-#: lib/phoenix_kit_entities/form_builder.ex:943
+#: lib/phoenix_kit_entities/form_builder.ex:847
+#: lib/phoenix_kit_entities/form_builder.ex:916
+#: lib/phoenix_kit_entities/form_builder.ex:980
 #, elixir-autogen, elixir-format
 msgid "Other"
 msgstr "Другое"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:2022
-#: lib/phoenix_kit_entities/web/data_form.ex:2173
+#: lib/phoenix_kit_entities/web/data_form.ex:2020
+#: lib/phoenix_kit_entities/web/data_form.ex:2171
 #, elixir-autogen, elixir-format
 msgid "Parent"
 msgstr "Родитель"
@@ -1642,58 +1639,58 @@ msgstr "Вставьте UUID сущности в настройки этой в
 msgid "Permanently delete the selected records? This cannot be undone, and will fail if any are still referenced by other tables."
 msgstr "Удалить выбранные записи навсегда? Это действие необратимо и завершится ошибкой, если на них всё ещё ссылаются другие таблицы."
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:833
+#: lib/phoenix_kit_entities/web/data_navigator.ex:831
 #, elixir-autogen, elixir-format
 msgid "Permanently delete this record? This cannot be undone, and will fail if it's still referenced by other tables."
 msgstr "Удалить эту запись навсегда? Это действие необратимо и завершится ошибкой, если на неё всё ещё ссылаются другие таблицы."
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:176
+#: lib/phoenix_kit_entities/web/data_navigator.ex:177
 #, elixir-autogen, elixir-format
 msgid "Please select an entity to view its data"
 msgstr "Выберите сущность, чтобы просмотреть её данные"
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:191
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:227
 #, elixir-autogen, elixir-format
 msgid "Please take your time filling out the form."
 msgstr "Пожалуйста, не торопитесь при заполнении формы."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2004
+#: lib/phoenix_kit_entities/web/entity_form.ex:2155
 #, elixir-autogen, elixir-format
 msgid "Plural form (e.g., \"Brands\")"
 msgstr "Форма множественного числа (например, \"Бренды\")"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:627
+#: lib/phoenix_kit_entities/web/data_navigator.ex:628
 #, elixir-autogen, elixir-format
 msgid "Positions saved, but sort mode could not be switched to manual — order may not survive a refresh."
 msgstr "Позиции сохранены, но не удалось переключить режим сортировки на ручной — порядок может не сохраниться после обновления страницы."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2369
+#: lib/phoenix_kit_entities/web/entity_form.ex:2520
 #, elixir-autogen, elixir-format
 msgid "Public Form Configuration"
 msgstr "Настройка публичной формы"
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:73
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:89
 #, elixir-autogen, elixir-format
 msgid "Public form is not enabled for this entity"
 msgstr "Публичная форма для этой сущности отключена"
 
 #: lib/phoenix_kit_entities/relations.ex:706
-#: lib/phoenix_kit_entities/web/data_form.ex:2008
-#: lib/phoenix_kit_entities/web/data_form.ex:2159
-#: lib/phoenix_kit_entities/web/data_navigator.ex:921
+#: lib/phoenix_kit_entities/web/data_form.ex:2006
+#: lib/phoenix_kit_entities/web/data_form.ex:2157
+#: lib/phoenix_kit_entities/web/data_navigator.ex:919
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1167
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1319
-#: lib/phoenix_kit_entities/web/entities_settings.ex:713
+#: lib/phoenix_kit_entities/web/entities_settings.ex:719
 #, elixir-autogen, elixir-format
 msgid "Published"
 msgstr "Опубликован"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2143
+#: lib/phoenix_kit_entities/web/entity_form.ex:2294
 #, elixir-autogen, elixir-format
 msgid "Published (active)"
 msgstr "Опубликован (активен)"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:702
+#: lib/phoenix_kit_entities/web/entities_settings.ex:708
 #, elixir-autogen, elixir-format
 msgid "Quick Stats"
 msgstr "Краткая статистика"
@@ -1708,110 +1705,112 @@ msgstr "Переключатели"
 msgid "Radio button group (single choice)"
 msgstr "Группа переключателей (один вариант)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2779
+#: lib/phoenix_kit_entities/web/entity_form.ex:3013
 #, elixir-autogen, elixir-format
 msgid "Rate Limiting"
 msgstr "Ограничение частоты"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2562
+#: lib/phoenix_kit_entities/web/entity_form.ex:2798
 #, elixir-autogen, elixir-format
 msgid "Record IP address, browser, device info, and referrer for each submission"
 msgstr "Записывать IP-адрес, браузер, информацию об устройстве и источник перехода для каждой заявки"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2172
+#: lib/phoenix_kit_entities/web/entity_form.ex:2323
 #, elixir-autogen, elixir-format
 msgid "Record Ordering"
 msgstr "Порядок записей"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1986
+#: lib/phoenix_kit_entities/web/data_form.ex:1984
 #, elixir-autogen, elixir-format
 msgid "Record Settings"
 msgstr "Настройки записи"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:315
+#: lib/phoenix_kit_entities/web/data_navigator.ex:316
 #, elixir-autogen, elixir-format
 msgid "Record is already in the trash"
 msgstr "Запись уже находится в корзине"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:338
+#: lib/phoenix_kit_entities/web/data_navigator.ex:339
 #, elixir-autogen, elixir-format
 msgid "Record is not in the trash"
 msgstr "Запись не находится в корзине"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:312
+#: lib/phoenix_kit_entities/web/data_navigator.ex:313
 #, elixir-autogen, elixir-format
 msgid "Record moved to trash. Restore from the trash view."
 msgstr "Запись перемещена в корзину. Восстановите её из вида «Корзина»."
 
-#: lib/phoenix_kit_entities/errors.ex:86
+#: lib/phoenix_kit_entities/errors.ex:88
 #, elixir-autogen, elixir-format
 msgid "Record not found."
 msgstr "Запись не найдена."
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:358
+#: lib/phoenix_kit_entities/web/data_navigator.ex:359
 #, elixir-autogen, elixir-format
 msgid "Record permanently deleted"
 msgstr "Запись удалена навсегда"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:335
+#: lib/phoenix_kit_entities/web/data_navigator.ex:336
 #, elixir-autogen, elixir-format
 msgid "Record restored from trash"
 msgstr "Запись восстановлена из корзины"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1154
+#: lib/phoenix_kit_entities/web/data_form.ex:1155
 #, elixir-autogen, elixir-format
 msgid "Record updated in another session. Showing latest changes."
 msgstr "Запись обновлена в другой сессии. Показаны последние изменения."
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:776
-#: lib/phoenix_kit_entities/web/entities_settings.ex:843
-#: lib/phoenix_kit_entities/web/entities_settings.ex:905
+#: lib/phoenix_kit_entities/web/entities_settings.ex:782
+#: lib/phoenix_kit_entities/web/entities_settings.ex:849
+#: lib/phoenix_kit_entities/web/entities_settings.ex:911
 #, elixir-autogen, elixir-format
 msgid "Records"
 msgstr "Записи"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2648
-#: lib/phoenix_kit_entities/web/entity_form.ex:2738
-#: lib/phoenix_kit_entities/web/entity_form.ex:2817
+#: lib/phoenix_kit_entities/web/entity_form.ex:1622
+#: lib/phoenix_kit_entities/web/entity_form.ex:2883
+#: lib/phoenix_kit_entities/web/entity_form.ex:2972
+#: lib/phoenix_kit_entities/web/entity_form.ex:3050
 #, elixir-autogen, elixir-format
 msgid "Reject silently (fake success)"
 msgstr "Отклонять без уведомления (имитация успеха)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2657
-#: lib/phoenix_kit_entities/web/entity_form.ex:2729
-#: lib/phoenix_kit_entities/web/entity_form.ex:2808
+#: lib/phoenix_kit_entities/web/entity_form.ex:1621
+#: lib/phoenix_kit_entities/web/entity_form.ex:2892
+#: lib/phoenix_kit_entities/web/entity_form.ex:2963
+#: lib/phoenix_kit_entities/web/entity_form.ex:3041
 #, elixir-autogen, elixir-format
 msgid "Reject with error message"
 msgstr "Отклонять с сообщением об ошибке"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2880
+#: lib/phoenix_kit_entities/web/entity_form.ex:3211
 #, elixir-autogen, elixir-format
 msgid "Rejected"
 msgstr "Отклонено"
 
-#: lib/phoenix_kit_entities/errors.ex:104
-#: lib/phoenix_kit_entities/web/entity_form.ex:1415
+#: lib/phoenix_kit_entities/errors.ex:106
+#: lib/phoenix_kit_entities/web/entity_form.ex:1446
 #, elixir-autogen, elixir-format
 msgid "Relation field requires a target entity"
 msgstr "Для поля связи требуется целевая сущность"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2287
+#: lib/phoenix_kit_entities/web/entity_form.ex:2438
 #, elixir-autogen, elixir-format
 msgid "Required"
 msgstr "Обязательное"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3188
+#: lib/phoenix_kit_entities/web/entity_form.ex:3549
 #, elixir-autogen, elixir-format
 msgid "Required Field"
 msgstr "Обязательное поле"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:2242
-#: lib/phoenix_kit_entities/web/entity_form.ex:3058
+#: lib/phoenix_kit_entities/web/data_form.ex:2240
+#: lib/phoenix_kit_entities/web/entity_form.ex:3419
 #, elixir-autogen, elixir-format
 msgid "Reset Changes"
 msgstr "Сбросить изменения"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2937
+#: lib/phoenix_kit_entities/web/entity_form.ex:3298
 #, elixir-autogen, elixir-format
 msgid "Reset Statistics"
 msgstr "Сбросить статистику"
@@ -1820,7 +1819,7 @@ msgstr "Сбросить статистику"
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1284
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1584
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1779
-#: lib/phoenix_kit_entities/web/entities.ex:262
+#: lib/phoenix_kit_entities/web/entities.ex:263
 #, elixir-autogen, elixir-format
 msgid "Restore"
 msgstr "Восстановить"
@@ -1836,37 +1835,39 @@ msgstr "Восстановить из корзины"
 msgid "Rich Text Editor"
 msgstr "Редактор форматированного текста"
 
-#: lib/phoenix_kit_entities/form_builder.ex:624
+#: lib/phoenix_kit_entities/form_builder.ex:661
 #, elixir-autogen, elixir-format
 msgid "Rich text editor (HTML supported)"
 msgstr "Редактор форматированного текста (поддерживается HTML)"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2675
-#: lib/phoenix_kit_entities/web/entity_form.ex:2756
-#: lib/phoenix_kit_entities/web/entity_form.ex:2835
+#: lib/phoenix_kit_entities/web/entity_form.ex:1624
+#: lib/phoenix_kit_entities/web/entity_form.ex:2910
+#: lib/phoenix_kit_entities/web/entity_form.ex:2990
+#: lib/phoenix_kit_entities/web/entity_form.ex:3068
 #, elixir-autogen, elixir-format
 msgid "Save and log warning"
 msgstr "Сохранять и записывать предупреждение в журнал"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2666
-#: lib/phoenix_kit_entities/web/entity_form.ex:2747
-#: lib/phoenix_kit_entities/web/entity_form.ex:2826
+#: lib/phoenix_kit_entities/web/entity_form.ex:1623
+#: lib/phoenix_kit_entities/web/entity_form.ex:2901
+#: lib/phoenix_kit_entities/web/entity_form.ex:2981
+#: lib/phoenix_kit_entities/web/entity_form.ex:3059
 #, elixir-autogen, elixir-format
 msgid "Save but mark as suspicious"
 msgstr "Сохранять, но помечать как подозрительное"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3039
+#: lib/phoenix_kit_entities/web/entity_form.ex:3400
 #, elixir-autogen, elixir-format
 msgid "Save the entity first to configure backup settings."
 msgstr "Сначала сохраните сущность, чтобы настроить параметры резервного копирования."
 
 #: lib/phoenix_kit_entities/components/live_data_form.ex:970
-#: lib/phoenix_kit_entities/web/data_form.ex:1829
-#: lib/phoenix_kit_entities/web/data_form.ex:2250
-#: lib/phoenix_kit_entities/web/entity_form.ex:1880
-#: lib/phoenix_kit_entities/web/entity_form.ex:1890
-#: lib/phoenix_kit_entities/web/entity_form.ex:3067
-#: lib/phoenix_kit_entities/web/entity_form.ex:3077
+#: lib/phoenix_kit_entities/web/data_form.ex:1827
+#: lib/phoenix_kit_entities/web/data_form.ex:2248
+#: lib/phoenix_kit_entities/web/entity_form.ex:2031
+#: lib/phoenix_kit_entities/web/entity_form.ex:2041
+#: lib/phoenix_kit_entities/web/entity_form.ex:3428
+#: lib/phoenix_kit_entities/web/entity_form.ex:3438
 #, elixir-autogen, elixir-format
 msgid "Saving…"
 msgstr "Сохранение…"
@@ -1876,17 +1877,17 @@ msgstr "Сохранение…"
 msgid "Search by title or slug..."
 msgstr "Поиск по названию или slug..."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3429
+#: lib/phoenix_kit_entities/web/entity_form.ex:3816
 #, elixir-autogen, elixir-format
 msgid "Search icons..."
 msgstr "Поиск значков…"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2539
+#: lib/phoenix_kit_entities/web/entity_form.ex:2775
 #, elixir-autogen, elixir-format
 msgid "Security"
 msgstr "Безопасность"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2891
+#: lib/phoenix_kit_entities/web/entity_form.ex:3222
 #, elixir-autogen, elixir-format
 msgid "Security Triggers"
 msgstr "Триггеры безопасности"
@@ -1907,22 +1908,22 @@ msgstr "Выберите тип сущности"
 msgid "Select all"
 msgstr "Выбрать все"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3405
+#: lib/phoenix_kit_entities/web/entity_form.ex:3792
 #, elixir-autogen, elixir-format
 msgid "Select an Icon"
 msgstr "Выберите значок"
 
-#: lib/phoenix_kit_entities/form_builder.ex:798
+#: lib/phoenix_kit_entities/form_builder.ex:835
 #, elixir-autogen, elixir-format
 msgid "Select an option..."
 msgstr "Выберите вариант..."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2469
+#: lib/phoenix_kit_entities/web/entity_form.ex:2705
 #, elixir-autogen, elixir-format
 msgid "Select which fields to include in the public form. Fields not selected will only be visible in the admin data viewer."
 msgstr "Выберите, какие поля включить в публичную форму. Невыбранные поля будут видны только в средстве просмотра данных админ-панели."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2587
+#: lib/phoenix_kit_entities/web/entity_form.ex:2823
 #, elixir-autogen, elixir-format
 msgid "Show detailed error messages when security checks fail (for troubleshooting only)"
 msgstr "Показывать подробные сообщения об ошибках при сбое проверок безопасности (только для отладки)"
@@ -1937,118 +1938,119 @@ msgstr "Показано %{shown} из %{total} — полный список д
 msgid "Single-line text input"
 msgstr "Однострочное текстовое поле"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1984
+#: lib/phoenix_kit_entities/web/entity_form.ex:2135
 #, elixir-autogen, elixir-format
 msgid "Singular form (e.g., \"Brand\")"
 msgstr "Форма единственного числа (например, \"Бренд\")"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1096
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1215
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1102
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1221
 #, elixir-autogen, elixir-format
 msgid "Skip"
 msgstr "Пропустить"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1133
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1139
 #, elixir-autogen, elixir-format
 msgid "Skip All"
 msgstr "Пропустить все"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1151
-#: lib/phoenix_kit_entities/web/entity_form.ex:2020
-#: lib/phoenix_kit_entities/web/entity_form.ex:3158
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1157
+#: lib/phoenix_kit_entities/web/entity_form.ex:2171
+#: lib/phoenix_kit_entities/web/entity_form.ex:3519
 #, elixir-autogen, elixir-format
 msgid "Slug"
 msgstr "Slug"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1919
-#: lib/phoenix_kit_entities/web/data_form.ex:2096
+#: lib/phoenix_kit_entities/web/data_form.ex:1917
+#: lib/phoenix_kit_entities/web/data_form.ex:2094
 #, elixir-autogen, elixir-format
 msgid "Slug (URL-friendly identifier)"
 msgstr "Slug (понятный для URL идентификатор)"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:393
-#: lib/phoenix_kit_entities/web/entity_form.ex:1081
+#: lib/phoenix_kit_entities/web/data_form.ex:394
+#: lib/phoenix_kit_entities/web/entity_form.ex:1109
 #, elixir-autogen, elixir-format
 msgid "Something went wrong. Please try again."
 msgstr "Что-то пошло не так. Пожалуйста, попробуйте снова."
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1992
-#: lib/phoenix_kit_entities/web/data_form.ex:2143
+#: lib/phoenix_kit_entities/web/data_form.ex:1990
+#: lib/phoenix_kit_entities/web/data_form.ex:2141
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1465
-#: lib/phoenix_kit_entities/web/entities.ex:350
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1150
-#: lib/phoenix_kit_entities/web/entity_form.ex:1572
-#: lib/phoenix_kit_entities/web/entity_form.ex:2134
+#: lib/phoenix_kit_entities/web/entities.ex:351
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1156
+#: lib/phoenix_kit_entities/web/entity_form.ex:1603
+#: lib/phoenix_kit_entities/web/entity_form.ex:2285
 #: lib/phoenix_kit_entities/web/project_data_live.ex:90
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr "Статус"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:404
+#: lib/phoenix_kit_entities/web/data_navigator.ex:405
 #, elixir-autogen, elixir-format
 msgid "Status updated to %{status}"
 msgstr "Статус изменён на %{status}"
 
-#: lib/phoenix_kit_entities/components/entity_form.ex:40
-#: lib/phoenix_kit_entities/components/entity_form.ex:44
-#: lib/phoenix_kit_entities/web/entity_form.ex:2440
-#: lib/phoenix_kit_entities/web/entity_form.ex:2442
+#: lib/phoenix_kit_entities/components/entity_form.ex:77
+#: lib/phoenix_kit_entities/components/entity_form.ex:82
+#: lib/phoenix_kit_entities/web/entity_form.ex:2647
+#: lib/phoenix_kit_entities/web/entity_form.ex:2660
 #, elixir-autogen, elixir-format
 msgid "Submit"
 msgstr "Отправить"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2435
+#: lib/phoenix_kit_entities/web/entity_form.ex:2639
 #, elixir-autogen, elixir-format
 msgid "Submit Button Text"
 msgstr "Текст кнопки отправки"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2452
+#: lib/phoenix_kit_entities/web/entity_form.ex:2671
 #, elixir-autogen, elixir-format
 msgid "Success Message"
 msgstr "Сообщение об успехе"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2870
+#: lib/phoenix_kit_entities/web/entity_form.ex:3201
 #, elixir-autogen, elixir-format
 msgid "Successful"
 msgstr "Успешно"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2988
+#: lib/phoenix_kit_entities/web/entity_form.ex:3349
 #, elixir-autogen, elixir-format
 msgid "Sync Definition to File"
 msgstr "Синхронизировать определение с файлом"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3012
+#: lib/phoenix_kit_entities/web/entity_form.ex:3373
 #, elixir-autogen, elixir-format
 msgid "Sync Records to File"
 msgstr "Синхронизировать записи с файлом"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:733
+#: lib/phoenix_kit_entities/web/entities_settings.ex:739
 #, elixir-autogen, elixir-format
 msgid "Sync entity definitions and data to filesystem for version control and backup."
 msgstr "Синхронизируйте определения сущностей и данные с файловой системой для контроля версий и резервного копирования."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2082
+#: lib/phoenix_kit_entities/web/entity_form.ex:2233
 #, elixir-autogen, elixir-format
 msgid "System Settings"
 msgstr "Системные настройки"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:656
+#: lib/phoenix_kit_entities/web/entities_settings.ex:662
 #, elixir-autogen, elixir-format
 msgid "System Status"
 msgstr "Статус системы"
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1079
-#: lib/phoenix_kit_entities/web/entities.ex:307
+#: lib/phoenix_kit_entities/web/entities.ex:308
 #, elixir-autogen, elixir-format
 msgid "Table view"
 msgstr "Вид таблицей"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1571
+#: lib/phoenix_kit_entities/web/entity_form.ex:1602
 #, elixir-autogen, elixir-format
 msgid "Tech"
 msgstr "Технологии"
 
 #: lib/phoenix_kit_entities/field_types.ex:453
+#: lib/phoenix_kit_entities/web/entity_form.ex:1773
 #, elixir-autogen, elixir-format
 msgid "Text"
 msgstr "Текст"
@@ -2058,79 +2060,73 @@ msgstr "Текст"
 msgid "Text Area"
 msgstr "Текстовая область"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2455
-#: lib/phoenix_kit_entities/web/entity_form.ex:2461
-#, elixir-autogen, elixir-format
-msgid "Thank you for your submission!"
-msgstr "Спасибо за вашу заявку!"
-
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:188
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:196
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:224
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:247
 #, elixir-autogen, elixir-format
 msgid "There was an error submitting the form."
 msgstr "При отправке формы произошла ошибка."
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:405
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:512
 #, elixir-autogen, elixir-format
 msgid "There was an error submitting the form. Please try again."
 msgstr "При отправке формы произошла ошибка. Пожалуйста, попробуйте ещё раз."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1859
+#: lib/phoenix_kit_entities/web/entity_form.ex:2010
 #, elixir-autogen, elixir-format
 msgid "This entity is currently being edited by another user. You are in view-only mode."
 msgstr "Эта сущность сейчас редактируется другим пользователем. Вы находитесь в режиме только для просмотра."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1193
+#: lib/phoenix_kit_entities/web/entity_form.ex:1221
 #, elixir-autogen, elixir-format
 msgid "This entity was deleted in another session."
 msgstr "Эта сущность была удалена в другой сессии."
 
-#: lib/phoenix_kit_entities/components/entity_form.ex:95
+#: lib/phoenix_kit_entities/components/entity_form.ex:135
 #, elixir-autogen, elixir-format
 msgid "This form is currently unavailable."
 msgstr "В данный момент эта форма недоступна."
 
-#: lib/phoenix_kit_entities/errors.ex:89
+#: lib/phoenix_kit_entities/errors.ex:91
 #, elixir-autogen, elixir-format
 msgid "This record is already in the trash."
 msgstr "Эта запись уже находится в корзине."
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1807
+#: lib/phoenix_kit_entities/web/data_form.ex:1805
 #, elixir-autogen, elixir-format
 msgid "This record is currently being edited by another user. You are in view-only mode."
 msgstr "Эта запись сейчас редактируется другим пользователем. Вы находитесь в режиме только для просмотра."
 
-#: lib/phoenix_kit_entities/errors.ex:90
+#: lib/phoenix_kit_entities/errors.ex:92
 #, elixir-autogen, elixir-format
 msgid "This record is not in the trash."
 msgstr "Эта запись не находится в корзине."
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1172
+#: lib/phoenix_kit_entities/web/data_form.ex:1173
 #: lib/phoenix_kit_entities/web/data_show.ex:100
 #, elixir-autogen, elixir-format
 msgid "This record was removed in another session."
 msgstr "Эта запись была удалена в другой сессии."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2698
+#: lib/phoenix_kit_entities/web/entity_form.ex:2933
 #, elixir-autogen, elixir-format
 msgid "Time-based Validation"
 msgstr "Проверка по времени"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1901
-#: lib/phoenix_kit_entities/web/data_form.ex:2071
+#: lib/phoenix_kit_entities/web/data_form.ex:1899
+#: lib/phoenix_kit_entities/web/data_form.ex:2069
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1461
-#: lib/phoenix_kit_entities/web/entities_settings.ex:1152
+#: lib/phoenix_kit_entities/web/entities_settings.ex:1158
 #: lib/phoenix_kit_entities/web/project_data_live.ex:89
 #, elixir-autogen, elixir-format
 msgid "Title"
 msgstr "Заголовок"
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:194
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:230
 #, elixir-autogen, elixir-format
 msgid "Too many submissions. Please try again later."
 msgstr "Слишком много отправок. Пожалуйста, попробуйте позже."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2860
+#: lib/phoenix_kit_entities/web/entity_form.ex:3191
 #, elixir-autogen, elixir-format
 msgid "Total Submissions"
 msgstr "Всего заявок"
@@ -2141,7 +2137,7 @@ msgstr "Всего заявок"
 msgid "Trash"
 msgstr "Корзина"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:924
+#: lib/phoenix_kit_entities/web/data_navigator.ex:922
 #, elixir-autogen, elixir-format
 msgid "Trashed"
 msgstr "В корзине"
@@ -2156,52 +2152,52 @@ msgstr "Переключатель \"истина/ложь\""
 msgid "URL"
 msgstr "URL"
 
-#: lib/phoenix_kit_entities/errors.ex:180
+#: lib/phoenix_kit_entities/errors.ex:182
 #, elixir-autogen, elixir-format
 msgid "Unexpected error: %{reason}"
 msgstr "Непредвиденная ошибка: %{reason}"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:925
-#: lib/phoenix_kit_entities/web/data_navigator.ex:941
+#: lib/phoenix_kit_entities/web/data_navigator.ex:923
+#: lib/phoenix_kit_entities/web/data_navigator.ex:939
 #, elixir-autogen, elixir-format
 msgid "Unknown"
 msgstr "Неизвестно"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1281
+#: lib/phoenix_kit_entities/form_builder.ex:1318
 #, elixir-autogen, elixir-format
 msgid "Unknown field type: %{type}"
 msgstr "Неизвестный тип поля: %{type}"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1106
+#: lib/phoenix_kit_entities/form_builder.ex:1143
 #: lib/phoenix_kit_entities/web/data_show.ex:420
 #, elixir-autogen, elixir-format
 msgid "Unknown file"
 msgstr "Неизвестный файл"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1832
-#: lib/phoenix_kit_entities/web/data_form.ex:2254
+#: lib/phoenix_kit_entities/web/data_form.ex:1830
+#: lib/phoenix_kit_entities/web/data_form.ex:2252
 #, elixir-autogen, elixir-format
 msgid "Update %{entity}"
 msgstr "Обновить %{entity}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1882
-#: lib/phoenix_kit_entities/web/entity_form.ex:3069
+#: lib/phoenix_kit_entities/web/entity_form.ex:2033
+#: lib/phoenix_kit_entities/web/entity_form.ex:3430
 #, elixir-autogen, elixir-format
 msgid "Update Entity"
 msgstr "Обновить сущность"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3387
+#: lib/phoenix_kit_entities/web/entity_form.ex:3774
 #, elixir-autogen, elixir-format
 msgid "Update Field"
 msgstr "Обновить поле"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1893
-#: lib/phoenix_kit_entities/web/entity_form.ex:3080
+#: lib/phoenix_kit_entities/web/entity_form.ex:2044
+#: lib/phoenix_kit_entities/web/entity_form.ex:3441
 #, elixir-autogen, elixir-format
 msgid "Update and Return"
 msgstr "Обновить и вернуться"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:138
+#: lib/phoenix_kit_entities/web/data_form.ex:139
 #, elixir-autogen, elixir-format
 msgid "Update data for the %{entity} entity"
 msgstr "Обновление данных для сущности «%{entity}»"
@@ -2212,23 +2208,23 @@ msgstr "Обновление данных для сущности «%{entity}»"
 msgid "Updated"
 msgstr "Обновлён"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1924
-#: lib/phoenix_kit_entities/web/data_form.ex:2116
+#: lib/phoenix_kit_entities/web/data_form.ex:1922
+#: lib/phoenix_kit_entities/web/data_form.ex:2114
 #, elixir-autogen, elixir-format
 msgid "Use lowercase letters, numbers, and hyphens only."
 msgstr "Используйте только строчные буквы, цифры и дефисы."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1920
+#: lib/phoenix_kit_entities/web/entity_form.ex:2071
 #, elixir-autogen, elixir-format
 msgid "Use the language tabs below to translate this entity's name, plural name, slug, and description. The primary language (marked with a star) is required. Other languages are optional — any empty fields will fall back to the primary language value."
 msgstr "Используйте вкладки языков ниже, чтобы перевести название, форму множественного числа, slug и описание этой сущности. Основной язык (отмечен звёздочкой) обязателен. Остальные языки необязательны — пустые поля будут заменены значением основного языка."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1568
+#: lib/phoenix_kit_entities/web/entity_form.ex:1599
 #, elixir-autogen, elixir-format
 msgid "Users"
 msgstr "Пользователи"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:373
+#: lib/phoenix_kit_entities/web/data_form.ex:374
 #, elixir-autogen, elixir-format
 msgid "Validation error — your data is preserved."
 msgstr "Ошибка валидации — ваши данные сохранены."
@@ -2249,40 +2245,42 @@ msgstr "WYSIWYG-редактор HTML"
 msgid "Website URL with validation"
 msgstr "URL веб-сайта с проверкой"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2632
-#: lib/phoenix_kit_entities/web/entity_form.ex:2711
-#: lib/phoenix_kit_entities/web/entity_form.ex:2790
+#: lib/phoenix_kit_entities/web/entity_form.ex:2868
+#: lib/phoenix_kit_entities/web/entity_form.ex:2946
+#: lib/phoenix_kit_entities/web/entity_form.ex:3024
+#: lib/phoenix_kit_entities/web/entity_form.ex:3150
 #, elixir-autogen, elixir-format
 msgid "When triggered:"
 msgstr "При срабатывании:"
 
 #: lib/phoenix_kit_entities/components/live_data_form.ex:1159
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1007
 #: lib/phoenix_kit_entities/web/data_show.ex:336
 #, elixir-autogen, elixir-format
 msgid "Yes"
 msgstr "Да"
 
-#: lib/phoenix_kit_entities/errors.ex:174
+#: lib/phoenix_kit_entities/errors.ex:176
 #, elixir-autogen, elixir-format
 msgid "You have reached the maximum limit of %{max} entities"
 msgstr "Вы достигли максимального лимита в %{max} сущностей"
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:177
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:204
 #, elixir-autogen, elixir-format
 msgid "[Debug] Submission rejected: Form was submitted too quickly (less than 3 seconds)."
 msgstr "[Debug] Отправка отклонена: форма была отправлена слишком быстро (менее 3 секунд)."
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:173
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:200
 #, elixir-autogen, elixir-format
 msgid "[Debug] Submission rejected: Honeypot field was filled."
 msgstr "[Debug] Отправка отклонена: поле-приманка (honeypot) было заполнено."
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:182
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:209
 #, elixir-autogen, elixir-format
 msgid "[Debug] Submission rejected: Rate limit exceeded (5 submissions per minute)."
 msgstr "[Debug] Отправка отклонена: превышен лимит запросов (5 отправок в минуту)."
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:185
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:221
 #, elixir-autogen, elixir-format
 msgid "[Debug] Submission rejected: Security check failed (%{type})."
 msgstr "[Debug] Отправка отклонена: проверка безопасности не пройдена (%{type})."
@@ -2292,18 +2290,18 @@ msgstr "[Debug] Отправка отклонена: проверка безоп
 msgid "a record cannot be its own parent"
 msgstr "запись не может быть родителем самой себя"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1920
-#: lib/phoenix_kit_entities/web/data_form.ex:2113
+#: lib/phoenix_kit_entities/web/data_form.ex:1918
+#: lib/phoenix_kit_entities/web/data_form.ex:2111
 #, elixir-autogen, elixir-format
 msgid "auto-generated-slug"
 msgstr "auto-generated-slug"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2021
+#: lib/phoenix_kit_entities/web/entity_form.ex:2172
 #, elixir-autogen, elixir-format
 msgid "brand"
 msgstr "brand"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1809
+#: lib/phoenix_kit_entities/form_builder.ex:1846
 #, elixir-autogen, elixir-format
 msgid "contains invalid options: %{invalid}"
 msgstr "содержит недопустимые варианты: %{invalid}"
@@ -2370,55 +2368,55 @@ msgstr "поле '%{label}' должно быть одним из: %{options}"
 msgid "field '%{label}' must be true or false"
 msgstr "поле '%{label}' должно быть true или false"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3172
+#: lib/phoenix_kit_entities/web/entity_form.ex:3533
 #, elixir-autogen, elixir-format
 msgid "field_name"
 msgstr "field_name"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2094
+#: lib/phoenix_kit_entities/web/entity_form.ex:2245
 #, elixir-autogen, elixir-format
 msgid "hero-document-text"
 msgstr "hero-document-text"
 
-#: lib/phoenix_kit_entities/form_builder.ex:563
+#: lib/phoenix_kit_entities/form_builder.ex:600
 #, elixir-autogen, elixir-format
 msgid "https://example.com"
 msgstr "https://example.com"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1666
+#: lib/phoenix_kit_entities/form_builder.ex:1703
 #, elixir-autogen, elixir-format
 msgid "is required"
 msgstr "обязательно для заполнения"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1675
+#: lib/phoenix_kit_entities/form_builder.ex:1712
 #, elixir-autogen, elixir-format
 msgid "must be a valid email address"
 msgstr "должно быть действительным email-адресом"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1694
-#: lib/phoenix_kit_entities/form_builder.ex:1732
+#: lib/phoenix_kit_entities/form_builder.ex:1731
+#: lib/phoenix_kit_entities/form_builder.ex:1769
 #, elixir-autogen, elixir-format
 msgid "must be a valid number"
 msgstr "должно быть действительным числом"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1915
+#: lib/phoenix_kit_entities/form_builder.ex:1952
 #, elixir-autogen, elixir-format
 msgid "must be at least %{min}"
 msgstr "должно быть не менее %{min}"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1918
+#: lib/phoenix_kit_entities/form_builder.ex:1955
 #, elixir-autogen, elixir-format
 msgid "must be at most %{max}"
 msgstr "должно быть не более %{max}"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1770
-#: lib/phoenix_kit_entities/form_builder.ex:1780
+#: lib/phoenix_kit_entities/form_builder.ex:1807
+#: lib/phoenix_kit_entities/form_builder.ex:1817
 #, elixir-autogen, elixir-format
 msgid "must be one of: %{options}"
 msgstr "должно быть одним из следующих значений: %{options}"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1752
-#: lib/phoenix_kit_entities/form_builder.ex:1760
+#: lib/phoenix_kit_entities/form_builder.ex:1789
+#: lib/phoenix_kit_entities/form_builder.ex:1797
 #, elixir-autogen, elixir-format
 msgid "must be true or false"
 msgstr "должно быть истинным или ложным"
@@ -2443,29 +2441,29 @@ msgstr "родитель должен принадлежать той же су�
 msgid "parent record does not exist"
 msgstr "родительская запись не существует"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1137
+#: lib/phoenix_kit_entities/form_builder.ex:1174
 #, elixir-autogen, elixir-format
 msgid "per file"
 msgstr "на файл"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3178
+#: lib/phoenix_kit_entities/web/entity_form.ex:3539
 #, elixir-autogen, elixir-format
 msgid "snake_case identifier"
 msgstr "идентификатор в формате snake_case"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2028
+#: lib/phoenix_kit_entities/web/entity_form.ex:2179
 #, elixir-autogen, elixir-format
 msgid "snake_case identifier used in the system"
 msgstr "идентификатор в формате snake_case, используемый в системе"
 
-#: lib/phoenix_kit_entities/form_builder.ex:527
+#: lib/phoenix_kit_entities/form_builder.ex:564
 #, elixir-autogen, elixir-format
 msgid "user@example.com"
 msgstr "user@example.com"
 
 #: lib/phoenix_kit_entities/components/field_input.ex:254
 #: lib/phoenix_kit_entities/components/live_data_form.ex:1186
-#: lib/phoenix_kit_entities/form_builder.ex:1371
+#: lib/phoenix_kit_entities/form_builder.ex:1408
 #, elixir-autogen, elixir-format
 msgid "—"
 msgstr "—"
@@ -2492,23 +2490,23 @@ msgstr "—"
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1784
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1792
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1799
-#: lib/phoenix_kit_entities/web/entities.ex:260
-#: lib/phoenix_kit_entities/web/entities.ex:268
-#: lib/phoenix_kit_entities/web/entities_settings.ex:753
-#: lib/phoenix_kit_entities/web/entities_settings.ex:763
-#: lib/phoenix_kit_entities/web/entities_settings.ex:786
-#: lib/phoenix_kit_entities/web/entities_settings.ex:796
-#: lib/phoenix_kit_entities/web/entities_settings.ex:880
-#: lib/phoenix_kit_entities/web/entities_settings.ex:893
-#: lib/phoenix_kit_entities/web/entities_settings.ex:913
-#: lib/phoenix_kit_entities/web/entities_settings.ex:926
-#: lib/phoenix_kit_entities/web/entities_settings.ex:952
-#: lib/phoenix_kit_entities/web/entity_form.ex:2301
+#: lib/phoenix_kit_entities/web/entities.ex:261
+#: lib/phoenix_kit_entities/web/entities.ex:269
+#: lib/phoenix_kit_entities/web/entities_settings.ex:759
+#: lib/phoenix_kit_entities/web/entities_settings.ex:769
+#: lib/phoenix_kit_entities/web/entities_settings.ex:792
+#: lib/phoenix_kit_entities/web/entities_settings.ex:802
+#: lib/phoenix_kit_entities/web/entities_settings.ex:886
+#: lib/phoenix_kit_entities/web/entities_settings.ex:899
+#: lib/phoenix_kit_entities/web/entities_settings.ex:919
+#: lib/phoenix_kit_entities/web/entities_settings.ex:932
+#: lib/phoenix_kit_entities/web/entities_settings.ex:958
+#: lib/phoenix_kit_entities/web/entity_form.ex:2452
 #, elixir-autogen, elixir-format
 msgid "…"
 msgstr "…"
 
-#: lib/phoenix_kit_entities/web/entities.ex:531
+#: lib/phoenix_kit_entities/web/entities.ex:532
 #, elixir-autogen, elixir-format
 msgid "%{count} field"
 msgid_plural "%{count} fields"
@@ -2516,13 +2514,13 @@ msgstr[0] "%{count} поле"
 msgstr[1] "%{count} поля"
 msgstr[2] "%{count} полей"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1740
+#: lib/phoenix_kit_entities/web/data_form.ex:1738
 #, elixir-autogen, elixir-format
 msgid "%{key}: %{error}"
 msgstr "%{key}: %{error}"
 
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1712
-#: lib/phoenix_kit_entities/web/entities.ex:570
+#: lib/phoenix_kit_entities/web/entities.ex:571
 #, elixir-autogen, elixir-format
 msgid "Created %{date}"
 msgstr "Создано %{date}"
@@ -2532,17 +2530,17 @@ msgstr "Создано %{date}"
 msgid "File Upload"
 msgstr "Загрузка файла"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2897
+#: lib/phoenix_kit_entities/web/entity_form.ex:3228
 #, elixir-autogen, elixir-format
 msgid "Honeypot: %{count}"
 msgstr "Honeypot: %{count}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2921
+#: lib/phoenix_kit_entities/web/entity_form.ex:3282
 #, elixir-autogen, elixir-format
 msgid "Last submission: %{datetime}"
 msgstr "Последняя отправка: %{datetime}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2909
+#: lib/phoenix_kit_entities/web/entity_form.ex:3240
 #, elixir-autogen, elixir-format
 msgid "Rate Limited: %{count}"
 msgstr "Ограничено по частоте: %{count}"
@@ -2552,7 +2550,7 @@ msgstr "Ограничено по частоте: %{count}"
 msgid "Section Heading"
 msgstr "Заголовок раздела"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2903
+#: lib/phoenix_kit_entities/web/entity_form.ex:3234
 #, elixir-autogen, elixir-format
 msgid "Too Fast: %{count}"
 msgstr "Слишком быстро: %{count}"
@@ -2562,7 +2560,7 @@ msgstr "Слишком быстро: %{count}"
 msgid "Updated %{date}"
 msgstr "Обновлено %{date}"
 
-#: lib/phoenix_kit_entities/web/entities.ex:541
+#: lib/phoenix_kit_entities/web/entities.ex:542
 #, elixir-autogen, elixir-format
 msgid "by %{email}"
 msgstr "от %{email}"
@@ -2572,13 +2570,13 @@ msgstr "от %{email}"
 msgid "entity_uuid must be present"
 msgstr "entity_uuid должен быть указан"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3369
+#: lib/phoenix_kit_entities/web/entity_form.ex:3756
 #, elixir-autogen, elixir-format
 msgid "Allow a custom \"Other\" option"
 msgstr "Разрешить пользовательский вариант \"Другое\""
 
-#: lib/phoenix_kit_entities/form_builder.ex:1826
-#: lib/phoenix_kit_entities/form_builder.ex:1832
+#: lib/phoenix_kit_entities/form_builder.ex:1863
+#: lib/phoenix_kit_entities/form_builder.ex:1869
 #, elixir-autogen
 msgid "must be a media file reference"
 msgstr "должно быть ссылкой на медиафайл"
@@ -2588,12 +2586,12 @@ msgstr "должно быть ссылкой на медиафайл"
 msgid "field '%{label}' must be a media file reference"
 msgstr "поле '%{label}' должно быть ссылкой на медиафайл"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1007
+#: lib/phoenix_kit_entities/form_builder.ex:1044
 #, elixir-autogen
 msgid "Media file"
 msgstr "Медиафайл"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1019
+#: lib/phoenix_kit_entities/form_builder.ex:1056
 #, elixir-autogen
 msgid "No media selected — set through the owning app's editor."
 msgstr "Медиа не выбрано — задаётся в редакторе приложения-владельца."
@@ -2614,7 +2612,7 @@ msgstr "Выбрать"
 msgid "Unsupported field type: %{type}"
 msgstr "Неподдерживаемый тип поля: %{type}"
 
-#: lib/phoenix_kit_entities.ex:216
+#: lib/phoenix_kit_entities.ex:218
 #: lib/phoenix_kit_entities/entity_data.ex:361
 #, elixir-autogen
 msgid "created_by_uuid must be present"
@@ -2643,82 +2641,82 @@ msgstr "Одно видео из медиатеки (сохраняет ссыл
 msgid "This blueprint is managed by another module — edit it there."
 msgstr "Эта сущность управляется другим модулем — редактируйте её там."
 
-#: lib/phoenix_kit_entities/form_builder.ex:1031
+#: lib/phoenix_kit_entities/form_builder.ex:1068
 #, elixir-autogen, elixir-format
 msgid "Choose…"
 msgstr "Выбрать…"
 
-#: lib/phoenix_kit_entities/web/entities.ex:245
-#: lib/phoenix_kit_entities/web/entities.ex:401
-#: lib/phoenix_kit_entities/web/entities.ex:511
+#: lib/phoenix_kit_entities/web/entities.ex:246
+#: lib/phoenix_kit_entities/web/entities.ex:402
+#: lib/phoenix_kit_entities/web/entities.ex:512
 #, elixir-autogen, elixir-format
 msgid "Managed by %{owner}"
 msgstr "Управляется модулем %{owner}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1846
+#: lib/phoenix_kit_entities/web/entity_form.ex:1997
 #, elixir-autogen, elixir-format
 msgid "Managed by the %{owner} module. Its slug, status and %{owner}-locked settings are protected — everything else is edited right here."
 msgstr "Управляется модулем %{owner}. Slug, статус и заблокированные модулем настройки защищены — всё остальное редактируется здесь."
 
-#: lib/phoenix_kit_entities/form_builder.ex:1017
+#: lib/phoenix_kit_entities/form_builder.ex:1054
 #, elixir-autogen, elixir-format
 msgid "No media selected."
 msgstr "Медиа не выбрано."
 
-#: lib/phoenix_kit_entities/web/entities.ex:252
+#: lib/phoenix_kit_entities/web/entities.ex:253
 #, elixir-autogen, elixir-format
 msgid "Open in %{owner} admin"
 msgstr "Открыть в админке модуля %{owner}"
 
-#: lib/phoenix_kit_entities/web/entities.ex:399
+#: lib/phoenix_kit_entities/web/entities.ex:400
 #, elixir-autogen, elixir-format
 msgid "Owned by the %{owner} module — its structural settings are locked"
 msgstr "Принадлежит модулю %{owner} — его структурные настройки заблокированы"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:2273
+#: lib/phoenix_kit_entities/web/data_form.ex:2271
 #, elixir-autogen, elixir-format
 msgid "Select Image"
 msgstr "Выбрать изображение"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:2272
+#: lib/phoenix_kit_entities/web/data_form.ex:2270
 #, elixir-autogen, elixir-format
 msgid "Select Video"
 msgstr "Выбрать видео"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1067
+#: lib/phoenix_kit_entities/web/entity_form.ex:1095
 #, elixir-autogen, elixir-format
 msgid "The blueprint's slug, status and module-locked settings are protected — revert those changes to save."
 msgstr "Slug, статус и заблокированные модулем настройки защищены — отмените эти изменения, чтобы сохранить."
 
-#: lib/phoenix_kit_entities/web/data_form.ex:980
+#: lib/phoenix_kit_entities/web/data_form.ex:981
 #, elixir-autogen, elixir-format
 msgid "This record's slug is locked by its owning module — revert that change to save."
 msgstr "Slug этой записи заблокирован модулем-владельцем — отмените это изменение, чтобы сохранить."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:2162
+#: lib/phoenix_kit_entities/web/entity_form.ex:2313
 #, elixir-autogen, elixir-format
 msgid "Locked — the owning module controls the lifecycle"
 msgstr "Заблокировано — жизненным циклом управляет владеющий модуль"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:1927
-#: lib/phoenix_kit_entities/web/data_form.ex:2133
-#: lib/phoenix_kit_entities/web/entity_form.ex:2027
+#: lib/phoenix_kit_entities/web/data_form.ex:1925
+#: lib/phoenix_kit_entities/web/data_form.ex:2131
+#: lib/phoenix_kit_entities/web/entity_form.ex:2178
 #, elixir-autogen, elixir-format
 msgid "Locked — the owning module keys on this slug"
 msgstr "Заблокировано — владеющий модуль привязан к этому слагу"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:118
+#: lib/phoenix_kit_entities/web/data_form.ex:119
 #: lib/phoenix_kit_entities/web/data_show.ex:163
 #, elixir-autogen, elixir-format
 msgid "That record belongs to %{entity}."
 msgstr "Эта запись принадлежит типу %{entity}."
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:53
+#: lib/phoenix_kit_entities/web/entities_settings.ex:57
 #, elixir-autogen, elixir-format
 msgid "Settings"
 msgstr "Настройки"
 
-#: lib/phoenix_kit_entities/web/data_form.ex:265
+#: lib/phoenix_kit_entities/web/data_form.ex:266
 #, elixir-autogen, elixir-format
 msgid "Top level"
 msgstr "Верхний уровень"
@@ -2728,7 +2726,7 @@ msgstr "Верхний уровень"
 msgid "parent record is in the trash"
 msgstr "родительская запись в корзине"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:75
+#: lib/phoenix_kit_entities/web/entity_form.ex:94
 #, elixir-autogen, elixir-format
 msgid "New entity"
 msgstr "Новая сущность"
@@ -2778,107 +2776,107 @@ msgstr "Ссылается на записи другой сущности"
 msgid "Relation"
 msgstr "Связь"
 
-#: lib/phoenix_kit_entities/errors.ex:107
+#: lib/phoenix_kit_entities/errors.ex:109
 #, elixir-autogen, elixir-format
 msgid "Relation fields are turned off in the Entities settings."
 msgstr "Поля связи отключены в настройках сущностей."
 
-#: lib/phoenix_kit_entities/form_builder.ex:1166
+#: lib/phoenix_kit_entities/form_builder.ex:1203
 #, elixir-autogen, elixir-format
 msgid "Links are the same in every language — change them in the primary language."
 msgstr "Связи одинаковы для всех языков — меняйте их на основном языке."
 
-#: lib/phoenix_kit_entities/form_builder.ex:1172
+#: lib/phoenix_kit_entities/form_builder.ex:1209
 #, elixir-autogen, elixir-format
 msgid "The entity this field links to no longer exists."
 msgstr "Сущность, на которую ссылается это поле, больше не существует."
 
-#: lib/phoenix_kit_entities/form_builder.ex:1193
+#: lib/phoenix_kit_entities/form_builder.ex:1230
 #, elixir-autogen, elixir-format
 msgid "No %{entity} records yet."
 msgstr "Записей «%{entity}» пока нет."
 
-#: lib/phoenix_kit_entities/form_builder.ex:1199
+#: lib/phoenix_kit_entities/form_builder.ex:1236
 #, elixir-autogen, elixir-format
 msgid "— None —"
 msgstr "— Нет —"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1228
+#: lib/phoenix_kit_entities/form_builder.ex:1265
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr "Удалить"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1244
+#: lib/phoenix_kit_entities/form_builder.ex:1281
 #, elixir-autogen, elixir-format
 msgid "Search %{entity}…"
 msgstr "Поиск: %{entity}…"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1245
+#: lib/phoenix_kit_entities/form_builder.ex:1282
 #, elixir-autogen, elixir-format
 msgid "Searching…"
 msgstr "Поиск…"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1246
+#: lib/phoenix_kit_entities/form_builder.ex:1283
 #, elixir-autogen, elixir-format
 msgid "Adding…"
 msgstr "Добавление…"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1247
+#: lib/phoenix_kit_entities/form_builder.ex:1284
 #, elixir-autogen, elixir-format
 msgid "Load more"
 msgstr "Загрузить ещё"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1248
+#: lib/phoenix_kit_entities/form_builder.ex:1285
 #, elixir-autogen, elixir-format
 msgid "Loading…"
 msgstr "Загрузка…"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1249
+#: lib/phoenix_kit_entities/form_builder.ex:1286
 #, elixir-autogen, elixir-format
 msgid "No matches"
 msgstr "Совпадений нет"
 
-#: lib/phoenix_kit_entities/form_builder.ex:1348
+#: lib/phoenix_kit_entities/form_builder.ex:1385
 #, elixir-autogen, elixir-format
 msgid "Unknown record"
 msgstr "Неизвестная запись"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1718
+#: lib/phoenix_kit_entities/web/entity_form.ex:1869
 #, elixir-autogen, elixir-format
 msgid "missing entity"
 msgstr "отсутствующая сущность"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1723
+#: lib/phoenix_kit_entities/web/entity_form.ex:1874
 #, elixir-autogen, elixir-format
 msgid "Links to many %{entity}"
 msgstr "Ссылается на несколько: %{entity}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:1724
+#: lib/phoenix_kit_entities/web/entity_form.ex:1875
 #, elixir-autogen, elixir-format
 msgid "Links to one of %{entity}"
 msgstr "Ссылается на одну запись: %{entity}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3281
+#: lib/phoenix_kit_entities/web/entity_form.ex:3668
 #, elixir-autogen, elixir-format
 msgid "Links to"
 msgstr "Ссылается на"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3284
+#: lib/phoenix_kit_entities/web/entity_form.ex:3671
 #, elixir-autogen, elixir-format
 msgid "Choose an entity…"
 msgstr "Выберите сущность…"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3296
+#: lib/phoenix_kit_entities/web/entity_form.ex:3683
 #, elixir-autogen, elixir-format
 msgid "Each record picks from the chosen entity's records."
 msgstr "Каждая запись выбирает из записей выбранной сущности."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex:3310
+#: lib/phoenix_kit_entities/web/entity_form.ex:3697
 #, elixir-autogen, elixir-format
 msgid "Allow linking to several records"
 msgstr "Разрешить ссылки на несколько записей"
 
-#: lib/phoenix_kit_entities/web/data_navigator.ex:838
+#: lib/phoenix_kit_entities/web/data_navigator.ex:836
 #, elixir-autogen, elixir-format
 msgid "Permanently delete this record? %{count} record links to it; that link will be removed. This cannot be undone."
 msgid_plural "Permanently delete this record? %{count} records link to it; those links will be removed. This cannot be undone."
@@ -2891,113 +2889,113 @@ msgstr[2] "Удалить эту запись навсегда? На неё сс
 msgid "field '%{label}' must be a list of files"
 msgstr "поле '%{label}' должно быть списком файлов"
 
-#: lib/phoenix_kit_entities/errors.ex:110
+#: lib/phoenix_kit_entities/errors.ex:112
 #, elixir-autogen, elixir-format
 msgid "This blueprint is managed by another module: its slug and status cannot be changed here."
 msgstr "Эта сущность управляется другим модулем: её slug и статус нельзя изменить здесь."
 
-#: lib/phoenix_kit_entities/errors.ex:116
+#: lib/phoenix_kit_entities/errors.ex:118
 #, elixir-autogen, elixir-format
 msgid "This setting is locked by the module that manages the blueprint."
 msgstr "Эта настройка заблокирована модулем, который управляет сущностью."
 
-#: lib/phoenix_kit_entities/errors.ex:119
+#: lib/phoenix_kit_entities/errors.ex:121
 #, elixir-autogen, elixir-format
 msgid "This blueprint is managed by another module and cannot be deleted here."
 msgstr "Эта сущность управляется другим модулем, удалить её здесь нельзя."
 
-#: lib/phoenix_kit_entities/errors.ex:123
+#: lib/phoenix_kit_entities/errors.ex:125
 #, elixir-autogen, elixir-format
 msgid "The module that manages this blueprint could not confirm it is safe to delete."
 msgstr "Модуль, который управляет этой сущностью, не смог подтвердить, что её можно безопасно удалить."
 
-#: lib/phoenix_kit_entities/errors.ex:127
+#: lib/phoenix_kit_entities/errors.ex:129
 #, elixir-autogen, elixir-format
 msgid "This record was changed in another session. Reload and try again."
 msgstr "Эта запись была изменена в другом сеансе. Обновите страницу и попробуйте снова."
 
-#: lib/phoenix_kit_entities/errors.ex:130
+#: lib/phoenix_kit_entities/errors.ex:132
 #, elixir-autogen, elixir-format
 msgid "Too many records in one request."
 msgstr "Слишком много записей в одном запросе."
 
-#: lib/phoenix_kit_entities/errors.ex:135
+#: lib/phoenix_kit_entities/errors.ex:137
 #, elixir-autogen, elixir-format
 msgid "Nothing was imported: %{reason}"
 msgstr "Ничего не импортировано: %{reason}"
 
-#: lib/phoenix_kit_entities/errors.ex:142
-#: lib/phoenix_kit_entities/errors.ex:158
+#: lib/phoenix_kit_entities/errors.ex:144
+#: lib/phoenix_kit_entities/errors.ex:160
 #, elixir-autogen, elixir-format
 msgid "a record is not valid (%{errors})"
 msgstr "запись недействительна (%{errors})"
 
-#: lib/phoenix_kit_entities/errors.ex:146
+#: lib/phoenix_kit_entities/errors.ex:148
 #, elixir-autogen, elixir-format
 msgid "%{count} record(s) link to records that do not exist"
 msgstr "записей, ссылающихся на несуществующие записи: %{count}"
 
-#: lib/phoenix_kit_entities/errors.ex:150
+#: lib/phoenix_kit_entities/errors.ex:152
 #, elixir-autogen, elixir-format
 msgid "no export file for '%{name}'"
 msgstr "нет файла экспорта для '%{name}'"
 
-#: lib/phoenix_kit_entities/errors.ex:154
+#: lib/phoenix_kit_entities/errors.ex:156
 #, elixir-autogen, elixir-format
 msgid "entity '%{name}' does not exist"
 msgstr "сущность '%{name}' не существует"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:532
+#: lib/phoenix_kit_entities/web/entities_settings.ex:538
 #, elixir-autogen, elixir-format
 msgid "Import failed. %{reason}"
 msgstr "Импорт не удался. %{reason}"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:540
+#: lib/phoenix_kit_entities/web/entities_settings.ex:546
 #, elixir-autogen, elixir-format
 msgid "Import finished with %{count} error(s), the first: %{reason}"
 msgstr "Импорт завершён с ошибками (%{count}), первая: %{reason}"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:577
+#: lib/phoenix_kit_entities/web/entities_settings.ex:583
 #, elixir-autogen, elixir-format
 msgid "%{count} relation field(s) pointed at records that could not be found and were left without them: %{records}"
 msgstr "Полей связи, указывавших на ненайденные записи и оставленных без них: %{count} (%{records})"
 
-#: lib/phoenix_kit_entities.ex:193
+#: lib/phoenix_kit_entities.ex:195
 #, elixir-autogen, elixir-format
 msgid "must start with a letter and contain only lowercase letters, numbers, and underscores"
 msgstr "должно начинаться с буквы и содержать только строчные буквы, цифры и подчёркивания"
 
-#: lib/phoenix_kit_entities.ex:233
+#: lib/phoenix_kit_entities.ex:235
 #, elixir-autogen, elixir-format
 msgid "has already been taken"
 msgstr "уже занято"
 
-#: lib/phoenix_kit_entities.ex:250
+#: lib/phoenix_kit_entities.ex:252
 #, elixir-autogen, elixir-format
 msgid "must be a list of field definitions"
 msgstr "должно быть списком определений полей"
 
-#: lib/phoenix_kit_entities.ex:271
+#: lib/phoenix_kit_entities.ex:275
 #, elixir-autogen, elixir-format
 msgid "field missing required keys: %{keys}"
 msgstr "у поля отсутствуют обязательные ключи: %{keys}"
 
-#: lib/phoenix_kit_entities.ex:277
+#: lib/phoenix_kit_entities.ex:281
 #, elixir-autogen, elixir-format
 msgid "each field must be a map"
 msgstr "каждое поле должно быть отображением (map)"
 
-#: lib/phoenix_kit_entities.ex:290
+#: lib/phoenix_kit_entities.ex:294
 #, elixir-autogen, elixir-format
 msgid "invalid field type '%{type}' for field '%{key}'"
 msgstr "недопустимый тип '%{type}' у поля '%{key}'"
 
-#: lib/phoenix_kit_entities.ex:308
+#: lib/phoenix_kit_entities.ex:332
 #, elixir-autogen, elixir-format
 msgid "relation field '%{key}' needs a target_entity"
 msgstr "полю связи '%{key}' нужна целевая сущность (target_entity)"
 
-#: lib/phoenix_kit_entities.ex:318
+#: lib/phoenix_kit_entities.ex:342
 #, elixir-autogen, elixir-format
 msgid "relation fields are turned off (entities_allow_relations); cannot add '%{key}'"
 msgstr "поля связи отключены (entities_allow_relations); нельзя добавить '%{key}'"
@@ -3018,133 +3016,149 @@ msgstr "Запись сущности «%{entity}»"
 msgid "Video attached"
 msgstr "Видео прикреплено"
 
-#: lib/phoenix_kit_entities.ex:1374
+#: lib/phoenix_kit_entities.ex:1441
 #, elixir-autogen, elixir-format
 msgid "Change Entities settings"
 msgstr "Изменение настроек сущностей"
 
-#: lib/phoenix_kit_entities.ex:1376
+#: lib/phoenix_kit_entities.ex:1443
 #, elixir-autogen, elixir-format
 msgid "Switch the entities system and mirroring, export, and import files that overwrite definitions and data"
 msgstr "Включение и выключение системы сущностей и зеркалирования, экспорт и импорт файлов, перезаписывающий определения и данные"
 
-#: lib/phoenix_kit_entities/web/entities_settings.ex:114
+#: lib/phoenix_kit_entities/web/entities_settings.ex:120
+#: lib/phoenix_kit_entities/web/entity_form.ex:972
 #, elixir-autogen, elixir-format
 msgid "You do not have permission to change Entities settings."
 msgstr "У вас нет прав на изменение настроек сущностей."
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:212
 #, elixir-autogen, elixir-format
 msgid "[Debug] Submission rejected: Turnstile verification token not accepted."
 msgstr "[Debug] Отправка отклонена: токен проверки Turnstile не принят."
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:218
 #, elixir-autogen, elixir-format
 msgid "[Debug] Submission rejected: Turnstile verification service unavailable."
 msgstr "[Debug] Отправка отклонена: сервис проверки Turnstile недоступен."
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:233
 #, elixir-autogen, elixir-format
 msgid "Please complete the verification and try again."
 msgstr "Пожалуйста, пройдите проверку и попробуйте снова."
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:243
 #, elixir-autogen, elixir-format
 msgid "The verification service is not available right now. Please try again in a few minutes."
 msgstr "Сервис проверки сейчас недоступен. Пожалуйста, попробуйте снова через несколько минут."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:3096
 #, elixir-autogen, elixir-format
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:3099
 #, elixir-autogen, elixir-format
 msgid "Ask visitors to pass a Cloudflare Turnstile check. Needs a Turnstile connection configured in the core Integrations settings, and the site's JavaScript bundle on the page that shows the form."
 msgstr "Просить посетителей пройти проверку Cloudflare Turnstile. Нужно подключение Turnstile, настроенное в разделе интеграций ядра, и JavaScript-пакет сайта на странице, где показана форма."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:3119
 #, elixir-autogen, elixir-format
 msgid "Open integrations"
 msgstr "Открыть интеграции"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:3125
 #, elixir-autogen, elixir-format
 msgid "Turnstile connection:"
 msgstr "Подключение Turnstile:"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:3136
 #, elixir-autogen, elixir-format
 msgid "Select a connection"
 msgstr "Выберите подключение"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:1630
 #, elixir-autogen, elixir-format
 msgid "No verified Cloudflare Turnstile connection exists. Add one in the core Integrations settings; until then submissions are not checked."
 msgstr "Проверенного подключения Cloudflare Turnstile нет. Добавьте его в разделе интеграций ядра; до тех пор отправки не проверяются."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:1636
 #, elixir-autogen, elixir-format
 msgid "Select a Turnstile connection below; until then submissions are not checked."
 msgstr "Выберите подключение Turnstile ниже; до тех пор отправки не проверяются."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:1640
 #, elixir-autogen, elixir-format
 msgid "The selected Turnstile connection is gone or no longer verified. Select another; until then submissions are not checked."
 msgstr "Выбранное подключение Turnstile удалено или больше не проверено. Выберите другое; до тех пор отправки не проверяются."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:3248
 #, elixir-autogen, elixir-format
 msgid "Turnstile: %{count}"
 msgstr "Turnstile: %{count}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:3270
 #, elixir-autogen, elixir-format
 msgid "Turnstile unavailable: %{count}"
 msgstr "Turnstile недоступен: %{count}"
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:215
 #, elixir-autogen, elixir-format
 msgid "[Debug] Submission rejected: Turnstile verification token missing."
 msgstr "[Debug] Отправка отклонена: токен проверки Turnstile отсутствует."
 
-#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+#: lib/phoenix_kit_entities/components/entity_form.ex:201
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex:237
 #, elixir-autogen, elixir-format
 msgid "Please wait for the verification to finish, then try again. If you do not see it, reload the page."
 msgstr "Пожалуйста, дождитесь завершения проверки и попробуйте снова. Если вы её не видите, перезагрузите страницу."
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:3254
 #, elixir-autogen, elixir-format
 msgid "Turnstile (no token): %{count}"
 msgstr "Turnstile (нет токена): %{count}"
 
-#: lib/phoenix_kit_entities/web/entity_form.ex
+#: lib/phoenix_kit_entities/web/entity_form.ex:3262
 #, elixir-autogen, elixir-format
 msgid "Turnstile not checked: %{count}"
 msgstr "Без проверки Turnstile: %{count}"
 
-#: lib/phoenix_kit_entities/components/entity_form.ex
+#: lib/phoenix_kit_entities/components/entity_form.ex:206
 #, elixir-autogen, elixir-format
 msgid "The verification could not load, so this form cannot be sent. Your browser or network is blocking challenges.cloudflare.com: allow it (a content blocker is the usual cause), then reload the page."
 msgstr "Не удалось загрузить проверку, поэтому форму нельзя отправить. Ваш браузер или сеть блокирует challenges.cloudflare.com: разрешите его (обычно причина — блокировщик контента) и перезагрузите страницу."
 
-#: lib/phoenix_kit_entities/components/entity_form.ex
+#: lib/phoenix_kit_entities/components/entity_form.ex:211
 #, elixir-autogen, elixir-format
 msgid "The verification could not start. Please reload the page."
 msgstr "Не удалось запустить проверку. Пожалуйста, перезагрузите страницу."
 
+#: lib/phoenix_kit_entities/web/entity_form.ex:3574
 #, elixir-autogen, elixir-format
 msgid "Index for filtering"
 msgstr "Индекс для фильтрации"
 
+#: lib/phoenix_kit_entities/web/entity_form.ex:3578
 #, elixir-autogen, elixir-format
 msgid "No index"
 msgstr "Без индекса"
 
+#: lib/phoenix_kit_entities/web/entity_form.ex:3591
 #, elixir-autogen, elixir-format
 msgid "Makes filtering and sorting records by this field fast. The index is built in the background after you save the entity."
 msgstr "Ускоряет фильтрацию и сортировку записей по этому полю. Индекс строится в фоне после сохранения сущности."
 
+#: lib/phoenix_kit_entities.ex:312
 #, elixir-autogen, elixir-format
 msgid "invalid index type '%{type}' for field '%{key}'"
 msgstr "недопустимый тип индекса '%{type}' у поля '%{key}'"
+
+#: lib/phoenix_kit_entities/web/hooks.ex:41
+#, elixir-autogen, elixir-format
+msgid "Entity '%{name}' was archived in another session."
+msgstr "Сущность «%{name}» была архивирована в другой сессии."
+
+#: lib/phoenix_kit_entities/web/hooks.ex:44
+#, elixir-autogen, elixir-format
+msgid "Entity '%{name}' was unpublished in another session."
+msgstr "Сущность «%{name}» была снята с публикации в другой сессии."

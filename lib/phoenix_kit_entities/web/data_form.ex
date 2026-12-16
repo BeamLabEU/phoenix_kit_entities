@@ -28,6 +28,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
   alias PhoenixKitEntities.Presence
   alias PhoenixKitEntities.PresenceHelpers
   alias PhoenixKitEntities.Relations
+  alias PhoenixKitEntities.Web.Hooks
   alias PhoenixKitWeb.Actor
   alias PhoenixKitWeb.Components.TreePicker
 
@@ -1194,10 +1195,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
          socket
          |> put_flash(
            :warning,
-           gettext("Entity '%{name}' was %{status} in another session.",
-             name: entity.display_name,
-             status: entity.status
-           )
+           Hooks.unavailable_entity_message(entity)
          )
          |> redirect(
            to: Routes.path("/admin/entities", locale: socket.assigns.current_locale_base)

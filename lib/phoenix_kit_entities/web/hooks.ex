@@ -5,6 +5,8 @@ defmodule PhoenixKitEntities.Web.Hooks do
   Provides common setup and subscriptions for all entity-related LiveViews.
   """
 
+  use Gettext, backend: PhoenixKitEntities.Gettext
+
   import Phoenix.LiveView
   alias PhoenixKit.Admin.Presence
   alias PhoenixKit.Users.Auth.Scope
@@ -30,6 +32,16 @@ defmodule PhoenixKitEntities.Web.Hooks do
 
     {:cont, socket}
   end
+
+  @doc false
+  # The flash for a page whose entity another session archived or moved back
+  # to draft. One sentence per case: a status word cannot be interpolated into
+  # a translated sentence (it has to agree with the noun).
+  def unavailable_entity_message(%{status: "archived", display_name: name}),
+    do: gettext("Entity '%{name}' was archived in another session.", name: name)
+
+  def unavailable_entity_message(%{display_name: name}),
+    do: gettext("Entity '%{name}' was unpublished in another session.", name: name)
 
   defp track_page_visit(socket, session) do
     scope = socket.assigns[:phoenix_kit_current_scope]

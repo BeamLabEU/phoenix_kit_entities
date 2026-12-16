@@ -43,6 +43,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
   alias PhoenixKitEntities.PresenceHelpers
   alias PhoenixKitEntities.PublicFormTurnstile
   alias PhoenixKitEntities.Relations
+  alias PhoenixKitEntities.Web.Hooks
   alias PhoenixKitWeb.Actor
 
   @impl true
@@ -1278,10 +1279,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
        socket
        |> put_flash(
          :warning,
-         gettext("Entity '%{name}' was %{status} in another session.",
-           name: entity.display_name,
-           status: entity.status
-         )
+         Hooks.unavailable_entity_message(entity)
        )
        |> redirect(to: Routes.path("/admin/entities", locale: locale))}
     else
@@ -1439,7 +1437,10 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
     cond do
       field_type in ["select", "radio", "checkbox"] and sanitized_options == [] ->
-        {:error, gettext("Field type '%{type}' requires at least one option", type: field_type)}
+        {:error,
+         gettext("Field type '%{type}' requires at least one option",
+           type: field_type_label(field_type)
+         )}
 
       field_type == "relation" and params["target_entity"] in [nil, ""] ->
         {:error, gettext("Relation field requires a target entity")}

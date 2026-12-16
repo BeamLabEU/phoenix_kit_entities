@@ -177,6 +177,14 @@ defmodule PhoenixKitEntities.LiveCase do
   end
 
   @doc """
+  Renders the LiveView with the interface translated to `locale` (`"ru"`),
+  as core's locale hook would set it for the process.
+  """
+  def with_gettext_locale(conn, locale) do
+    Plug.Test.init_test_session(conn, %{"pk_test_gettext_locale" => locale})
+  end
+
+  @doc """
   Views the page in `dialect` (e.g. `"fr-FR"`), as production's locale hook
   would for a `/fr/…` URL: `Multilang.current_locale/0` answers it inside
   the LiveView.
