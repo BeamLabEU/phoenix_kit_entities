@@ -163,13 +163,22 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
 
   # The hub embeds this LiveView in its own process, which starts with no
   # locale, and passes the page's language (a dialect or a base code) in the
-  # session. Only this module's backend is set: the static render runs in the
-  # host page's process.
+  # session. The static render runs in the host page's process, which already
+  # has one and keeps it.
   defp put_locale(locale) when is_binary(locale) and locale != "" do
-    Gettext.put_locale(PhoenixKitEntities.Gettext, DialectMapper.extract_base(locale))
+    if process_locale?() do
+      :ok
+    else
+      Gettext.put_locale(PhoenixKitEntities.Gettext, DialectMapper.extract_base(locale))
+    end
   end
 
-  defp put_locale(_), do: nil
+  defp put_locale(_), do: :ok
+
+  # The keys Gettext stores a process's locale under: the global one, core's
+  # backend and this module's.
+  defp process_locale?,
+    do: Enum.any?([Gettext, PhoenixKitWeb.Gettext, PhoenixKitEntities.Gettext], &Process.get/1)
 
   defp format_date(nil), do: "—"
   defp format_date(date), do: UtilsDate.format_date_with_user_format(date)

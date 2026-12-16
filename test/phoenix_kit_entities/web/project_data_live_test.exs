@@ -11,7 +11,7 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
   alias PhoenixKitEntities.EntityData
   alias PhoenixKitEntities.Web.ProjectDataLive
 
-  test "speaks the language the host page passes, dates included", %{conn: conn} do
+  setup do
     actor_uuid = Ecto.UUID.generate()
 
     {:ok, entity} =
@@ -40,17 +40,29 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
         actor_uuid: actor_uuid
       )
 
-    {:ok, _view, html} =
-      live_isolated(conn, ProjectDataLive,
-        session: %{
-          "project_uuid" => Ecto.UUID.generate(),
-          "config" => %{"entity_uuid" => entity.uuid},
-          "locale" => "ru-RU"
-        }
-      )
+    session = %{
+      "project_uuid" => Ecto.UUID.generate(),
+      "config" => %{"entity_uuid" => entity.uuid},
+      "locale" => "ru-RU"
+    }
+
+    {:ok, record: record, session: session}
+  end
+
+  test "speaks the language the host page passes, dates included", %{conn: conn} = ctx do
+    {:ok, _view, html} = live_isolated(conn, ProjectDataLive, session: ctx.session)
 
     assert html =~ "Опубликован"
-    assert html =~ UtilsDate.format_date_with_user_format(record.date_updated)
-    refute html =~ Calendar.strftime(record.date_updated, "%b %-d, %Y")
+    assert html =~ UtilsDate.format_date_with_user_format(ctx.record.date_updated)
+    refute html =~ Calendar.strftime(ctx.record.date_updated, "%b %-d, %Y")
+  end
+
+  # The static render runs in the host page's process (here, the test's).
+  test "leaves a process that already has a locale alone", %{conn: conn} = ctx do
+    Gettext.put_locale("et")
+
+    {:ok, _view, _html} = live_isolated(conn, ProjectDataLive, session: ctx.session)
+
+    assert Gettext.get_locale(PhoenixKitEntities.Gettext) == "et"
   end
 end
