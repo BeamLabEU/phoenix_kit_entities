@@ -139,7 +139,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
           put_flash(
             socket,
             :error,
-            gettext("Failed to enable entities: %{reason}", reason: reason)
+            gettext("Failed to enable entities: %{reason}", reason: Errors.message(reason))
           )
 
         {:noreply, socket}
@@ -164,7 +164,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
           put_flash(
             socket,
             :error,
-            gettext("Failed to disable entities: %{reason}", reason: reason)
+            gettext("Failed to disable entities: %{reason}", reason: Errors.message(reason))
           )
 
         {:noreply, socket}

@@ -698,7 +698,7 @@ defmodule PhoenixKitEntities.Relations do
     }
   end
 
-  @doc "Translated label for a record status, as the picker shows it."
+  @doc "Translated label for a record or entity status."
   @spec status_label(String.t()) :: String.t()
   def status_label("draft"), do: gettext("Draft")
   def status_label("archived"), do: gettext("Archived")

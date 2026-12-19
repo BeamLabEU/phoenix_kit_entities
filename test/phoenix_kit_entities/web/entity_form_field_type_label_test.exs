@@ -30,4 +30,26 @@ defmodule PhoenixKitEntities.Web.EntityFormFieldTypeLabelTest do
     assert EntityForm.field_type_label("not_a_real_type") ==
              FieldTypes.label_for("not_a_real_type")
   end
+
+  test "the decimal type is translated like the others" do
+    Gettext.with_locale(PhoenixKitEntities.Gettext, "ru", fn ->
+      assert EntityForm.field_type_label("decimal") == "Десятичное число"
+    end)
+  end
+
+  # A type added without its own `description_for/1` clause falls through to the
+  # raw English map value. Every description is a sentence, so none of them can
+  # legitimately read the same in Russian.
+  test "no field type description stays in English" do
+    for type_name <- FieldTypes.list_types() do
+      english = FieldTypes.get_type(type_name).description
+
+      russian =
+        Gettext.with_locale(PhoenixKitEntities.Gettext, "ru", fn ->
+          FieldTypes.description_for(type_name)
+        end)
+
+      assert russian != english, "#{type_name} has no translated description"
+    end
+  end
 end

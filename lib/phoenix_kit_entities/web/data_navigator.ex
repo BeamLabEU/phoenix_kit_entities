@@ -21,6 +21,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
   alias PhoenixKitEntities.EntityData
   alias PhoenixKitEntities.Events
   alias PhoenixKitEntities.Relations
+  alias PhoenixKitEntities.Web.Hooks
   alias PhoenixKitWeb.Actor
 
   @impl true
@@ -690,10 +691,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
          socket
          |> put_flash(
            :warning,
-           gettext("Entity '%{name}' was %{status} in another session.",
-             name: entity.display_name,
-             status: entity.status
-           )
+           Hooks.unavailable_entity_message(entity)
          )
          |> redirect(
            to: Routes.path("/admin/entities", locale: socket.assigns.current_locale_base)
@@ -1006,6 +1004,8 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
 
   defp preview_text(values) when is_list(values), do: Enum.map_join(values, ", ", &preview_text/1)
   defp preview_text(value) when is_binary(value), do: value
+  defp preview_text(true), do: gettext("Yes")
+  defp preview_text(false), do: gettext("No")
   defp preview_text(value) when is_number(value) or is_atom(value), do: to_string(value)
   defp preview_text(value), do: inspect(value)
 

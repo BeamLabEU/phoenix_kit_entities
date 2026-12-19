@@ -119,9 +119,9 @@ defmodule PhoenixKitEntities.ErrorsTest do
       assert Errors.message({:invalid_field_type, "blob"}) == "Invalid field type: blob"
     end
 
-    test "{:requires_options, _} interpolates the supplied type" do
+    test "{:requires_options, _} names the type by its label" do
       assert Errors.message({:requires_options, "select"}) ==
-               "Field type 'select' requires options"
+               "Field type 'Select Dropdown' requires options"
     end
 
     test "{:missing_required_keys, _} joins the keys" do

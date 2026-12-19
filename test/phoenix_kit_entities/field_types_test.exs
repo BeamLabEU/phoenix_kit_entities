@@ -363,7 +363,7 @@ defmodule PhoenixKitEntities.FieldTypesTest do
       assert {:error, {:requires_options, "select"}} = FieldTypes.validate_field(field)
 
       assert PhoenixKitEntities.Errors.message({:requires_options, "select"}) ==
-               "Field type 'select' requires options"
+               "Field type 'Select Dropdown' requires options"
     end
 
     test "rejects select field with empty options" do

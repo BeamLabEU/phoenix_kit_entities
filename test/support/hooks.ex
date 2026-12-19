@@ -37,6 +37,12 @@ defmodule PhoenixKitEntities.Test.Hooks do
       Languages.put_request_locale(dialect)
     end
 
+    # The interface language, as core's locale hook sets it for the LiveView
+    # process — `LiveCase.with_gettext_locale/2` puts it in the session.
+    with %{"pk_test_gettext_locale" => locale} when is_binary(locale) <- session do
+      Gettext.put_locale(locale)
+    end
+
     socket =
       socket
       |> assign(:current_locale, session["phoenix_kit_test_locale"] || "en-US")

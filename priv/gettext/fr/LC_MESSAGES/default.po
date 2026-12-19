@@ -130,3 +130,144 @@ msgstr "Le formulaire ne peut pas être envoyé car la vérification n’a pas p
 
 msgid "The verification could not start. Please reload the page."
 msgstr "La vérification n’a pas pu démarrer. Veuillez recharger la page."
+
+#: lib/phoenix_kit_entities/relations.ex:704
+#: lib/phoenix_kit_entities/web/data_form.ex:2012
+#: lib/phoenix_kit_entities/web/data_form.ex:2163
+#: lib/phoenix_kit_entities/web/data_navigator.ex:921
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1181
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1329
+#, elixir-autogen, elixir-format
+msgid "Archived"
+msgstr "Archivé"
+
+#: lib/phoenix_kit_entities/field_types.ex:463
+#, elixir-autogen, elixir-format
+msgid "Checkboxes"
+msgstr "Cases à cocher"
+
+#: lib/phoenix_kit_entities/relations.ex:703
+#: lib/phoenix_kit_entities/web/data_form.ex:2000
+#: lib/phoenix_kit_entities/web/data_form.ex:2151
+#: lib/phoenix_kit_entities/web/data_navigator.ex:920
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1324
+#, elixir-autogen, elixir-format
+msgid "Draft"
+msgstr "Brouillon"
+
+#: lib/phoenix_kit_entities/web/entity_form.ex:1441
+#, elixir-autogen, elixir-format
+msgid "Field type '%{type}' requires at least one option"
+msgstr "Le type de champ « %{type} » nécessite au moins une option"
+
+#: lib/phoenix_kit_entities/errors.ex:168
+#, elixir-autogen, elixir-format
+msgid "Field type '%{type}' requires options"
+msgstr "Le type de champ « %{type} » nécessite des options"
+
+#: lib/phoenix_kit_entities/components/live_data_form.ex:1160
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1008
+#: lib/phoenix_kit_entities/web/data_show.ex:336
+#, elixir-autogen, elixir-format
+msgid "No"
+msgstr "Non"
+
+#: lib/phoenix_kit_entities/relations.ex:706
+#: lib/phoenix_kit_entities/web/data_form.ex:2006
+#: lib/phoenix_kit_entities/web/data_form.ex:2157
+#: lib/phoenix_kit_entities/web/data_navigator.ex:919
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1167
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1319
+#: lib/phoenix_kit_entities/web/entities_settings.ex:719
+#, elixir-autogen, elixir-format
+msgid "Published"
+msgstr "Publié"
+
+#: lib/phoenix_kit_entities/field_types.ex:462
+#, elixir-autogen, elixir-format
+msgid "Radio Buttons"
+msgstr "Boutons radio"
+
+#: lib/phoenix_kit_entities/field_types.ex:461
+#, elixir-autogen, elixir-format
+msgid "Select Dropdown"
+msgstr "Liste déroulante"
+
+#: lib/phoenix_kit_entities/components/live_data_form.ex:1159
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1007
+#: lib/phoenix_kit_entities/web/data_show.ex:336
+#, elixir-autogen, elixir-format
+msgid "Yes"
+msgstr "Oui"
+
+#: lib/phoenix_kit_entities/web/hooks.ex:41
+#, elixir-autogen, elixir-format
+msgid "Entity '%{name}' was archived in another session."
+msgstr "L'entité « %{name} » a été archivée dans une autre session."
+
+#: lib/phoenix_kit_entities/web/hooks.ex:44
+#, elixir-autogen, elixir-format
+msgid "Entity '%{name}' was unpublished in another session."
+msgstr "L'entité « %{name} » a été dépubliée dans une autre session."
+
+#: lib/phoenix_kit_entities/field_types.ex:462
+#, elixir-autogen, elixir-format
+msgid "Decimal"
+msgstr "Nombre décimal"
+
+#: lib/phoenix_kit_entities/field_types.ex:417
+#, elixir-autogen, elixir-format
+msgid "Exact decimal number — money, rates, anything that must not round"
+msgstr "Nombre décimal exact : montants, taux et tout ce qui ne doit pas être arrondi"
+
+#: lib/phoenix_kit_entities/relations.ex:705
+#, elixir-autogen, elixir-format
+msgid "In trash"
+msgstr "Dans la corbeille"
+
+#: lib/phoenix_kit_entities/web/data_navigator.ex:922
+#, elixir-autogen, elixir-format
+msgid "Trashed"
+msgstr "Dans la corbeille"
+
+#: lib/phoenix_kit_entities/web/data_navigator.ex:923
+#: lib/phoenix_kit_entities/web/data_navigator.ex:939
+#, elixir-autogen, elixir-format
+msgid "Unknown"
+msgstr "Inconnu"
+
+#: lib/phoenix_kit_entities/web/data_navigator.ex:405
+#, elixir-autogen, elixir-format
+msgid "Status updated to %{status}"
+msgstr "Statut mis à jour : %{status}"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:142
+#, elixir-autogen, elixir-format
+msgid "Failed to enable entities: %{reason}"
+msgstr "Impossible d'activer les entités : %{reason}"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:167
+#, elixir-autogen, elixir-format
+msgid "Failed to disable entities: %{reason}"
+msgstr "Impossible de désactiver les entités : %{reason}"
+
+#: lib/phoenix_kit_entities/errors.ex:144
+#: lib/phoenix_kit_entities/errors.ex:160
+#, elixir-autogen, elixir-format
+msgid "a record is not valid (%{errors})"
+msgstr "un enregistrement n'est pas valide (%{errors})"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:133
+#, elixir-autogen, elixir-format
+msgid "Entities system enabled successfully"
+msgstr "Système d'entités activé avec succès"
+
+#: lib/phoenix_kit_entities/web/entities_settings.ex:158
+#, elixir-autogen, elixir-format
+msgid "Entities system disabled successfully"
+msgstr "Système d'entités désactivé avec succès"
+
+#: lib/phoenix_kit_entities/errors.ex:137
+#, elixir-autogen, elixir-format
+msgid "Nothing was imported: %{reason}"
+msgstr "Rien n'a été importé : %{reason}"

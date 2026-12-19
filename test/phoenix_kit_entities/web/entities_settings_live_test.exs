@@ -1,12 +1,14 @@
 defmodule PhoenixKitEntities.Web.EntitiesSettingsLiveTest do
   use PhoenixKitEntities.LiveCase, async: false
 
+  alias Ecto.Adapters.SQL
   alias PhoenixKit.Test.Fixtures
   alias PhoenixKit.Utils.Routes
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.FieldTypes
   alias PhoenixKitEntities.Mirror.Storage
   alias PhoenixKitEntities.Test.MirrorDir
+  alias PhoenixKitEntities.Test.Repo, as: TestRepo
   alias PhoenixKitEntities.Web.EntitiesSettings
 
   setup do
@@ -29,6 +31,28 @@ defmodule PhoenixKitEntities.Web.EntitiesSettingsLiveTest do
       assert html =~ "<title>Entities</title>"
       assert %{section: {"Settings", settings_path}, crumbs: []} = page_trail(html)
       assert String.ends_with?(settings_path, "/admin/settings")
+    end
+  end
+
+  describe "a refused system-switch write" do
+    for {event, message} <- [
+          {"enable_entities", "Failed to enable entities: a record is not valid"},
+          {"disable_entities", "Failed to disable entities: a record is not valid"}
+        ] do
+      test "#{event} shows the reason instead of crashing", %{conn: conn} = ctx do
+        conn = put_test_scope(conn, settings_scope(user_uuid: ctx.actor_uuid))
+
+        # A row holding `value_json` refuses a plain value on top of it, so the
+        # write comes back as `{:error, changeset}`.
+        SQL.query!(
+          TestRepo,
+          ~s|UPDATE phoenix_kit_settings SET value = NULL, value_json = '{"a": 1}' WHERE key = 'entities_enabled'|
+        )
+
+        {:ok, view, _html} = live(conn, "/en/admin/settings/entities")
+
+        assert render_hook(view, unquote(event), %{}) =~ unquote(message)
+      end
     end
   end
 

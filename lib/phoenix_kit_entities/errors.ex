@@ -36,6 +36,8 @@ defmodule PhoenixKitEntities.Errors do
 
   use Gettext, backend: PhoenixKitEntities.Gettext
 
+  alias PhoenixKitEntities.FieldTypes
+
   @typedoc """
   Plain atoms returned by the Entities public API.
   """
@@ -163,7 +165,7 @@ defmodule PhoenixKitEntities.Errors do
   end
 
   def message({:requires_options, type}) when is_binary(type) do
-    gettext("Field type '%{type}' requires options", type: type)
+    gettext("Field type '%{type}' requires options", type: FieldTypes.label_for(type))
   end
 
   def message({:missing_required_keys, keys}) when is_list(keys) do
