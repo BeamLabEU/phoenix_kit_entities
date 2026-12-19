@@ -131,9 +131,17 @@ defmodule PhoenixKitEntities.PublicFormTurnstileSanitizedTest do
 
   test "the texts stay hidden and the live region stays empty: nothing stray is shown",
        %{clean: clean, raw: raw} do
-    # Hidden by a plain inline style, which the allow-list keeps.
+    # Hidden by a plain inline style, which the allow-list keeps. The sanitizer
+    # may write the declaration back its own way (MDEx 0.15 drops the space
+    # after the colon), so it is compared without whitespace.
     assert [wrapper] =
-             LazyHTML.query(clean, "form div[style='display: none']") |> Enum.to_list()
+             clean
+             |> LazyHTML.query("form div[style]")
+             |> Enum.filter(fn div ->
+               div
+               |> LazyHTML.attribute("style")
+               |> Enum.map(&String.replace(&1, ~r/[\s;]/, "")) == ["display:none"]
+             end)
 
     assert wrapper |> LazyHTML.query(".entity-turnstile-text-wait") |> Enum.any?()
 
