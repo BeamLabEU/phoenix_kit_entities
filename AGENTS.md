@@ -126,8 +126,10 @@ Repo-local aliases:
 - **Gettext:** own backend `PhoenixKitEntities.Gettext` over `priv/gettext`
   (`en`, `et`, `ru`, plus `de` and `fr`, which carry only the strings a
   visitor of the public form can see and a few admin strings (statuses, the
-  choice and decimal field types, yes/no) — an msgid they lack renders in English, as
-  for any locale). The catalogues are **hand-maintained** — there is no
+  choice and decimal field types, yes/no, the "another session" flashes and
+  the settings-switch and import-failure messages) — an msgid they lack
+  renders in English, as for any locale). The catalogues are
+  **hand-maintained** — there is no
   `mix gettext.extract` step in this repo's workflow; add msgids by hand.
   `gettext_noop/1` anchors extraction at definition sites (permission label,
   tab labels) so they survive rewording elsewhere. Three invariants are pinned
@@ -175,6 +177,17 @@ Repo-local aliases:
 - **Edit forms open on the viewing language.** The entity and entity-data forms
   pass `open_on: :viewing_language` to `mount_multilang/2` for an existing
   record and the main language for a new one, whose required fields live there.
+- **An entity update sends a page back to the list only when the entity
+  leaves `published`** (`Web.Hooks.left_published?/2`, shared by the record
+  list, the record form and the entity form's spectators). A draft or archived
+  entity that is saved again just refreshes the page: its own record list
+  saves it on the first drag.
+- **The project Data tab takes its language from `session["locale"]`.** A
+  nested LiveView's connected process starts with no locale, so
+  `Web.ProjectDataLive` sets this module's Gettext backend there (never in the
+  static render, which runs in the host page's process) and passes the
+  language explicitly to `Routes.path/2` and to the `lang:` reads —
+  `Routes.path/1` would read core's backend, which that process never has.
 - **PII guardrail at the source:** never log `email`, `phone`, free-text
   `description` fields, raw `data` JSONB blobs, or any user-typed field. Safe
   metadata: `name`, `display_name`, `slug`, `status`, derived counts, FK uuids.

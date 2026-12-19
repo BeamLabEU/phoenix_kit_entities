@@ -119,6 +119,60 @@ defmodule PhoenixKitEntities.Web.StatusTranslationLiveTest do
     end
   end
 
+  # Only leaving "published" sends the viewer away. A draft or archived entity
+  # that is saved again was not unpublished by anybody, and the page it is open
+  # on keeps working.
+  describe "an entity that was not published and is saved again" do
+    for status <- ["draft", "archived"] do
+      test "record list stays open (#{status})", %{conn: conn} = ctx do
+        entity = create_entity(ctx.actor_uuid, "status_kept", unquote(status))
+        conn = admin_conn(conn, ctx, "en")
+        {:ok, view, _html} = live(conn, "/en/admin/entities/status_kept/data")
+
+        {:ok, _} = Entities.update_entity(entity, %{display_name_plural: "Renamed records"})
+
+        refute render(view) =~ "in another session"
+        assert page_title(view) =~ "Renamed records"
+      end
+
+      test "record form stays open (#{status})", %{conn: conn} = ctx do
+        entity = create_entity(ctx.actor_uuid, "status_kept", unquote(status))
+        conn = admin_conn(conn, ctx, "en")
+        {:ok, view, _html} = live(conn, "/en/admin/entities/status_kept/data/new")
+
+        {:ok, _} = Entities.update_entity(entity, %{display_name: "Renamed"})
+
+        assert render(view) =~ "Entity schema updated. Form revalidated."
+        refute render(view) =~ "in another session"
+      end
+
+      test "a spectator of the entity form stays on it (#{status})", %{conn: conn} = ctx do
+        entity = create_entity(ctx.actor_uuid, "status_kept", unquote(status))
+        conn = admin_conn(conn, ctx, "en")
+        {:ok, view, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+        :sys.replace_state(view.pid, fn state ->
+          %{state | socket: Phoenix.Component.assign(state.socket, :lock_owner?, false)}
+        end)
+
+        {:ok, _} = Entities.update_entity(entity, %{display_name: "Renamed"})
+
+        assert render(view) =~ "Entity updated in another session."
+      end
+    end
+
+    test "a draft entity that is archived says nothing about unpublishing",
+         %{conn: conn} = ctx do
+      entity = create_entity(ctx.actor_uuid, "status_kept", "draft")
+      conn = admin_conn(conn, ctx, "en")
+      {:ok, view, _html} = live(conn, "/en/admin/entities/status_kept/data")
+
+      {:ok, _} = Entities.update_entity(entity, %{status: "archived"})
+
+      refute render(view) =~ "in another session"
+    end
+  end
+
   describe "record card preview" do
     for {locale, yes, no} <- [
           {"ru", "Да", "Нет"},

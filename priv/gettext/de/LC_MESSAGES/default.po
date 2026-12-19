@@ -218,7 +218,7 @@ msgstr "Dezimalzahl"
 #: lib/phoenix_kit_entities/field_types.ex:417
 #, elixir-autogen, elixir-format
 msgid "Exact decimal number — money, rates, anything that must not round"
-msgstr "Exakte Dezimalzahl – Geldbeträge, Steuersätze und alles, was nicht gerundet werden darf"
+msgstr "Exakte Dezimalzahl – Geldbeträge, Sätze und alles, was nicht gerundet werden darf"
 
 #: lib/phoenix_kit_entities/relations.ex:705
 #, elixir-autogen, elixir-format

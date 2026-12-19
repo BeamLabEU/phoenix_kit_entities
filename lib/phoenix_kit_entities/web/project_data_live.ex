@@ -28,26 +28,36 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
 
   @impl true
   def mount(_params, session, socket) do
+    locale = session_locale(session)
+
     # The connected LiveView is a fresh process. The static render runs in the
     # host page's process, which keeps whatever locale it has: never write there.
-    if connected?(socket), do: put_locale(session["locale"])
+    if connected?(socket), do: put_locale(locale)
 
+    # Names and titles in the page's language too, as the admin pages read
+    # them (`lang: nil` is the primary language).
+    lang = [lang: locale]
     entity_uuid = get_in(session, ["config", "entity_uuid"])
-    entity = entity_uuid && safe(fn -> PhoenixKitEntities.get_entity(entity_uuid) end)
+    entity = entity_uuid && safe(fn -> PhoenixKitEntities.get_entity(entity_uuid, lang) end)
 
     {records, total} =
       if entity do
-        records = safe(fn -> EntityData.list_by_entity(entity.uuid) end) || []
+        records = safe(fn -> EntityData.list_by_entity(entity.uuid, lang) end) || []
         {Enum.take(records, @records_limit), length(records)}
       else
         {[], 0}
       end
 
     candidates =
-      if entity, do: [], else: safe(fn -> PhoenixKitEntities.list_active_entities() end) || []
+      if entity,
+        do: [],
+        else: safe(fn -> PhoenixKitEntities.list_active_entities(lang) end) || []
 
     {:ok,
      assign(socket,
+       # The links name the language themselves: `Routes.path/1` reads it from
+       # core's Gettext backend, which the connected process never had set.
+       locale: locale,
        project_uuid: session["project_uuid"],
        entity: entity,
        records: records,
@@ -68,13 +78,13 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
             <p class="text-xs opacity-60">{records_label(@total)}</p>
           </div>
           <.link
-            navigate={Routes.path("/admin/entities/#{@entity.name}/data/new")}
+            navigate={Routes.path("/admin/entities/#{@entity.name}/data/new", locale: @locale)}
             class="btn btn-primary btn-sm gap-1"
           >
             {gettext("New record")}
           </.link>
           <.link
-            navigate={Routes.path("/admin/entities/#{@entity.name}/data")}
+            navigate={Routes.path("/admin/entities/#{@entity.name}/data", locale: @locale)}
             class="btn btn-ghost btn-sm gap-1"
           >
             {gettext("Open in Entities")}
@@ -101,7 +111,11 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
                 <tr :for={record <- @records} class="hover:bg-base-200/40">
                   <td class="max-w-64">
                     <.link
-                      navigate={Routes.path("/admin/entities/#{@entity.name}/data/#{record.uuid}")}
+                      navigate={
+                        Routes.path("/admin/entities/#{@entity.name}/data/#{record.uuid}",
+                          locale: @locale
+                        )
+                      }
                       class="link link-hover font-medium truncate block"
                     >
                       {record.title}
@@ -167,7 +181,7 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
   # The hub embeds this LiveView in its own process, which starts with no
   # locale, and passes the page's language (a dialect or a base code) in the
   # session. A process that already has a locale keeps it.
-  defp put_locale(locale) when is_binary(locale) and locale != "" do
+  defp put_locale(locale) when is_binary(locale) do
     if process_locale?() do
       :ok
     else
@@ -175,7 +189,10 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
     end
   end
 
-  defp put_locale(_), do: :ok
+  defp put_locale(nil), do: :ok
+
+  defp session_locale(%{"locale" => locale}) when is_binary(locale) and locale != "", do: locale
+  defp session_locale(_session), do: nil
 
   # The keys Gettext stores a process's locale under: the global one, core's
   # backend and this module's.

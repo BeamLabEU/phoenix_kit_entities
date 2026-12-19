@@ -1274,13 +1274,10 @@ defmodule PhoenixKitEntities.Web.EntityForm do
     entity = Entities.get_entity!(entity_uuid)
     locale = socket.assigns[:current_locale] || "en"
 
-    if entity.status != "published" do
+    if Hooks.left_published?(socket.assigns.entity, entity) do
       {:noreply,
        socket
-       |> put_flash(
-         :warning,
-         Hooks.unavailable_entity_message(entity)
-       )
+       |> put_flash(:warning, Hooks.unavailable_entity_message(entity))
        |> redirect(to: Routes.path("/admin/entities", locale: locale))}
     else
       {:noreply,

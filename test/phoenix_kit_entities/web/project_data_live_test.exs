@@ -6,7 +6,9 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
 
   use PhoenixKitEntities.LiveCase, async: false
 
+  alias PhoenixKit.Modules.Languages
   alias PhoenixKit.Utils.Date, as: UtilsDate
+  alias PhoenixKit.Utils.Routes
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.EntityData
   alias PhoenixKitEntities.Web.ProjectDataLive
@@ -46,7 +48,7 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
       "locale" => "ru-RU"
     }
 
-    {:ok, record: record, session: session}
+    {:ok, entity: entity, record: record, session: session}
   end
 
   test "speaks the language the host page passes, dates included", %{conn: conn} = ctx do
@@ -55,6 +57,52 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
     assert html =~ "Опубликован"
     assert html =~ UtilsDate.format_date_with_user_format(ctx.record.date_updated)
     refute html =~ Calendar.strftime(ctx.record.date_updated, "%b %-d, %Y")
+  end
+
+  # `Routes.path/1` takes the language from core's Gettext backend, which the
+  # connected process never has: the links name the language themselves.
+  test "its links keep the page's language once connected", %{conn: conn} = ctx do
+    {:ok, _} = Languages.enable_system()
+    {:ok, _} = Languages.add_language("ru")
+
+    {:ok, view, _html} = live_isolated(conn, ProjectDataLive, session: ctx.session)
+
+    for path <- ["/data", "/data/new", "/data/#{ctx.record.uuid}"] do
+      href = Routes.path("/admin/entities/project_tab#{path}", locale: "ru")
+
+      assert href =~ "/ru/admin/entities/project_tab"
+      assert has_element?(view, ~s|a[href="#{href}"]|)
+    end
+  end
+
+  test "names the entity and its records in the page's language", %{conn: conn} = ctx do
+    {:ok, _} =
+      Entities.update_entity(ctx.entity, %{
+        settings: %{"translations" => %{"ru-RU" => %{"display_name_plural" => "Вкладки"}}}
+      })
+
+    {:ok, _} =
+      EntityData.update_data(ctx.record, %{
+        data: %{
+          "_primary_language" => "en-US",
+          "en-US" => %{"name" => "First"},
+          "ru-RU" => %{"_title" => "Первый"}
+        }
+      })
+
+    {:ok, view, _html} = live_isolated(conn, ProjectDataLive, session: ctx.session)
+
+    assert has_element?(view, "h3", "Вкладки")
+    assert has_element?(view, "td a", "Первый")
+  end
+
+  test "a session without a language renders the primary one", %{conn: conn} = ctx do
+    session = Map.delete(ctx.session, "locale")
+
+    {:ok, view, _html} = live_isolated(conn, ProjectDataLive, session: session)
+
+    assert has_element?(view, "h3", "Project Tabs")
+    assert has_element?(view, "td a", "First")
   end
 
   # The static render runs in the host page's process (here, the test's).

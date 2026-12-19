@@ -34,9 +34,19 @@ defmodule PhoenixKitEntities.Web.Hooks do
   end
 
   @doc false
+  # Whether an update took the page's entity out of "published": `previous` is
+  # the entity the page holds, `entity` the stored one. Only that transition
+  # sends the viewer back to the list. A draft or archived entity that is
+  # saved again (renamed, a field added, the first drag flipping its sort
+  # mode) is still the entity the page opened, and nobody unpublished it.
+  def left_published?(%{status: "published"}, %{status: status}), do: status != "published"
+  def left_published?(_previous, _entity), do: false
+
+  @doc false
   # The flash for a page whose entity another session archived or moved back
-  # to draft. One sentence per case: a status word cannot be interpolated into
-  # a translated sentence (it has to agree with the noun).
+  # to draft (see `left_published?/2`). One sentence per case: a status word
+  # cannot be interpolated into a translated sentence (it has to agree with
+  # the noun).
   def unavailable_entity_message(%{status: "archived", display_name: name}),
     do: gettext("Entity '%{name}' was archived in another session.", name: name)
 
