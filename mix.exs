@@ -157,8 +157,12 @@ defmodule PhoenixKitEntities.MixProject do
       # suite. Gitignoring them is not enough: Hex globs `files:` off DISK, not
       # out of git, so an untracked-but-present file still ships. Without this,
       # consumers get a pile of bogus entity JSON in exactly the directory
-      # `Storage.default_path/0` reads back.
-      exclude_patterns: ["priv/entities/"]
+      # `Storage.default_path/0` reads back. `priv/mirror_test/` is the same
+      # hazard: Test.MirrorDir's scratch directories, which a crashed run can
+      # leave behind. No trailing slash on the patterns: with one, the FILES
+      # are excluded but the empty directory entry still ships (verified by
+      # building the tarball and listing it).
+      exclude_patterns: ["priv/entities", "priv/mirror_test"]
     ]
   end
 

@@ -26,3 +26,7 @@ phoenix_kit_entities-*.tar
 # to the suite), and because mix.exs ships `priv` every one was published to Hex
 # and landed in consumers' priv/entities/ — the directory default_path/0 reads.
 /priv/entities/
+
+# Test.MirrorDir's scratch mirror directories, same hazard as priv/entities/:
+# Hex globs files: off DISK, so a file a crashed run leaves behind would ship.
+/priv/mirror_test/
