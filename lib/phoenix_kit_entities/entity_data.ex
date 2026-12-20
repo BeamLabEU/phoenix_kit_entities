@@ -1841,12 +1841,16 @@ defmodule PhoenixKitEntities.EntityData do
   end
 
   # Core V169 is what makes `phoenix_kit_entity_data.created_by_uuid` nullable.
-  # This module pins core from Hex, so it runs against installs on both sides of
-  # that line and has to ask the DATABASE, not the compiled dependency.
+  # The core floor is past V169, but the gate asks the DATABASE, not the
+  # compiled dependency, and a database can lag the code: an app that boots
+  # before its release task migrates, or a host that has not run
+  # `mix phoenix_kit.update` yet, runs a post-V169 core against a pre-V169
+  # schema. Deleting the gate would reintroduce the 23502 on anonymous
+  # submissions in exactly that window, so it stays.
   #
   # The constant must track the real migration number: nothing reserves one, so
   # a version renumbered before merge would leave this pointing at a different
-  # migration entirely. Delete the gate once the core floor is past it.
+  # migration entirely.
   @anonymous_creator_version 169
   @anonymous_creator_cache_key {__MODULE__, :anonymous_creator_supported?}
 

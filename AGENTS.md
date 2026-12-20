@@ -655,8 +655,8 @@ Support modules under `test/support/`:
   it. A mirror test that points the setting at `System.tmp_dir!/0` reads and
   writes the shared default directory instead.
 
-Excluded tags: `:integration` without a DB, and `:needs_unreleased_core`
-always (see TODOs).
+Excluded tags: `:integration` without a DB, and `:maintenance_db` without the
+maintenance database.
 
 ```bash
 mix test test/phoenix_kit_entities_test.exs   # behaviour callbacks, incl. version/0 vs mix.exs
@@ -773,16 +773,6 @@ table.
 
 ## TODOs
 
-- The `:needs_unreleased_core` tag on
-  `test/phoenix_kit_entities/entity_data_created_by_test.exs` gates the
-  anonymous-creator behaviour on core making
-  `phoenix_kit_entity_data.created_by_uuid` nullable. The pinned core now
-  ships that migration, so run
-  `PGDATABASE=phoenix_kit_entities_v169_test mix test --include needs_unreleased_core`
-  against a SEPARATE database (the suite migrates whatever it is pointed at,
-  and `anonymous_creator_supported?/0` caches in `:persistent_term`); when it
-  is green, drop the moduletag, the gate it tests, and the exclusion in
-  `test_helper.exs`.
 - `entities_children/1` exists only for core releases that dispatch the 1-arity
   `dynamic_children` callback. Once the floor is past releases that pass the
   locale explicitly, delete it and keep `entities_children/2`.

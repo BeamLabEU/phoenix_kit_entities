@@ -188,20 +188,6 @@ end
 # ecommerce, projects and staff.
 {:ok, _pid} = PhoenixKit.Users.RateLimiter.Backend.start_link([])
 
-# Tests for behaviour that exists in local core but not in the released pin.
-# They fail against Hex because the feature isn't there yet, so the default run
-# skips them:
-#
-#     PHOENIX_KIT_PATH=../phoenix_kit PGDATABASE=phoenix_kit_entities_v169_test \
-#       mix test --include needs_unreleased_core
-#
-# Currently: core V169, which makes `phoenix_kit_entity_data.created_by_uuid`
-# nullable so an anonymous public submission stores NULL instead of being
-# attributed to the first admin. Point that run at its OWN database — the suite
-# migrates whatever it is given, so reusing the normal test database would move
-# it to V169 and flip the default run's expectations.
-#
-# Delete each from the tests and this line once the pin catches up.
 # The SchemaOwnerGuard tests create and drop scratch databases of their own
 # through the `postgres` maintenance database, with the PG* env defaults
 # every package in this ecosystem uses. A role that can reach the test
@@ -263,8 +249,7 @@ maintenance_db_available =
 exclude =
   [
     if(!repo_available, do: :integration),
-    if(!maintenance_db_available, do: :maintenance_db),
-    :needs_unreleased_core
+    if(!maintenance_db_available, do: :maintenance_db)
   ]
   |> Enum.filter(& &1)
 
