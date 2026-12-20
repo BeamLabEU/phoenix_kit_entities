@@ -1,4 +1,4 @@
-# Release 0.10.0 report (2026-12-20)
+# Release 0.10.0 review — Claude (2026-12-20)
 
 Written by the agent that prepared the release, for re-checking by others.
 Range reviewed: `v0.9.0..HEAD` (10 commits, PR #60 plus follow-ups and two
@@ -12,7 +12,7 @@ lock refreshes), then the release commit itself.
 | `test/core_pin_conformance_test.exs` | `@must_admit` now 3.13.0, 3.13.1, 3.14.0, 3.99.9; `@must_reject` adds 3.7.0 and 3.12.9; moduledoc and messages say 3.13.0 |
 | `AGENTS.md` (`CLAUDE.md` is the same file) | "Depends on" and the pin landmine name 3.13.0 |
 | `CHANGELOG.md` | `## 0.10.0 - 2026-12-20` entry |
-| this file | the report |
+| `dev_docs/release_reviews/0.10.0/CLAUDE_REVIEW.md` | this review (first committed as `dev_docs/2026-12-20-release-0.10.0-report.md`, moved by the dev_docs reorganisation below) |
 
 `mix.lock` was already on `phoenix_kit` 3.13.0 (commit `975c952`), so
 `mix deps.get` changed nothing.
@@ -116,3 +116,27 @@ git diff v0.9.0..v0.10.0 -- lib            # the reviewed code range (after tagg
   of `v0.9.0`) and its push, then `gh release create v0.10.0` if the repo uses
   GitHub releases (check with `gh release list`). The order is push → publish
   → tag, per AGENTS.md. A tag must never come before a successful publish.
+
+## Addendum: dev_docs reorganisation (after the release commit)
+
+A follow-up commit adopts core's `dev_docs` layout (`AGENTS.md` → "dev_docs",
+`dev_docs/README.md`). The only shipped file it touches is the comment in
+`lib/phoenix_kit_entities/presence_helpers.ex` that cites a moved path, so the
+package contents for 0.10.0 are otherwise unchanged. Moves (all `git mv`, with
+links updated):
+
+| From | To |
+|---|---|
+| `2026-12-20-release-0.10.0-report.md` | `release_reviews/0.10.0/CLAUDE_REVIEW.md` |
+| `2026-09-27-relations-codex-review.md` | `release_reviews/0.5.0/CODEX_REVIEW.md` |
+| `2026-09-27-relations-follow-up.md` | `release_reviews/0.5.0/FOLLOW_UP.md` |
+| `2026-09-27-relations-review-repro.exs` | `release_reviews/0.5.0/review_repro.exs` |
+| `2026-09-27-relations-handoff.md` | `handoffs/2026-09-27-relations.md` |
+| `2026-08-28-quality-sweep.md` | `audits/2026-08-28-quality-sweep-audit.md` |
+| `quality-sweep-baselines/2026-04-25/{TRIAGE,DELTA_AUDIT}.md` + PNGs | `audits/2026-04-25-quality-sweep/` (PNGs under `screenshots/`) |
+| `pull_requests/2026/0e84bab-multilang-data-form-flattening/` (a direct commit, not a PR) | `reviews/2026-07-29-multilang-data-form-flattening/` |
+| `guides/entity-data-lifecycle.md` | `guides/2026-09-08-entity-data-lifecycle.md` |
+
+Also fixed: a broken link in `TRIAGE.md` that pointed at a local agent memory note.
+To check: `git grep -n` for any of the old paths should only find this table
+and old CHANGELOG entries.

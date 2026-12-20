@@ -474,7 +474,7 @@ defmodule PhoenixKitEntities.RelationsTest do
     end
   end
 
-  # Regression tests from the Codex review (dev_docs/2026-09-27-relations-codex-review.md).
+  # Regression tests from the Codex review (dev_docs/release_reviews/0.5.0/CODEX_REVIEW.md).
   describe "review regressions" do
     setup ctx do
       user_uuid = Ecto.UUID.generate()

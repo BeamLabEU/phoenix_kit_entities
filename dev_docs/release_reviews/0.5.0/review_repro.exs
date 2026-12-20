@@ -1,5 +1,5 @@
 # Review-only regression probes: all six intentionally fail on the 0.5.0 handoff.
-# Run explicitly: PGPOOL=6 mix test dev_docs/2026-09-27-relations-review-repro.exs
+# Run explicitly: PGPOOL=6 mix test dev_docs/release_reviews/0.5.0/review_repro.exs
 # Kept outside test/ so these do not change the normal suite.
 
 defmodule PhoenixKitEntities.RelationsReviewTest do

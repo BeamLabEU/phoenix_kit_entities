@@ -1,10 +1,10 @@
 # Relations 0.5.0: follow-up to the Codex review
 
-Responds to [2026-09-27-relations-codex-review.md](2026-09-27-relations-codex-review.md)
+Responds to [CODEX_REVIEW.md](CODEX_REVIEW.md)
 (not edited, per convention). All six findings were confirmed with the review's
 own probes before any change, and all six are fixed. The probes in
-[2026-09-27-relations-review-repro.exs](2026-09-27-relations-review-repro.exs)
-now pass: `PGPOOL=6 mix test dev_docs/2026-09-27-relations-review-repro.exs` →
+[review_repro.exs](review_repro.exs)
+now pass: `PGPOOL=6 mix test dev_docs/release_reviews/0.5.0/review_repro.exs` →
 6 tests, 0 failures.
 
 Each finding is also pinned in the regular suite, in the `"review regressions"`

@@ -1,12 +1,12 @@
 # Relations 0.5.0 — Codex review
 
 Reviewed 2026-09-27 against the uncommitted working tree based on `2402907`, using
-[the handoff](2026-09-27-relations-handoff.md). **Hold release for the findings below.**
+[the handoff](../../handoffs/2026-09-27-relations.md). **Hold release for the findings below.**
 No implementation changes, commits, pushes, tags or publishing were performed.
 
 The existing relation tests pass, but six additional regression probes fail on
 observable behavior. They are preserved in
-[2026-09-27-relations-review-repro.exs](2026-09-27-relations-review-repro.exs), outside
+[review_repro.exs](review_repro.exs), outside
 `test/` so the regular suite is unchanged. Assertions describe the desired
 behavior; these are intentionally failing review evidence, not a passing gate.
 
@@ -174,7 +174,7 @@ issue.
   assertion, after fixture setup completed. Run explicitly:
 
   ```bash
-  PGPOOL=6 mix test dev_docs/2026-09-27-relations-review-repro.exs
+  PGPOOL=6 mix test dev_docs/release_reviews/0.5.0/review_repro.exs
   ```
 
 - `mix precommit`: **passed**, including compile with warnings as errors,
