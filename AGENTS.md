@@ -10,10 +10,10 @@ entity are stored as *entity data* rows sharing one JSONB shape. It implements
 the `PhoenixKit.Module` behaviour, so a host app gets the admin UI, settings,
 permissions, migrations and routes by adding the dependency — no wiring.
 
-- **Depends on:** `phoenix_kit` `>= 3.7.0 and < 4.0.0` (Hex; floor 3.7.0 — the
-  first core with `PhoenixKit.Integrations.Turnstile`, which the public form's
-  Turnstile option calls — ceiling open through core 3.x), `phoenix_live_view` `~> 1.0`,
-  `gettext` `~> 1.0`. `lazy_html` is test-only (`Phoenix.LiveViewTest`'s HTML
+- **Depends on:** `phoenix_kit` `>= 3.13.0 and < 4.0.0` (Hex; floor 3.13.0 —
+  the core release 0.10.0 is built and tested against; the public form's
+  Turnstile option alone needs 3.7.0+ — ceiling open through core 3.x),
+  `phoenix_live_view` `~> 1.0`, `gettext` `~> 1.0`. `lazy_html` is test-only (`Phoenix.LiveViewTest`'s HTML
   parser). No sibling `phoenix_kit_*` deps.
 - **Consumed by:** `phoenix_kit_catalogue` (attribute sets are MANAGED
   blueprints) and `phoenix_kit_projects` (the "Data" project extension). Both
@@ -414,7 +414,7 @@ Repo-local aliases:
 - Narrowing the core pin to a three-segment `~> 3.5.x` breaks CONSUMERS only
   (`~> 3.5.x` excludes every 3.6+ core, so a host wanting both this module
   and a newer core gets an unsolvable dep set). Raising the floor of the
-  compound `>= 3.7.0 and < 4.0.0` pin is fine, and required whenever code
+  compound `>= 3.13.0 and < 4.0.0` pin is fine, and required whenever code
   starts calling a newer core API.
   `core_pin_conformance_test.exs` guards it; nothing else in this repo would
   notice.

@@ -1,3 +1,43 @@
+## 0.10.0 - 2026-12-20
+
+### Changed
+
+- **Core pin raised to `>= 3.13.0 and < 4.0.0`.** 3.13.0 is the core this
+  release is built and tested against; the ceiling stays open through every
+  core 3.x. Hosts on an older core must upgrade core first (and run
+  `mix phoenix_kit.update` for core's own migrations).
+- **A record list, record form or entity-form spectator leaves the page only
+  when the entity leaves `published`.** A draft or archived entity saved again
+  (renamed, a field added, the first drag flipping its sort mode) now just
+  refreshes the page instead of sending the viewer back to the list with a
+  misleading "unpublished" flash. (PR #60 review)
+- Dependencies refreshed, among them `phoenix_kit` 3.13.0, `phoenix_live_view`
+  1.2.18, `phoenix` 1.8.19, `ecto`/`ecto_sql` 3.15.0, `gettext` 1.1.0 and
+  `mdex` 0.15.3.
+
+### Fixed
+
+- The entity list shows each entity's status translated instead of the raw,
+  capitalised value. (PR #60)
+- The "another session" flash is one translated sentence per case
+  ("archived", "unpublished") instead of interpolating the raw status word.
+  (PR #60)
+- The decimal field type has a translated label and description in the type
+  picker and the field list.
+- Field-type names in the "requires options" errors are translated.
+- Boolean values in a record card's preview read "Yes"/"No" in the viewer's
+  language instead of `true`/`false`.
+- A refused write of the Entities system switch no longer crashes the settings
+  page: the reason is rendered through `Errors.message/1` instead of being
+  interpolated raw into the flash.
+- The project Data tab (`Web.ProjectDataLive`) speaks the host page's
+  language: it applies the session's locale in its connected process only
+  (never in the host page's process), reads entity and record names in that
+  language, links to the admin pages with an explicit locale, and formats
+  dates with core's user date format.
+- German and French catalogues carry the status, decimal-type, yes/no,
+  "another session", settings-switch and import-failure strings.
+
 ## 0.9.0 - 2026-11-29
 
 ### Added
