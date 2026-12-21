@@ -20,6 +20,7 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
   use Gettext, backend: PhoenixKitEntities.Gettext
 
   alias PhoenixKit.Modules.Languages.DialectMapper
+  alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKit.Utils.Routes
   alias PhoenixKitEntities.EntityData
@@ -62,7 +63,10 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
        entity: entity,
        records: records,
        total: total,
-       candidates: candidates
+       candidates: candidates,
+       # Read once here: `format_date_with_user_format/1` queries the setting
+       # on every call, which is one query per row.
+       date_settings: date_settings()
      )}
   end
 
@@ -127,7 +131,7 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
                     </span>
                   </td>
                   <td class="text-xs opacity-60 whitespace-nowrap">
-                    {format_date(record.date_updated)}
+                    {format_date(record.date_updated, @date_settings)}
                   </td>
                 </tr>
               </tbody>
@@ -199,8 +203,17 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
   defp process_locale?,
     do: Enum.any?([Gettext, PhoenixKitWeb.Gettext, PhoenixKitEntities.Gettext], &Process.get/1)
 
-  defp format_date(nil), do: "—"
-  defp format_date(date), do: UtilsDate.format_date_with_user_format(date)
+  # The zone goes in too: without it the date is the UTC one, not the site's.
+  defp date_settings do
+    ["date_format"]
+    |> Settings.get_settings_cached(%{"date_format" => "Y-m-d"})
+    |> Map.put("time_zone", UtilsDate.site_time_zone())
+  end
+
+  defp format_date(nil, _settings), do: "—"
+
+  defp format_date(date, settings),
+    do: UtilsDate.format_date_with_cached_settings(date, settings)
 
   # An entities DB hiccup degrades the tab to its empty state — a
   # contributed extension tab must never crash the host project page.

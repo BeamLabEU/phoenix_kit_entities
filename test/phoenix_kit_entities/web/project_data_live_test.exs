@@ -7,10 +7,12 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
   use PhoenixKitEntities.LiveCase, async: false
 
   alias PhoenixKit.Modules.Languages
+  alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKit.Utils.Routes
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.EntityData
+  alias PhoenixKitEntities.Test.Repo
   alias PhoenixKitEntities.Web.ProjectDataLive
 
   setup do
@@ -57,6 +59,42 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
     assert html =~ "Опубликован"
     assert html =~ UtilsDate.format_date_with_user_format(ctx.record.date_updated)
     refute html =~ Calendar.strftime(ctx.record.date_updated, "%b %-d, %Y")
+  end
+
+  test "reads the date format once, not once per row", %{conn: conn} = ctx do
+    one_row =
+      count_settings_queries(fn -> live_isolated(conn, ProjectDataLive, session: ctx.session) end)
+
+    for n <- 1..5 do
+      {:ok, _} =
+        EntityData.create(%{
+          entity_uuid: ctx.entity.uuid,
+          title: "Extra #{n}",
+          slug: "extra-#{n}",
+          status: "published",
+          data: %{},
+          created_by_uuid: ctx.record.created_by_uuid
+        })
+    end
+
+    six_rows =
+      count_settings_queries(fn -> live_isolated(conn, ProjectDataLive, session: ctx.session) end)
+
+    assert one_row > 0
+    assert six_rows == one_row
+  end
+
+  test "a date is the site's day, not the UTC one", %{conn: conn} = ctx do
+    {:ok, _} = Settings.update_setting("time_zone", "3")
+
+    ctx.record
+    |> Ecto.Changeset.change(date_updated: ~U[2026-03-10 23:30:00Z])
+    |> Repo.update!()
+
+    {:ok, _view, html} = live_isolated(conn, ProjectDataLive, session: ctx.session)
+
+    assert html =~ "2026-03-11"
+    refute html =~ "2026-03-10"
   end
 
   # `Routes.path/1` takes the language from core's Gettext backend, which the
@@ -126,6 +164,39 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
       {:ok, _socket} = ProjectDataLive.mount(%{}, ctx.session, socket)
 
       assert Process.get(PhoenixKitEntities.Gettext) == nil
+    end
+  end
+
+  # Queries that ask for the `date_format` setting, from any process: the
+  # connected LiveView queries in its own.
+  defp count_settings_queries(fun) do
+    test_pid = self()
+    ref = make_ref()
+
+    :telemetry.attach(
+      {__MODULE__, ref},
+      [:phoenix_kit_entities, :test, :repo, :query],
+      fn _event, _measurements, metadata, _config ->
+        if metadata.params |> List.wrap() |> List.flatten() |> Enum.member?("date_format"),
+          do: send(test_pid, ref)
+      end,
+      nil
+    )
+
+    try do
+      {:ok, _view, _html} = fun.()
+    after
+      :telemetry.detach({__MODULE__, ref})
+    end
+
+    drain(ref, 0)
+  end
+
+  defp drain(ref, count) do
+    receive do
+      ^ref -> drain(ref, count + 1)
+    after
+      0 -> count
     end
   end
 end
