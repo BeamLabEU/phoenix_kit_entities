@@ -41,13 +41,7 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
     entity_uuid = get_in(session, ["config", "entity_uuid"])
     entity = entity_uuid && safe(fn -> PhoenixKitEntities.get_entity(entity_uuid, lang) end)
 
-    {records, total} =
-      if entity do
-        records = safe(fn -> EntityData.list_by_entity(entity.uuid, lang) end) || []
-        {Enum.take(records, @records_limit), length(records)}
-      else
-        {[], 0}
-      end
+    {records, total} = if entity, do: load_records(entity.uuid, lang), else: {[], 0}
 
     candidates =
       if entity,
@@ -182,6 +176,20 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
   defp status_class("archived"), do: "badge-warning"
   defp status_class(_), do: "badge-ghost"
 
+  # Only the rows the tab shows are loaded; the total is counted in SQL, and
+  # only when the limit may have cut the list short.
+  defp load_records(entity_uuid, lang) do
+    opts = [limit: @records_limit] ++ lang
+    records = safe(fn -> EntityData.list_by_entity(entity_uuid, opts) end) || []
+    shown = length(records)
+
+    if shown < @records_limit do
+      {records, shown}
+    else
+      {records, safe(fn -> EntityData.count_by_entity(entity_uuid) end) || shown}
+    end
+  end
+
   # The hub embeds this LiveView in its own process, which starts with no
   # locale, and passes the page's language (a dialect or a base code) in the
   # session. A process that already has a locale keeps it.
@@ -198,10 +206,11 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
   defp session_locale(%{"locale" => locale}) when is_binary(locale) and locale != "", do: locale
   defp session_locale(_session), do: nil
 
-  # The keys Gettext stores a process's locale under: the global one, core's
-  # backend and this module's.
+  # The keys this module's translations read a process's locale from: its own
+  # backend's, then the global one. Another backend's locale (core's, say) is
+  # never used for them, so it does not count.
   defp process_locale?,
-    do: Enum.any?([Gettext, PhoenixKitWeb.Gettext, PhoenixKitEntities.Gettext], &Process.get/1)
+    do: Enum.any?([PhoenixKitEntities.Gettext, Gettext], &Process.get/1)
 
   # The zone goes in too: without it the date is the UTC one, not the site's.
   defp date_settings do

@@ -156,15 +156,69 @@ defmodule PhoenixKitEntities.Web.ProjectDataLiveTest do
 
   # A connected mount that finds a locale already set keeps it. Called directly,
   # so the process can be given one first.
-  for {label, key} <- [{"the global key", Gettext}, {"core's backend", PhoenixKitWeb.Gettext}] do
-    test "a connected mount keeps a locale set on #{label}", ctx do
-      Process.put(unquote(key), "et")
-      socket = %Phoenix.LiveView.Socket{transport_pid: self()}
+  test "a connected mount keeps the process's global locale", ctx do
+    Process.put(Gettext, "et")
+    socket = %Phoenix.LiveView.Socket{transport_pid: self()}
 
-      {:ok, _socket} = ProjectDataLive.mount(%{}, ctx.session, socket)
+    {:ok, _socket} = ProjectDataLive.mount(%{}, ctx.session, socket)
 
-      assert Process.get(PhoenixKitEntities.Gettext) == nil
+    assert Gettext.get_locale(PhoenixKitEntities.Gettext) == "et"
+  end
+
+  # Gettext never reads another backend's locale, so core's alone would leave
+  # this module's strings in the default language.
+  test "a locale set on core's backend alone does not stand in for this module's", ctx do
+    Process.put(PhoenixKitWeb.Gettext, "et")
+    socket = %Phoenix.LiveView.Socket{transport_pid: self()}
+
+    {:ok, _socket} = ProjectDataLive.mount(%{}, ctx.session, socket)
+
+    assert Gettext.get_locale(PhoenixKitEntities.Gettext) == "ru"
+    assert Gettext.get_locale(PhoenixKitWeb.Gettext) == "et"
+  end
+
+  test "loads only the rows it shows, and counts the rest", ctx do
+    # 51 with the one from setup; a trashed record is in neither number.
+    for n <- 1..51 do
+      {:ok, record} =
+        EntityData.create(%{
+          entity_uuid: ctx.entity.uuid,
+          title: "Row #{n}",
+          slug: "row-#{n}",
+          status: "published",
+          data: %{},
+          created_by_uuid: ctx.record.created_by_uuid
+        })
+
+      if n == 51, do: {:ok, _} = EntityData.trash(record)
     end
+
+    test_pid = self()
+    ref = make_ref()
+
+    :telemetry.attach(
+      {__MODULE__, ref},
+      [:phoenix_kit_entities, :test, :repo, :query],
+      fn _event, _measurements, metadata, _config ->
+        with "phoenix_kit_entity_data" <- metadata.source,
+             {:ok, %{num_rows: rows}} <- metadata.result,
+             do: send(test_pid, {ref, rows})
+      end,
+      nil
+    )
+
+    {:ok, socket} =
+      try do
+        ProjectDataLive.mount(%{}, ctx.session, %Phoenix.LiveView.Socket{})
+      after
+        :telemetry.detach({__MODULE__, ref})
+      end
+
+    assert length(socket.assigns.records) == 50
+    assert socket.assigns.total == 51
+    assert_received {^ref, 50}
+    assert_received {^ref, 1}
+    refute_received {^ref, _rows}
   end
 
   # Queries that ask for the `date_format` setting, from any process: the

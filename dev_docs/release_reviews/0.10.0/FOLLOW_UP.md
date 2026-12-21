@@ -27,3 +27,18 @@ Tests in `project_data_live_test.exs`:
 - "a date is the site's day, not the UTC one" pins the zone.
 
 Still open from `CLAUDE_REVIEW.md`: the tab loads every record to count them.
+
+## After the release (2026-12-21, for the version after 0.10.0)
+
+The items left open above are fixed in the commit that adds this section:
+
+- **Finding 3.** The entity form still fetches the raw row; only the redirect
+  message resolves the name to the viewer's language, so a translated name
+  cannot reach the working copy.
+- **Finding 4.** `process_locale?/0` looks only at this module's backend and
+  the global key. The test that pinned the old behaviour for core's key now
+  expects the session's language.
+- **The record count.** The tab loads at most the 50 rows it shows and counts
+  in SQL (`EntityData.count_by_entity/2`), only when the list is full.
+- **Two broken references in the docs build** (`ExpectedSchema`, which is
+  hidden, and the `file_references/0` callback).

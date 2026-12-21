@@ -117,6 +117,29 @@ defmodule PhoenixKitEntities.Web.StatusTranslationLiveTest do
       assert flash["warning"] ==
                "Сущность «StatusPub» была снята с публикации в другой сессии."
     end
+
+    test "watching the entity form names the entity in the page language", %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.update_entity(ctx.published, %{
+          settings: %{"translations" => %{"ru-RU" => %{"display_name" => "Статьи"}}}
+        })
+
+      conn =
+        conn
+        |> admin_conn(ctx, "ru")
+        |> Plug.Test.init_test_session(%{"phoenix_kit_test_locale" => "ru-RU"})
+
+      {:ok, view, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      :sys.replace_state(view.pid, fn state ->
+        %{state | socket: Phoenix.Component.assign(state.socket, :lock_owner?, false)}
+      end)
+
+      {:ok, _} = Entities.update_entity(entity, %{status: "archived"})
+
+      {_path, flash} = assert_redirect(view)
+      assert flash["warning"] == "Сущность «Статьи» была архивирована в другой сессии."
+    end
   end
 
   # Only leaving "published" sends the viewer away. A draft or archived entity

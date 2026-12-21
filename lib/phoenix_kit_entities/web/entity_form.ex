@@ -1275,9 +1275,13 @@ defmodule PhoenixKitEntities.Web.EntityForm do
     locale = socket.assigns[:current_locale] || "en"
 
     if Hooks.left_published?(socket.assigns.entity, entity) do
+      # The form works on the primary-language row, so only the message gets
+      # the name in the viewer's language.
+      named = Entities.resolve_language(entity, socket.assigns[:current_locale])
+
       {:noreply,
        socket
-       |> put_flash(:warning, Hooks.unavailable_entity_message(entity))
+       |> put_flash(:warning, Hooks.unavailable_entity_message(named))
        |> redirect(to: Routes.path("/admin/entities", locale: locale))}
     else
       {:noreply,
