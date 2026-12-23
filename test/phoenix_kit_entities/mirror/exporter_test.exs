@@ -159,7 +159,7 @@ defmodule PhoenixKitEntities.Mirror.ExporterTest do
 
       case Exporter.export_entity(entity_with_mirror) do
         {:ok, file_path, _mode} ->
-          %{"data" => data} = file_path |> File.read!() |> Jason.decode!()
+          %{"data" => data} = file_path |> File.read!() |> JSON.decode!()
           titles = Enum.map(data, & &1["title"])
 
           assert "Live record" in titles

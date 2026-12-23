@@ -149,12 +149,12 @@ defmodule PhoenixKitEntities.DecimalFieldTest do
   end
 
   describe "storage shape" do
-    # Jason encodes a Decimal as a QUOTED STRING, so the JSONB round trip
+    # JSON encodes a Decimal as a QUOTED STRING, so the JSONB round trip
     # is lossless and reads hand back a binary. Both shapes must pass the
     # changeset guard or a saved record could not be re-saved.
     test "a Decimal survives JSON encoding as a string, not a float" do
-      assert Jason.encode!(%{"unit_cost" => Decimal.new("5.1000")}) == ~s({"unit_cost":"5.1000"})
-      assert %{"unit_cost" => "5.1000"} = Jason.decode!(~s({"unit_cost":"5.1000"}))
+      assert JSON.encode!(%{"unit_cost" => Decimal.new("5.1000")}) == ~s({"unit_cost":"5.1000"})
+      assert %{"unit_cost" => "5.1000"} = JSON.decode!(~s({"unit_cost":"5.1000"}))
     end
   end
 
@@ -263,7 +263,7 @@ defmodule PhoenixKitEntities.DecimalFieldStorageTest do
   The changeset guard for `decimal` values, which needs a persisted
   blueprint to resolve the field definition.
 
-  Jason encodes a `Decimal` as a QUOTED STRING, so the JSONB round trip is
+  JSON encodes a `Decimal` as a QUOTED STRING, so the JSONB round trip is
   lossless and reads hand back a binary. Both shapes must pass or a saved
   record could not be re-saved.
   """

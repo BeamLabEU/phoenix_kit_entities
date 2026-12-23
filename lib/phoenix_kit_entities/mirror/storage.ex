@@ -34,6 +34,7 @@ defmodule PhoenixKitEntities.Mirror.Storage do
 
   alias PhoenixKit.Config
   alias PhoenixKit.Settings
+  alias PhoenixKit.Utils.Json
 
   # ============================================================================
   # Settings Helpers
@@ -247,7 +248,7 @@ defmodule PhoenixKitEntities.Mirror.Storage do
   end
 
   defp write_json_file(file_path, content) when is_map(content) do
-    case Jason.encode(content, pretty: true) do
+    case encode_pretty(content) do
       {:ok, json} ->
         case File.write(file_path, json) do
           :ok -> {:ok, file_path}
@@ -257,6 +258,14 @@ defmodule PhoenixKitEntities.Mirror.Storage do
       {:error, reason} ->
         {:error, {:encode_failed, reason}}
     end
+  end
+
+  # Through plain JSON first: core up to 3.13 indents plain maps and lists only,
+  # and an entity's content can hold dates and decimals.
+  defp encode_pretty(content) do
+    {:ok, content |> JSON.encode!() |> JSON.decode!() |> Json.encode_pretty!()}
+  rescue
+    error in [ErlangError, Protocol.UndefinedError] -> {:error, error}
   end
 
   # ============================================================================
@@ -282,7 +291,7 @@ defmodule PhoenixKitEntities.Mirror.Storage do
   defp read_json_file(file_path) do
     case File.read(file_path) do
       {:ok, content} ->
-        case Jason.decode(content) do
+        case JSON.decode(content) do
           {:ok, data} -> {:ok, data}
           {:error, reason} -> {:error, {:decode_failed, file_path, reason}}
         end

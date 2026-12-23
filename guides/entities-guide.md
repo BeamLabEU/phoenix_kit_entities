@@ -510,7 +510,7 @@ data = Enum.map(records, fn r ->
 end)
 
 # Export as JSON
-Jason.encode!(data)
+JSON.encode!(data)
 ```
 
 ---

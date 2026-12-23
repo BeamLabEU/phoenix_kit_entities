@@ -76,7 +76,7 @@ defmodule Mix.Tasks.PhoenixKitEntities.ExportTest do
 
   defp exported(dir \\ @tmp_root, name) do
     path = Path.join(dir, "#{name}.json")
-    if File.exists?(path), do: path |> File.read!() |> Jason.decode!()
+    if File.exists?(path), do: path |> File.read!() |> JSON.decode!()
   end
 
   defp files(dir), do: dir |> File.ls!() |> Enum.sort()
