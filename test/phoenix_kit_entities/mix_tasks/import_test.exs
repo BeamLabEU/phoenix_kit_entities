@@ -47,12 +47,12 @@ defmodule Mix.Tasks.PhoenixKitEntities.ImportTest do
 
     # The configured mirror directory holds one entity file; a second
     # directory, which only `--input` can reach, holds a different one.
-    File.write!(Path.join(@tmp_root, "import_task_widget.json"), Jason.encode!(payload("widget")))
+    File.write!(Path.join(@tmp_root, "import_task_widget.json"), JSON.encode!(payload("widget")))
     File.mkdir_p!(@other_root)
 
     File.write!(
       Path.join(@other_root, "import_task_gadget.json"),
-      Jason.encode!(payload("gadget"))
+      JSON.encode!(payload("gadget"))
     )
 
     {:ok, user_uuid: user_uuid}
@@ -95,7 +95,7 @@ defmodule Mix.Tasks.PhoenixKitEntities.ImportTest do
   defp rewrite_widget(overrides) do
     File.write!(
       Path.join(@tmp_root, "import_task_widget.json"),
-      Jason.encode!(payload("widget", overrides))
+      JSON.encode!(payload("widget", overrides))
     )
   end
 
@@ -221,7 +221,7 @@ defmodule Mix.Tasks.PhoenixKitEntities.ImportTest do
     test "--entity NAME imports that entity only" do
       File.write!(
         Path.join(@tmp_root, "import_task_extra.json"),
-        Jason.encode!(payload("extra"))
+        JSON.encode!(payload("extra"))
       )
 
       Import.run(["--entity", "import_task_widget", "-y"])
@@ -273,7 +273,7 @@ defmodule Mix.Tasks.PhoenixKitEntities.ImportTest do
 
       File.write!(
         Path.join(@other_root, "import_task_gadget.json"),
-        Jason.encode!(payload("gadget", %{"definition" => %{"display_name" => "Renamed gadget"}}))
+        JSON.encode!(payload("gadget", %{"definition" => %{"display_name" => "Renamed gadget"}}))
       )
 
       Import.run(["-c", "overwrite", "-i", @other_root, "-q", "-y"])

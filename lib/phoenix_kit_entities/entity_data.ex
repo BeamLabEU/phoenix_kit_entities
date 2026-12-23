@@ -100,20 +100,26 @@ defmodule PhoenixKitEntities.EntityData do
 
   @primary_key {:uuid, UUIDv7, autogenerate: true}
 
-  @derive {Jason.Encoder,
-           only: [
-             :uuid,
-             :entity_uuid,
-             :parent_uuid,
-             :title,
-             :slug,
-             :status,
-             :position,
-             :data,
-             :metadata,
-             :date_created,
-             :date_updated
-           ]}
+  @json_fields [
+    :uuid,
+    :entity_uuid,
+    :parent_uuid,
+    :title,
+    :slug,
+    :status,
+    :position,
+    :data,
+    :metadata,
+    :date_created,
+    :date_updated
+  ]
+
+  @derive {JSON.Encoder, only: @json_fields}
+
+  # Jason is optional, and still what Phoenix encodes with unless the host says otherwise.
+  if Code.ensure_loaded?(Jason.Encoder) do
+    @derive {Jason.Encoder, only: @json_fields}
+  end
 
   schema "phoenix_kit_entity_data" do
     field(:title, :string)

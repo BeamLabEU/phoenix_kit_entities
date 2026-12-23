@@ -128,6 +128,10 @@ defmodule PhoenixKitEntities.MixProject do
       # rustler_precompiled. Same declaration as phoenix_kit's own mix.exs.
       {:rustler, ">= 0.0.0", optional: true},
 
+      # Optional: our own code uses the built-in JSON module. Named so that the
+      # structs that derive an encoder are compiled after Jason where a host has it.
+      {:jason, "~> 1.4", optional: true},
+
       # LiveView is needed for the admin pages.
       {:phoenix_live_view, "~> 1.0"},
 

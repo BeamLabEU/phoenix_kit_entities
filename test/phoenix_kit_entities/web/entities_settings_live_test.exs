@@ -327,7 +327,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettingsLiveTest do
     defp write_export(dir, name, fields, records) do
       File.write!(
         Path.join(dir, "#{name}.json"),
-        Jason.encode!(%{
+        JSON.encode!(%{
           "definition" => %{
             "name" => name,
             "display_name" => "Import #{name}",
@@ -391,7 +391,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettingsLiveTest do
 
     test "a file that cannot be imported is an error next to the counts", %{conn: conn} = ctx do
       write_export(ctx.dir, "flash_ok", [@email_field], [])
-      File.write!(Path.join(ctx.dir, "flash_broken.json"), Jason.encode!(%{"data" => "x"}))
+      File.write!(Path.join(ctx.dir, "flash_broken.json"), JSON.encode!(%{"data" => "x"}))
 
       view = import_everything(conn, ctx.actor_uuid)
 

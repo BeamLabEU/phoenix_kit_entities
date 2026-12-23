@@ -117,21 +117,27 @@ defmodule PhoenixKitEntities do
   @primary_key {:uuid, UUIDv7, autogenerate: true}
   @valid_statuses ~w(draft published archived)
 
-  @derive {Jason.Encoder,
-           only: [
-             :uuid,
-             :name,
-             :display_name,
-             :display_name_plural,
-             :description,
-             :icon,
-             :status,
-             :fields_definition,
-             :settings,
-             :position,
-             :date_created,
-             :date_updated
-           ]}
+  @json_fields [
+    :uuid,
+    :name,
+    :display_name,
+    :display_name_plural,
+    :description,
+    :icon,
+    :status,
+    :fields_definition,
+    :settings,
+    :position,
+    :date_created,
+    :date_updated
+  ]
+
+  @derive {JSON.Encoder, only: @json_fields}
+
+  # Jason is optional, and still what Phoenix encodes with unless the host says otherwise.
+  if Code.ensure_loaded?(Jason.Encoder) do
+    @derive {Jason.Encoder, only: @json_fields}
+  end
 
   schema "phoenix_kit_entities" do
     field(:name, :string)
