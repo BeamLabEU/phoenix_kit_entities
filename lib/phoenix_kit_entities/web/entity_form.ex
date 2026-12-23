@@ -3590,7 +3590,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     <.label class="label">
                       <span class="fieldset-label">
                         {gettext(
-                          "Makes filtering and sorting records by this field fast. The index is built in the background after you save the entity."
+                          "Speeds up filtering and sorting by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
                         )}
                       </span>
                     </.label>

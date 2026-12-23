@@ -3140,8 +3140,8 @@ msgstr "No index"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:3591
 #, elixir-autogen, elixir-format
-msgid "Makes filtering and sorting records by this field fast. The index is built in the background after you save the entity."
-msgstr "Makes filtering and sorting records by this field fast. The index is built in the background after you save the entity."
+msgid "Speeds up filtering and sorting by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
+msgstr "Speeds up filtering and sorting by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
 
 #: lib/phoenix_kit_entities.ex:312
 #, elixir-autogen, elixir-format
