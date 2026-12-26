@@ -5,10 +5,18 @@ Panel: codex (GPT-6.3-Astra), grok (Grok 4.7), agy (Gemini 4 Neon, told to use n
 
 | # | Question | Decision | Why |
 |---|---|---|---|
-| EN1 | Descending FieldQuery sort not index-backed | Help text and FieldQuery moduledoc say the index helps filtering and ascending sorts (et/ru) | DESC NULLS FIRST would reorder callers' lists; a second index doubles cost. |
-| EN2 | Required non-public field fails every submission | Entity form builder warns when a required field is outside the effective public set; visitors get a distinct message for missing required fields they can fill, and a configuration-error message otherwise (no internal field names) | Required stays required (codex refinement on the impossible-retry loop). |
-| EN3 | Public submissions published and in the sitemap | Entity-form checkbox for `sitemap_exclude`, ticked by default when the public form is enabled at save; docs. **Max**: whether existing public-form entities (key unset) should be excluded by default | Closes the exposure for new and re-saved forms without changing stored status; changing current sitemaps is a visible privacy/SEO call (codex, grok, agy). |
-| EN4 | Mirror file written non-atomically | Unique temp file in the same directory, then rename; temp removed on failure | No torn JSON; a stale snapshot heals on the next write. |
-| EN5 | DataNavigator reloads on any entity's events | Subscribes to the selected entity's topic (switching on change), all-data topic only for the combined view; reloads coalesced; stale messages ignored. Paging + SQL search is a follow-up | Paging collides with drag-reorder and tree order. |
-| EN6 | Slug-less records duplicate on import | Export carries the record uuid; import matches uuid within the entity first, then slug; an unused exported uuid is kept on create | Codex: keeping the uuid makes repeated imports into another DB converge too. |
-| EN7 | Mirror drops parent and position | Position exported and applied (old files without it unchanged); parents documented as not mirrored | Codex: parent resolution needs write ordering and cycle checks (prevalidation reads the parent row). |
+| EN1 | Descending FieldQuery sort not index-backed | Help text and FieldQuery moduledoc say the index helps filtering and ascending sorts (et/ru) | DESC NULLS FIRST would reorder callers' lists; a second index doubles cost. Built: 397d8d4. |
+| EN2 | Required non-public field fails every submission | Entity form builder warns when a required field is outside the effective public set; visitors get a distinct message for missing required fields they can fill, and a configuration-error message otherwise (no internal field names) | Required stays required (codex refinement on the impossible-retry loop). Built: 940365d. |
+| EN3 | Public submissions published and in the sitemap | Entity-form checkbox for `sitemap_exclude`, ticked when the public form is first switched on (an earlier choice is kept); docs. **Max**: whether existing public-form entities (key unset) should be excluded by default | Closes the exposure for new and re-saved forms without changing stored status; changing current sitemaps is a visible privacy/SEO call (codex, grok, agy). Built: c481a29. |
+| EN4 | Mirror file written non-atomically | Unique temp file in the same directory, then rename; temp removed on failure | No torn JSON; a stale snapshot heals on the next write. Built: 36529f3. |
+| EN5 | DataNavigator reloads on any entity's events | Subscribes to the selected entity's topic (switching on change), all-data topic only for the combined view; reloads coalesced; stale messages ignored. Paging + SQL search is a follow-up | Paging collides with drag-reorder and tree order. Built: b1b17de. |
+| EN6 | Slug-less records duplicate on import | Export carries the record uuid; import matches uuid within the entity first, then slug; an unused exported uuid is kept on create | Codex: keeping the uuid makes repeated imports into another DB converge too. Built: c168a21. |
+| EN7 | Mirror drops parent and position | Position exported and applied (old files without it unchanged); parents documented as not mirrored | Codex: parent resolution needs write ordering and cycle checks (prevalidation reads the parent row). Built: c168a21. |
+
+README documents the public-form and mirror behaviour (938a724). Each built
+item has a test that fails against the library as it was before this round
+(11 tests; the "uuid taken by another entity" and "failed write" tests pin
+behaviour that held before too).
+
+Escalated to Max: EN3's default for existing public-form entities (key unset =
+records stay listed in the sitemap).
