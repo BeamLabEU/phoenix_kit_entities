@@ -8,9 +8,11 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
   alias PhoenixKit.Users.RateLimiter
   alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKit.Utils.IpAddress
+  alias PhoenixKit.Utils.Slug
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.EntityData
   alias PhoenixKitEntities.FormBuilder
+  alias PhoenixKitEntities.PublicFormFields
   alias PhoenixKitEntities.PublicFormLocale
   alias PhoenixKitEntities.PublicFormTurnstile
 
@@ -82,9 +84,10 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
         |> put_flash(:error, gettext("Entity not found"))
         |> redirect_back(conn)
 
-      # An archived entity is retired: its form is off whatever the
-      # settings still say.
-      entity.status == "archived" or !public_form_enabled?(entity) ->
+      # An archived entity is retired, and a disabled module takes every
+      # form down with it: the form is off whatever the settings still say.
+      not Entities.enabled?() or entity.status == "archived" or
+          !public_form_enabled?(entity) ->
         conn
         |> put_flash(:error, gettext("Public form is not enabled for this entity"))
         |> redirect_back(conn)
@@ -451,7 +454,7 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
     # `image`/`video` fields: the public form has no media picker, and a
     # posted uuid would attach any stored file a visitor can name.
     settings = entity.settings || %{}
-    public_fields = public_fields(entity, settings)
+    public_fields = PublicFormFields.public_fields(entity)
 
     filtered_data = Map.take(form_data, Map.keys(public_fields))
 
@@ -487,7 +490,7 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
     entity_data_params = %{
       "entity_uuid" => entity.uuid,
       "title" => title,
-      "slug" => generate_slug(title),
+      "slug" => generate_slug(entity, title),
       "status" => status,
       "data" => filtered_data,
       "metadata" => metadata,
@@ -498,6 +501,8 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
     # actor, and the activity log's fallback would otherwise file it under the
     # creator the auto-fill chose.
     with true <- within_public_bounds?(public_fields, filtered_data),
+         :ok <- required_reachable(entity),
+         :ok <- required_filled(public_fields, filtered_data),
          {:ok, _data_record} <-
            EntityData.create(entity_data_params, actor_uuid: current_user && current_user.uuid) do
       # Track successful submission
@@ -507,24 +512,24 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
       |> put_flash(:info, get_success_message(conn, entity))
       |> redirect_back(conn)
     else
+      {:error, :required_unreachable} ->
+        conn
+        |> put_flash(
+          :error,
+          gettext("This form cannot be submitted right now. Please contact the site owner.")
+        )
+        |> redirect_back(conn)
+
+      {:error, :required_missing} ->
+        conn
+        |> put_flash(:error, gettext("Please fill in all required fields."))
+        |> redirect_back(conn)
+
       _too_large_or_invalid ->
         conn
         |> put_flash(:error, gettext("There was an error submitting the form. Please try again."))
         |> redirect_back(conn)
     end
-  end
-
-  @no_public_value_types ~w(relation file image video heading)
-
-  # The fields a public submission may fill, by key.
-  defp public_fields(entity, settings) do
-    allowed = Map.get(settings, "public_form_fields", [])
-
-    for %{"key" => key, "type" => type} = field <- entity.fields_definition || [],
-        key in allowed,
-        type not in @no_public_value_types,
-        into: %{},
-        do: {key, field}
   end
 
   # `EntityData.changeset/2` gates each value's SHAPE; nothing there bounds
@@ -536,6 +541,23 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
   # characters at four bytes each.
   @public_value_max_bytes 20_000
   @public_list_max_entries 100
+
+  # A required field the public form does not offer fails every submission;
+  # the visitor cannot fix that, so it gets its own answer (no field names:
+  # the form's configuration is the site's business).
+  defp required_reachable(entity) do
+    case PublicFormFields.unreachable_required(entity) do
+      [] -> :ok
+      _ -> {:error, :required_unreachable}
+    end
+  end
+
+  defp required_filled(public_fields, data) do
+    case PublicFormFields.missing_required(public_fields, data) do
+      [] -> :ok
+      _ -> {:error, :required_missing}
+    end
+  end
 
   defp within_public_bounds?(public_fields, data) do
     Enum.all?(data, fn {key, value} -> public_value_fits?(public_fields[key], value) end)
@@ -586,7 +608,7 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
   # SECURITY: the candidate keys are ordinary field keys — nothing forces
   # their submitted values to be strings, and a nested param
   # (`data[name][x]=1`) arrives as a map. The old `if value && value != ""`
-  # accepted it, and `generate_slug/1` immediately fed it to
+  # accepted it, and `generate_slug/2` immediately fed it to
   # `String.downcase/1`, which has no clause for a map (or a list, or a
   # number) — an unauthenticated 500, again before `EntityData.changeset/2`
   # could reject anything. Only a non-empty binary is a usable title;
@@ -604,13 +626,29 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
     end) || entity.display_name
   end
 
-  defp generate_slug(title) do
-    title
-    |> String.downcase()
-    |> String.replace(~r/[^a-z0-9\s-]/, "")
-    |> String.replace(~r/\s+/, "-")
-    |> String.trim("-")
-    |> Kernel.<>("-#{:rand.uniform(9999)}")
+  # The slug must pass `EntityData`'s format check (`a-z0-9` words joined by
+  # single hyphens), or the submission fails with the generic error. Stripping
+  # non-ASCII by hand gave "-4821" for a Cyrillic name and "a---b-12" for
+  # "a - b"; `Slug.slugify/2` romanizes and collapses separators instead, and
+  # a title with nothing slug-able falls back to the entity's name. The base is
+  # capped so base, suffix and any uniqueness counter fit the 255-char column.
+  @slug_base_max 200
+
+  defp generate_slug(entity, title) do
+    base =
+      [title, entity.name, "submission"]
+      |> Enum.find_value(fn candidate ->
+        case Slug.slugify(candidate, max_length: @slug_base_max) do
+          "" -> nil
+          slug -> slug
+        end
+      end)
+
+    Slug.ensure_unique(
+      "#{base}-#{:rand.uniform(9999)}",
+      &(EntityData.get_by_slug(entity.uuid, &1) != nil),
+      max_length: 255
+    )
   end
 
   # Cap stored header values so a malicious 50KB user-agent string

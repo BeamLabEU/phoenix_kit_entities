@@ -363,7 +363,10 @@ Repo-local aliases:
   BEFORE any is written: in production, a failed write inside that
   transaction aborts the whole run (Ecto nested-transaction semantics). The
   test sandbox turns nested transactions into savepoints and hides this, so
-  a test passing is no proof. The internal `EntityData` options
+  a test passing is no proof. A definition update goes through
+  `Entities.update_entity/3`, whose own transaction rolls back on a refusal,
+  so a failed one ends the run explicitly (`{:definition_failed, name,
+  reason}`): nothing is written, and that unit reports why. The internal `EntityData` options
   (`relation_check: :defer`, `uuid:`) exist for the importer only;
   `defer_notify: true` is public (a caller writing inside its own
   transaction runs `EntityData.notify_committed/2` after the commit).
@@ -508,7 +511,7 @@ All defined in `Events`, broadcast via `PhoenixKit.PubSub.Manager`.
 | Key | Type | Meaning |
 |---|---|---|
 | `entities_enabled` | boolean | Global on/off for the module |
-| `entities_max_per_user` | integer | Entities one user may create (default 100) |
+| `entities_max_per_user` | integer | Entities one user may create (default 100); advisory — `validate_user_entity_limit/1` reads it, `create_entity` does not call that |
 | `entities_allow_relations` | boolean | Whether NEW relation fields may be added (default true); existing ones keep working. No settings UI |
 | `entities_file_upload` | boolean | File/image field uploads enabled (default false) |
 | `entities_settings_backfilled` | string | `"true"` once `migrate_legacy/0` has granted `entities.settings` to the roles holding `entities` |

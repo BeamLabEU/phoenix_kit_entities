@@ -130,16 +130,20 @@ defmodule PhoenixKitEntities.Mirror.Exporter do
   @doc """
   Exports all entities with their data (full export).
 
+  Each entity's records are included when that entity's own `mirror_data`
+  setting is on, the same rule the automatic per-write export follows, so a
+  full export never rewrites a data-mirrored file without its records.
+
   Returns definition count and data record count.
   """
   @spec export_all() :: {:ok, %{definitions: non_neg_integer(), data: non_neg_integer()}}
   def export_all do
-    include_data = Storage.data_enabled?()
-
     {def_count, data_count} =
       Entities.list_entities()
       |> Enum.reduce({0, 0}, fn entity, {defs, data} ->
-        data_records = if include_data, do: get_entity_data(entity), else: []
+        data_records =
+          if Entities.mirror_data_enabled?(entity), do: get_entity_data(entity), else: []
+
         content = build_export_content(entity, data_records)
 
         case Storage.write_entity(entity.name, content) do
@@ -180,8 +184,10 @@ defmodule PhoenixKitEntities.Mirror.Exporter do
   @spec serialize_entity_data(struct()) :: map()
   def serialize_entity_data(record) do
     %{
+      "uuid" => Map.get(record, :uuid),
       "title" => record.title,
       "slug" => record.slug,
+      "position" => Map.get(record, :position),
       "status" => to_string(record.status),
       "data" => record.data,
       "metadata" => record.metadata,

@@ -1051,6 +1051,16 @@ msgstr "Failed to restore record"
 msgid "Failed to save the new order"
 msgstr "Failed to save the new order"
 
+#: lib/phoenix_kit_entities/web/data_navigator.ex
+#, elixir-autogen, elixir-format
+msgid "Clear the search and status filter to reorder records"
+msgstr "Clear the search and status filter to reorder records"
+
+#: lib/phoenix_kit_entities/entity_data.ex
+#, elixir-autogen, elixir-format
+msgid "must not contain null bytes"
+msgstr "must not contain null bytes"
+
 #: lib/phoenix_kit_entities/web/data_navigator.ex:319
 #, elixir-autogen, elixir-format
 msgid "Failed to trash record"
@@ -1141,8 +1151,8 @@ msgstr "File upload in admin forms requires LiveView upload configuration"
 
 #: lib/phoenix_kit_entities/form_builder.ex:1161
 #, elixir-autogen, elixir-format
-msgid "File uploads work in public forms (contact forms, etc.)"
-msgstr "File uploads work in public forms (contact forms, etc.)"
+msgid "Public forms do not accept file uploads either"
+msgstr "Public forms do not accept file uploads either"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2611
 #, elixir-autogen, elixir-format
@@ -3140,8 +3150,8 @@ msgstr "No index"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:3591
 #, elixir-autogen, elixir-format
-msgid "Makes filtering and sorting records by this field fast. The index is built in the background after you save the entity."
-msgstr "Makes filtering and sorting records by this field fast. The index is built in the background after you save the entity."
+msgid "Speeds up filtering, and ascending sorts, by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
+msgstr "Speeds up filtering, and ascending sorts, by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
 
 #: lib/phoenix_kit_entities.ex:312
 #, elixir-autogen, elixir-format
@@ -3167,3 +3177,27 @@ msgstr "Decimal"
 #, elixir-autogen, elixir-format
 msgid "Exact decimal number — money, rates, anything that must not round"
 msgstr "Exact decimal number — money, rates, anything that must not round"
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "This form cannot be submitted right now. Please contact the site owner."
+msgstr "This form cannot be submitted right now. Please contact the site owner."
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "Please fill in all required fields."
+msgstr "Please fill in all required fields."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional."
+msgstr "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Keep this entity's records out of the sitemap"
+msgstr "Keep this entity's records out of the sitemap"
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
+msgstr "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
+msgstr "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."

@@ -19,6 +19,9 @@ defmodule PhoenixKitEntities.Controllers.EntityFormControllerTest do
   alias PhoenixKitEntities.FormBuilder
 
   setup do
+    # Public forms are off while the Entities module is disabled.
+    {:ok, _} = PhoenixKit.Settings.update_boolean_setting("entities_enabled", true)
+
     # A real admin row, not a bare `Ecto.UUID.generate()`. The public form is
     # unauthenticated, so `EntityData.create/2` auto-fills the creator from the
     # first admin — with no user in the database at all there is nobody to

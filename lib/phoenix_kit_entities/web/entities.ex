@@ -1,7 +1,7 @@
 defmodule PhoenixKitEntities.Web.Entities do
   @moduledoc """
   LiveView for listing and managing all entities.
-  Provides interface for viewing, publishing, and deleting entity schemas.
+  Provides interface for viewing, reordering, archiving and restoring entity schemas.
   """
 
   use PhoenixKitWeb, :live_view

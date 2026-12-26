@@ -62,7 +62,8 @@ defmodule PhoenixKitEntities.UrlResolver do
 
   # Build map of entity_name -> url_pattern from routes
   # Also detects catchall routes like /:entity_name/:slug
-  defp build_entity_pattern_map(content_routes) do
+  @doc false
+  def build_entity_pattern_map(content_routes) do
     # Check for catchall route first
     catchall_route = find_catchall_content_route(content_routes)
 
@@ -71,16 +72,16 @@ defmodule PhoenixKitEntities.UrlResolver do
       path_lower = String.downcase(route.path)
 
       # Extract entity name from path like /products/:slug or /product/:id
-      case extract_entity_from_path(path_lower) do
-        nil -> acc
-        entity_name -> Map.put_new(acc, entity_name, route.path)
-      end
+      path_lower
+      |> extract_entity_from_path()
+      |> Enum.reduce(acc, &Map.put_new(&2, &1, route.path))
     end)
   end
 
   # Build map of entity_name -> index_path from routes
   # Also detects catchall routes like /:entity_name
-  defp build_entity_index_map(index_routes) do
+  @doc false
+  def build_entity_index_map(index_routes) do
     # Check for catchall index route first
     catchall_route = find_catchall_index_route(index_routes)
 
@@ -89,10 +90,9 @@ defmodule PhoenixKitEntities.UrlResolver do
       path_lower = String.downcase(route.path)
 
       # Extract entity name from path like /products or /product
-      case extract_entity_from_index_path(path_lower) do
-        nil -> acc
-        entity_name -> Map.put_new(acc, entity_name, route.path)
-      end
+      path_lower
+      |> extract_entity_from_index_path()
+      |> Enum.reduce(acc, &Map.put_new(&2, &1, route.path))
     end)
   end
 
@@ -115,20 +115,32 @@ defmodule PhoenixKitEntities.UrlResolver do
     end)
   end
 
-  # Extract entity name from content path like /products/:slug -> "product"
+  # The entity names a content path like /products/:slug can belong to.
   defp extract_entity_from_path(path) do
-    case Regex.run(~r{^/([a-z_]+)s?/:[a-z_]+$}, path) do
-      [_, name] -> String.trim_trailing(name, "s")
-      _ -> nil
+    case Regex.run(~r{^/([a-z_]+)/:[a-z_]+$}, path) do
+      [_, segment] -> name_candidates(segment)
+      _ -> []
     end
   end
 
-  # Extract entity name from index path like /products -> "product"
+  # The entity names an index path like /products can belong to.
   defp extract_entity_from_index_path(path) do
-    case Regex.run(~r{^/([a-z_]+)s?$}, path) do
-      [_, name] -> String.trim_trailing(name, "s")
-      _ -> nil
+    case Regex.run(~r{^/([a-z_]+)$}, path) do
+      [_, segment] -> name_candidates(segment)
+      _ -> []
     end
+  end
+
+  # The segment itself and its singular forms, one suffix at most: "products"
+  # -> product, "addresses" -> addresse/address, while "news" and "class" keep
+  # their own name too. Trimming every trailing "s" made "news" "new" and
+  # "class" "cla", so those entities never matched their own routes.
+  defp name_candidates(segment) do
+    singulars =
+      [String.replace_suffix(segment, "es", ""), String.replace_suffix(segment, "s", "")]
+      |> Enum.reject(&(&1 == "" or &1 == segment))
+
+    Enum.uniq([segment | singulars])
   end
 
   @doc """

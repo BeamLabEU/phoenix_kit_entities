@@ -120,6 +120,29 @@ defmodule PhoenixKitEntities.Mirror.StorageTest do
       end
     end
 
+    test "a rewrite replaces the file by rename and leaves no temporary file" do
+      assert {:ok, path} = Storage.write_entity("atomic", %{"data" => [1]})
+      {:ok, %File.Stat{inode: before}} = File.stat(path)
+
+      assert {:ok, ^path} = Storage.write_entity("atomic", %{"data" => [1, 2]})
+      {:ok, %File.Stat{inode: after_write}} = File.stat(path)
+
+      # An in-place File.write keeps the inode; a rename installs a new file.
+      refute after_write == before
+      assert {:ok, %{"data" => [1, 2]}} = Storage.read_entity("atomic")
+      assert File.ls!(Path.dirname(path)) == ["atomic.json"]
+    end
+
+    test "a failed write keeps the target and removes the temporary file" do
+      path = Storage.entity_path("blocked")
+      # A non-empty directory where the file should go: the rename fails.
+      File.mkdir_p!(Path.join(path, "inner"))
+
+      assert {:error, {:write_failed, ^path, _}} = Storage.write_entity("blocked", %{"a" => 1})
+      assert File.dir?(path)
+      assert File.ls!(Path.dirname(path)) == ["blocked.json"]
+    end
+
     test "delete_entity is idempotent on missing file" do
       _ = Storage.delete_entity("definitely_does_not_exist_#{System.unique_integer([:positive])}")
       # Either the rm hits :enoent (mapped to :ok) or it succeeds —

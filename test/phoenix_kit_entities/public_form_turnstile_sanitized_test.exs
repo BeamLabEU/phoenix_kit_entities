@@ -66,6 +66,9 @@ defmodule PhoenixKitEntities.PublicFormTurnstileSanitizedTest do
   end
 
   setup do
+    # Public forms are off while the Entities module is disabled.
+    {:ok, _} = PhoenixKit.Settings.update_boolean_setting("entities_enabled", true)
+
     TurnstileStub.install()
     admin = Fixtures.admin_fixture()
     connection = TurnstileStub.verified_connection!("Contact forms", "0x4AAAA-site-key")

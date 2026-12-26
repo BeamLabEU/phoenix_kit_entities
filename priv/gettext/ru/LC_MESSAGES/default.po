@@ -1054,6 +1054,16 @@ msgstr "Не удалось восстановить запись"
 msgid "Failed to save the new order"
 msgstr "Не удалось сохранить новый порядок"
 
+#: lib/phoenix_kit_entities/web/data_navigator.ex
+#, elixir-autogen, elixir-format
+msgid "Clear the search and status filter to reorder records"
+msgstr "Чтобы изменить порядок записей, очистите поиск и фильтр статуса"
+
+#: lib/phoenix_kit_entities/entity_data.ex
+#, elixir-autogen, elixir-format
+msgid "must not contain null bytes"
+msgstr "не должно содержать нулевых байтов"
+
 #: lib/phoenix_kit_entities/web/data_navigator.ex:319
 #, elixir-autogen, elixir-format
 msgid "Failed to trash record"
@@ -1144,8 +1154,8 @@ msgstr "Загрузка файлов в формах администратор
 
 #: lib/phoenix_kit_entities/form_builder.ex:1161
 #, elixir-autogen, elixir-format
-msgid "File uploads work in public forms (contact forms, etc.)"
-msgstr "Загрузка файлов работает в публичных формах (формы обратной связи и т.д.)"
+msgid "Public forms do not accept file uploads either"
+msgstr "Публичные формы тоже не принимают загрузку файлов"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2611
 #, elixir-autogen, elixir-format
@@ -3145,8 +3155,8 @@ msgstr "Без индекса"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:3591
 #, elixir-autogen, elixir-format
-msgid "Makes filtering and sorting records by this field fast. The index is built in the background after you save the entity."
-msgstr "Ускоряет фильтрацию и сортировку записей по этому полю. Индекс строится в фоне после сохранения сущности."
+msgid "Speeds up filtering, and ascending sorts, by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
+msgstr "Ускоряет фильтрацию и сортировку по возрастанию по этому полю в собственных запросах вашего сайта (FieldQuery). Список записей в админке его не использует. Индекс строится в фоне после сохранения сущности."
 
 #: lib/phoenix_kit_entities.ex:312
 #, elixir-autogen, elixir-format
@@ -3172,3 +3182,27 @@ msgstr "Десятичное число"
 #, elixir-autogen, elixir-format
 msgid "Exact decimal number — money, rates, anything that must not round"
 msgstr "Точное десятичное число — деньги, ставки и всё, что нельзя округлять"
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "This form cannot be submitted right now. Please contact the site owner."
+msgstr "Сейчас эту форму нельзя отправить. Пожалуйста, свяжитесь с владельцем сайта."
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "Please fill in all required fields."
+msgstr "Пожалуйста, заполните все обязательные поля."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional."
+msgstr "Обязательные поля, которых нет в публичной форме: %{fields}. Каждая отправка будет завершаться ошибкой, пока их не добавят в форму или не сделают необязательными."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Keep this entity's records out of the sitemap"
+msgstr "Не включать записи этой сущности в карту сайта"
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
+msgstr "Отправленные формы сохраняются как опубликованные записи. При наличии публичного маршрута карта сайта перечисляет все опубликованные записи, если этот флажок не отмечен."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
+msgstr "Записи, отправленные через публичную форму этой сущности, больше не включаются в карту сайта. Снимите флажок \"Не включать записи этой сущности в карту сайта\", чтобы снова включить их."

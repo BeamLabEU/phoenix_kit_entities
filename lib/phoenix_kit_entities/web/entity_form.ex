@@ -25,7 +25,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
   # setting is whichever of these names the payload carries.
   @security_action_keys ~w(public_form_honeypot_action public_form_time_check_action public_form_rate_limit_action public_form_turnstile_action)
   @public_form_text_keys ~w(public_form_title public_form_description public_form_submit_text public_form_success_message)
-  @security_toggle_keys ~w(public_form_collect_metadata public_form_debug_mode public_form_honeypot public_form_time_check public_form_rate_limit public_form_turnstile)
+  @security_toggle_keys ~w(public_form_collect_metadata public_form_debug_mode public_form_honeypot public_form_time_check public_form_rate_limit public_form_turnstile sitemap_exclude)
   @security_actions ~w(reject_silent reject_error save_suspicious save_log)
   @turnstile_connection_key "public_form_turnstile_connection"
 
@@ -41,6 +41,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
   alias PhoenixKitEntities.Mirror.Storage
   alias PhoenixKitEntities.Presence
   alias PhoenixKitEntities.PresenceHelpers
+  alias PhoenixKitEntities.PublicFormFields
   alias PhoenixKitEntities.PublicFormTurnstile
   alias PhoenixKitEntities.Relations
   alias PhoenixKitEntities.Web.Hooks
@@ -723,12 +724,18 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
       updated_settings = Map.put(current_settings, "public_form_enabled", !current_enabled)
 
-      # Initialize default fields when enabling
+      # Initialize the field list when enabling for the first time; a form
+      # switched off and back on keeps the fields it had. Submissions are
+      # stored "published", so an entity that takes them starts out of the
+      # sitemap (visitor-entered records are not pages to index); an admin
+      # who wants them listed unticks it, and a choice already made stays.
       updated_settings =
         if current_enabled do
           updated_settings
         else
-          Map.put(updated_settings, "public_form_fields", [])
+          updated_settings
+          |> Map.put_new("public_form_fields", [])
+          |> Map.put_new("sitemap_exclude", true)
         end
 
       # Update the entity with new settings
@@ -803,6 +810,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
         case setting_key do
           "public_form_collect_metadata" -> Map.get(current_settings, setting_key) != false
           "public_form_turnstile" -> PublicFormTurnstile.enabled?(current_settings)
+          "sitemap_exclude" -> Entities.sitemap_excluded?(%{settings: current_settings})
           _ -> Map.get(current_settings, setting_key, false)
         end
 
@@ -2548,6 +2556,43 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                 </label>
               </div>
 
+              <%= if Entities.public_form_used?(@entity.settings) do %>
+                <div class="fieldset">
+                  <label class="label cursor-pointer justify-start gap-4">
+                    <input
+                      type="checkbox"
+                      id="entity-sitemap-exclude"
+                      name="sitemap_exclude"
+                      class="checkbox checkbox-primary"
+                      checked={Entities.sitemap_excluded?(@entity)}
+                      phx-click="toggle_security_setting"
+                      phx-value-setting="sitemap_exclude"
+                      disabled={@readonly?}
+                    />
+                    <div>
+                      <span class="font-semibold">
+                        {gettext("Keep this entity's records out of the sitemap")}
+                      </span>
+                      <p class="text-xs text-base-content/60 mt-1">
+                        {gettext(
+                          "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
+                        )}
+                      </p>
+                    </div>
+                  </label>
+                </div>
+                <%= if Entities.sitemap_excluded_by_default?(@entity) do %>
+                  <div id="entity-sitemap-exclude-default-notice" class="alert alert-info text-sm">
+                    <.icon name="hero-information-circle" class="w-5 h-5" />
+                    <span>
+                      {gettext(
+                        "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
+                      )}
+                    </span>
+                  </div>
+                <% end %>
+              <% end %>
+
               <%= if get_in(@entity.settings, ["public_form_enabled"]) do %>
                 <div class="divider"></div>
 
@@ -2709,7 +2754,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       </p>
 
                       <div class="space-y-2 max-h-64 overflow-y-auto border border-base-300 rounded-lg p-3">
-                        <%= for field <- @fields, field["type"] not in ["heading", "relation"] do %>
+                        <%= for field <- @fields, field["type"] not in FieldTypes.no_public_value_types() do %>
                           <label class="flex items-center gap-3 p-2 hover:bg-base-200 rounded cursor-pointer">
                             <input
                               type="checkbox"
@@ -2741,6 +2786,25 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                             </span>
                           </label>
                         <% end %>
+                      </div>
+
+                      <% unreachable =
+                        PublicFormFields.unreachable_required(%{
+                          fields_definition: @fields,
+                          settings: @entity.settings
+                        }) %>
+                      <div
+                        :if={unreachable != []}
+                        id="public-form-unreachable-required"
+                        class="alert alert-warning mt-3"
+                      >
+                        <.icon name="hero-exclamation-triangle" class="w-5 h-5" />
+                        <span>
+                          {gettext(
+                            "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional.",
+                            fields: Enum.map_join(unreachable, ", ", &(&1["label"] || &1["key"]))
+                          )}
+                        </span>
                       </div>
                     </div>
                   <% else %>
@@ -3590,7 +3654,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     <.label class="label">
                       <span class="fieldset-label">
                         {gettext(
-                          "Makes filtering and sorting records by this field fast. The index is built in the background after you save the entity."
+                          "Speeds up filtering, and ascending sorts, by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
                         )}
                       </span>
                     </.label>

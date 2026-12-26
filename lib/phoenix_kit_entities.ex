@@ -460,12 +460,14 @@ defmodule PhoenixKitEntities do
     end
   end
 
-  defp maybe_delete_mirrored_entity(entity) do
-    # Delete the file if it exists (regardless of current setting)
-    # This ensures cleanup when entity is deleted
-    if Storage.entity_exists?(entity.name) do
+  defp maybe_delete_mirrored_entity(entity), do: delete_mirror_file(entity.name)
+
+  # Delete the file if it exists (regardless of current setting)
+  # This ensures cleanup when entity is deleted or renamed
+  defp delete_mirror_file(name) do
+    if Storage.entity_exists?(name) do
       Task.Supervisor.start_child(PhoenixKit.TaskSupervisor, fn ->
-        Storage.delete_entity(entity.name)
+        Storage.delete_entity(name)
       end)
     end
   end
@@ -791,7 +793,7 @@ defmodule PhoenixKitEntities do
 
         with :ok <- Managed.validate_mutation(stored, attrs, opts),
              {:ok, updated} <- stored |> changeset(attrs) |> repo().update() do
-          {FieldIndexes.specs(stored), updated}
+          {FieldIndexes.specs(stored), stored.name, updated}
         else
           {:error, %Ecto.Changeset{} = changeset} -> repo().rollback({:invalid, changeset})
           {:error, reason} -> repo().rollback({:refused, reason})
@@ -799,7 +801,11 @@ defmodule PhoenixKitEntities do
       end)
 
     case txn do
-      {:ok, {indexed_before, updated}} ->
+      {:ok, {indexed_before, name_before, updated}} ->
+        # A rename leaves the mirror file under the old name, which the import
+        # modal then offers as a new entity; it goes, as on delete.
+        if name_before != updated.name, do: delete_mirror_file(name_before)
+
         {:ok, updated}
         |> notify_entity_event(:updated, opts)
         |> tap(&maybe_sync_field_indexes(&1, indexed_before))
@@ -1792,6 +1798,55 @@ defmodule PhoenixKitEntities do
   # ============================================================================
 
   @valid_sort_modes ~w(auto manual)
+
+  @doc """
+  Whether the entity's records are left out of the sitemap.
+
+  `settings["sitemap_exclude"]` decides when it is set (`true`/`"true"` leaves
+  them out, `false`/`"false"` lists them). When it is not set, an entity that
+  has, or has had, a public form is left out (its records are visitor
+  submissions stored as `published`, and a form switched off keeps them), and
+  any other entity is listed. This is the one rule the sitemap source and the
+  entity form both use.
+
+  Leaving an entity out of the sitemap does not hide its records: their URLs
+  still open for anyone who has them.
+  """
+  @spec sitemap_excluded?(t() | %{settings: map() | nil}) :: boolean()
+  def sitemap_excluded?(%{settings: settings}) do
+    settings = settings || %{}
+
+    case Map.get(settings, "sitemap_exclude") do
+      value when value in [true, "true"] -> true
+      value when value in [false, "false"] -> false
+      _ -> public_form_used?(settings)
+    end
+  end
+
+  @doc """
+  Whether `sitemap_excluded?/1` leaves the entity out only by the default for
+  public-form entities, with no `settings["sitemap_exclude"]` choice saved.
+  """
+  @spec sitemap_excluded_by_default?(t() | %{settings: map() | nil}) :: boolean()
+  def sitemap_excluded_by_default?(%{settings: settings}) do
+    settings = settings || %{}
+
+    Map.get(settings, "sitemap_exclude") not in [true, "true", false, "false"] and
+      public_form_used?(settings)
+  end
+
+  @doc """
+  Whether the entity has a public form now or had one: the form is enabled, or
+  its field list exists (it is written the first time the form is enabled and
+  kept when the form is switched off).
+  """
+  @spec public_form_used?(map() | nil) :: boolean()
+  def public_form_used?(settings) when is_map(settings) do
+    Map.get(settings, "public_form_enabled") in [true, "true"] or
+      Map.has_key?(settings, "public_form_fields")
+  end
+
+  def public_form_used?(_), do: false
 
   @doc """
   Gets the sort mode for an entity.

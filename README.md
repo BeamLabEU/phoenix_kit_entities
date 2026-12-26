@@ -239,7 +239,7 @@ The DataNavigator admin LV auto-flips an entity to `"manual"` on the first drag 
 | Boolean | `boolean` | Toggle/checkbox |
 | Date | `date` | Date picker |
 | Choice | `select`, `radio`, `checkbox` | Require `options` array |
-| Media | `file`, `image`, `video` | `file` uploads; `image`/`video` store a media-library reference |
+| Media | `file`, `image`, `video` | `image`/`video` store a media-library reference; `file` has no upload input yet (admin or public). None of the three can be filled from a public form |
 | Relations | `relation` | Links to records of another entity (`target_entity`, `allow_multiple`); read with `EntityData.resolve_relations/3` |
 
 `image`/`video` fields pick through core's media library. A host can scope that
@@ -473,11 +473,29 @@ Entities can expose public submission forms. Enable in entity settings, then emb
 <EntityForm entity_slug="contact" />
 ```
 
-Or use the controller endpoint. Public forms include:
+Or use the controller endpoint. Each entity's public form settings offer these
+protections; the first three are separate switches that **start off**, so turn
+on the ones a form needs:
 - Honeypot field for bot detection
 - Time-based validation (minimum 3 seconds)
 - Rate limiting (5 submissions per 60 seconds)
-- Browser/OS/device metadata capture
+- Browser/OS/device metadata capture (on by default)
+
+A submission is validated like an admin save, so every required field must
+be on the public form: the form settings warn about a required field that
+is not, and visitors then get "This form cannot be submitted right now"
+instead of a form they cannot complete.
+
+Submissions are stored as `published` records (a flagged one as `draft`).
+With a public route, the sitemap lists every published record, so the form
+settings offer "Keep this entity's records out of the sitemap"
+(`settings["sitemap_exclude"]`). It is ticked when the public form is first
+enabled. An entity with no saved choice is left out of the sitemap when it has,
+or once had, a public form (a form switched off keeps its submissions), and the
+form settings say so; an entity that never had a public form is listed as
+before. Unticking the box saves `false` and lists the records again. Leaving
+records out of the sitemap does not hide them: their URLs still open for
+anyone who has them. No record is changed or deleted either way.
 
 ## Filesystem mirroring
 
@@ -491,9 +509,28 @@ mix phoenix_kit_entities.import
 Or programmatically:
 
 ```elixir
-PhoenixKitEntities.Mirror.Exporter.export_all(path)
-PhoenixKitEntities.Mirror.Importer.import_all(path)
+alias PhoenixKitEntities.Mirror.{Exporter, Importer, Storage}
+
+# Into / from the configured mirror directory
+Exporter.export_all()
+Importer.import_all(:skip)   # conflict strategy: :skip | :overwrite | :merge
+
+# Into / from another directory, for this call only
+Storage.with_root(path, fn -> Exporter.export_all() end)
+Storage.with_root(path, fn -> Importer.import_all(:skip) end)
 ```
+
+A record is matched on import by its uuid within the entity, then by its
+slug; a new record keeps its exported uuid when that uuid is free, so a
+repeated import converges instead of duplicating. A record's `position`
+(manual order) is exported and applied. Its parent is not: a record tree
+comes back flat, and the hierarchy has to be rebuilt by hand.
+
+With `mirror_data` on, every record write re-exports the whole entity file
+(the cost grows with the number of records). Files are written to a
+temporary file and renamed, so a reader never sees a half-written file;
+when two writes race, the later rename wins, and the next write brings the
+file up to date again.
 
 ## Events & PubSub
 

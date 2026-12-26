@@ -17,6 +17,9 @@ defmodule PhoenixKitEntities.Components.EntityFormTest do
   alias PhoenixKitEntities.Components.EntityForm
 
   setup do
+    # Public forms are off while the Entities module is disabled.
+    {:ok, _} = PhoenixKit.Settings.update_boolean_setting("entities_enabled", true)
+
     actor_uuid = Ecto.UUID.generate()
 
     {:ok, enabled_entity} =
