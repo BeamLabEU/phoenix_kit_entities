@@ -3150,8 +3150,8 @@ msgstr "Indeksita"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:3591
 #, elixir-autogen, elixir-format
-msgid "Speeds up filtering and sorting by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
-msgstr "Kiirendab selle välja järgi filtreerimist ja sortimist sinu saidi enda päringutes (FieldQuery). Halduse kirjete loend seda ei kasuta. Indeks luuakse taustal pärast üksuse salvestamist."
+msgid "Speeds up filtering, and ascending sorts, by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
+msgstr "Kiirendab selle välja järgi filtreerimist ja kasvavat sortimist sinu saidi enda päringutes (FieldQuery). Halduse kirjete loend seda ei kasuta. Indeks luuakse taustal pärast üksuse salvestamist."
 
 #: lib/phoenix_kit_entities.ex:312
 #, elixir-autogen, elixir-format

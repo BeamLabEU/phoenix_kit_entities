@@ -27,6 +27,12 @@ defmodule PhoenixKitEntities.FieldQuery do
   `false`), `:order_by` (`{key, :asc | :desc}`; default the records'
   position), `:limit` (default 100, at most 1000), `:offset`, `:lang`
   (resolves the returned records like `EntityData.list_by_entity/2`).
+
+  Ordering puts records with no value last in both directions. The field's
+  index (ascending, NULLS LAST) can serve an `:asc` order; a `:desc` order
+  is `DESC NULLS LAST`, which a backward scan of that index does not give,
+  so it is sorted rather than read in index order. The tie-breakers
+  (position, uuid) can still add a sort step on top of either.
   """
 
   alias PhoenixKitEntities, as: Entities
