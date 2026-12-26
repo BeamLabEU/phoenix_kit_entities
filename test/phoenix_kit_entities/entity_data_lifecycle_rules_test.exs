@@ -178,6 +178,26 @@ defmodule PhoenixKitEntities.EntityDataLifecycleRulesTest do
       entity_uuid = ctx.entity.uuid
       for uuid <- [a.uuid, b.uuid], do: assert_received({:data_updated, ^entity_uuid, ^uuid})
     end
+
+    test "leaves trashed rows alone: they leave the trash through restore only", ctx do
+      [live, trashed] = [record!(ctx), record!(ctx)]
+      {:ok, _} = EntityData.trash(trashed)
+
+      assert {1, _} = EntityData.bulk_update_status([live.uuid, trashed.uuid], "published")
+
+      assert EntityData.get!(live.uuid).status == "published"
+
+      assert %{status: "trashed", metadata: %{"trashed_from_status" => _}} =
+               EntityData.get!(trashed.uuid)
+    end
+
+    test "refuses \"trashed\" as a target, which would skip the status stash", ctx do
+      record = record!(ctx)
+
+      assert_raise FunctionClauseError, fn ->
+        EntityData.bulk_update_status([record.uuid], "trashed")
+      end
+    end
   end
 
   describe "the next position" do

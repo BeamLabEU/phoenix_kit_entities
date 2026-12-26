@@ -1295,13 +1295,15 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
                   </button>
                 <% end %>
 
-                <div class="divider divider-horizontal mx-0"></div>
+                <div :if={@selected_status != "trashed"} class="divider divider-horizontal mx-0">
+                </div>
 
                 <%!-- Change Status Dropdown — a small fixed set of options, so
                      each one is its own data-bulk-action (no capture-then-act
                      modal needed; there's no extra param to gather beyond the
-                     click itself). --%>
-                <div class="dropdown">
+                     click itself). Not in the Trash: a trashed row leaves it
+                     through Restore, which returns it to its stashed status. --%>
+                <div :if={@selected_status != "trashed"} class="dropdown">
                   <label tabindex="0" class="btn btn-ghost btn-sm">
                     <.icon name="hero-arrow-path-rounded-square" class="w-4 h-4" />
                     {gettext("Change Status")}

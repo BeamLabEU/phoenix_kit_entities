@@ -3264,6 +3264,10 @@ defmodule PhoenixKitEntities.EntityData do
   emitted — bulk operations log at the operation level so the audit
   trail doesn't explode.
 
+  Trashed rows are skipped, and `"trashed"` is not a target: a row enters
+  the trash through `bulk_trash/2` (which stashes the status it leaves) and
+  leaves it through `bulk_restore_from_trash/2` (which returns it there).
+
   ## Options
 
     * `:actor_uuid` — UUID of the user performing the bulk update.
@@ -3277,12 +3281,12 @@ defmodule PhoenixKitEntities.EntityData do
   """
   @spec bulk_update_status([String.t()], String.t(), keyword()) :: {non_neg_integer(), nil}
   def bulk_update_status(uuids, status, opts \\ [])
-      when is_list(uuids) and status in @valid_statuses do
+      when is_list(uuids) and status in @restorable_statuses do
     now = UtilsDate.utc_now()
 
     {count, _} =
       result =
-      from(d in __MODULE__, where: d.uuid in ^uuids)
+      from(d in __MODULE__, where: d.uuid in ^uuids and d.status != ^@soft_delete_status)
       |> repo().update_all(set: [status: status, date_updated: now])
 
     PhoenixKitEntities.ActivityLog.log(%{

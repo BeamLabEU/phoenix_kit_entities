@@ -399,6 +399,18 @@ defmodule PhoenixKitEntities.Web.DataNavigatorLiveTest do
   end
 
   describe "trash_data / restore_from_trash / permanent_delete (issue #12)" do
+    test "the Trash view offers no Change Status dropdown", %{conn: conn} = ctx do
+      [record | _] = ctx.records
+      {:ok, _} = EntityData.trash(record, actor_uuid: ctx.actor_uuid)
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+
+      {:ok, _view, trash_html} = live(conn, navigator_url(ctx.entity, status: "trashed"))
+      refute trash_html =~ "bulk_set_status_published"
+
+      {:ok, _view, html} = live(conn, navigator_url(ctx.entity))
+      assert html =~ "bulk_set_status_published"
+    end
+
     test "trash_data soft-deletes — row stays alive, status flips to trashed",
          %{conn: conn} = ctx do
       [record | _] = ctx.records
