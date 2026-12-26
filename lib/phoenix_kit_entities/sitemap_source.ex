@@ -81,7 +81,11 @@ defmodule PhoenixKitEntities.SitemapSource do
     entire entity out of the sitemap regardless of its routes or the
     `sitemap_entities_auto_pattern` flag. Use this for internal / form entities
     (e.g. `contact_request`) whose records default to status `"published"` and
-    are not meant for public indexing.
+    are not meant for public indexing. The entity form shows it under the
+    public form as "Keep this entity's records out of the sitemap", ticked
+    when the public form is first enabled; an entity whose form was enabled
+    before that keeps whatever it has (no key = listed) until an admin
+    ticks it.
   - **Per record**: set `record.metadata["sitemap_exclude"] = true`.
 
   Note: only an entity with a genuinely public route or configured URL pattern

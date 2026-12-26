@@ -3194,3 +3194,11 @@ msgstr "Пожалуйста, заполните все обязательные
 #: lib/phoenix_kit_entities/web/entity_form.ex
 msgid "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional."
 msgstr "Обязательные поля, которых нет в публичной форме: %{fields}. Каждая отправка будет завершаться ошибкой, пока их не добавят в форму или не сделают необязательными."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Keep this entity's records out of the sitemap"
+msgstr "Не включать записи этой сущности в карту сайта"
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
+msgstr "Отправленные формы сохраняются как опубликованные записи. При наличии публичного маршрута карта сайта перечисляет все опубликованные записи, если этот флажок не отмечен."

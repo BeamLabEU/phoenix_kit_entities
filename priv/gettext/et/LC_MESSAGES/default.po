@@ -3189,3 +3189,11 @@ msgstr "Palun täida kõik kohustuslikud väljad."
 #: lib/phoenix_kit_entities/web/entity_form.ex
 msgid "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional."
 msgstr "Kohustuslikud väljad, mida avalikul vormil pole: %{fields}. Iga saatmine ebaõnnestub, kuni need vormile lisatakse või muudetakse valikuliseks."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Keep this entity's records out of the sitemap"
+msgstr "Jäta selle üksuse kirjed saidikaardist välja"
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
+msgstr "Saadetud vormid salvestatakse avaldatud kirjetena. Avaliku marsruudi korral loetleb saidikaart kõik avaldatud kirjed, kui see pole märgitud."

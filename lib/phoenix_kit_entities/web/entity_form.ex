@@ -25,7 +25,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
   # setting is whichever of these names the payload carries.
   @security_action_keys ~w(public_form_honeypot_action public_form_time_check_action public_form_rate_limit_action public_form_turnstile_action)
   @public_form_text_keys ~w(public_form_title public_form_description public_form_submit_text public_form_success_message)
-  @security_toggle_keys ~w(public_form_collect_metadata public_form_debug_mode public_form_honeypot public_form_time_check public_form_rate_limit public_form_turnstile)
+  @security_toggle_keys ~w(public_form_collect_metadata public_form_debug_mode public_form_honeypot public_form_time_check public_form_rate_limit public_form_turnstile sitemap_exclude)
   @security_actions ~w(reject_silent reject_error save_suspicious save_log)
   @turnstile_connection_key "public_form_turnstile_connection"
 
@@ -725,12 +725,17 @@ defmodule PhoenixKitEntities.Web.EntityForm do
       updated_settings = Map.put(current_settings, "public_form_enabled", !current_enabled)
 
       # Initialize the field list when enabling for the first time; a form
-      # switched off and back on keeps the fields it had.
+      # switched off and back on keeps the fields it had. Submissions are
+      # stored "published", so an entity that takes them starts out of the
+      # sitemap (visitor-entered records are not pages to index); an admin
+      # who wants them listed unticks it, and a choice already made stays.
       updated_settings =
         if current_enabled do
           updated_settings
         else
-          Map.put_new(updated_settings, "public_form_fields", [])
+          updated_settings
+          |> Map.put_new("public_form_fields", [])
+          |> Map.put_new("sitemap_exclude", true)
         end
 
       # Update the entity with new settings
@@ -805,6 +810,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
         case setting_key do
           "public_form_collect_metadata" -> Map.get(current_settings, setting_key) != false
           "public_form_turnstile" -> PublicFormTurnstile.enabled?(current_settings)
+          "sitemap_exclude" -> Map.get(current_settings, setting_key) in [true, "true"]
           _ -> Map.get(current_settings, setting_key, false)
         end
 
@@ -2551,6 +2557,31 @@ defmodule PhoenixKitEntities.Web.EntityForm do
               </div>
 
               <%= if get_in(@entity.settings, ["public_form_enabled"]) do %>
+                <div class="fieldset">
+                  <label class="label cursor-pointer justify-start gap-4">
+                    <input
+                      type="checkbox"
+                      id="entity-sitemap-exclude"
+                      name="sitemap_exclude"
+                      class="checkbox checkbox-primary"
+                      checked={get_in(@entity.settings, ["sitemap_exclude"]) in [true, "true"]}
+                      phx-click="toggle_security_setting"
+                      phx-value-setting="sitemap_exclude"
+                      disabled={@readonly?}
+                    />
+                    <div>
+                      <span class="font-semibold">
+                        {gettext("Keep this entity's records out of the sitemap")}
+                      </span>
+                      <p class="text-xs text-base-content/60 mt-1">
+                        {gettext(
+                          "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
+                        )}
+                      </p>
+                    </div>
+                  </label>
+                </div>
+
                 <div class="divider"></div>
 
                 <%!-- Form Configuration --%>

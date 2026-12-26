@@ -603,6 +603,24 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
       refute html =~ ~s(phx-value-field="pic")
     end
 
+    test "enabling the public form ticks sitemap exclusion; the admin can untick it",
+         %{conn: conn} = ctx do
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, _html} = live(conn, "/en/admin/entities/#{ctx.entity.uuid}/edit")
+
+      html = render_hook(view, "toggle_public_form", %{})
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == true
+      assert html =~ ~s(id="entity-sitemap-exclude")
+
+      render_hook(view, "toggle_security_setting", %{"setting" => "sitemap_exclude"})
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == false
+
+      # Off and on again keeps the admin's choice.
+      render_hook(view, "toggle_public_form", %{})
+      render_hook(view, "toggle_public_form", %{})
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == false
+    end
+
     test "warns while a required field is not on the public form", %{conn: conn} = ctx do
       {:ok, entity} =
         Entities.create_entity(
