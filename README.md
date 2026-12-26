@@ -239,7 +239,7 @@ The DataNavigator admin LV auto-flips an entity to `"manual"` on the first drag 
 | Boolean | `boolean` | Toggle/checkbox |
 | Date | `date` | Date picker |
 | Choice | `select`, `radio`, `checkbox` | Require `options` array |
-| Media | `file`, `image`, `video` | `file` uploads; `image`/`video` store a media-library reference |
+| Media | `file`, `image`, `video` | `image`/`video` store a media-library reference; `file` has no upload input yet (admin or public). None of the three can be filled from a public form |
 | Relations | `relation` | Links to records of another entity (`target_entity`, `allow_multiple`); read with `EntityData.resolve_relations/3` |
 
 `image`/`video` fields pick through core's media library. A host can scope that
@@ -473,11 +473,13 @@ Entities can expose public submission forms. Enable in entity settings, then emb
 <EntityForm entity_slug="contact" />
 ```
 
-Or use the controller endpoint. Public forms include:
+Or use the controller endpoint. Each entity's public form settings offer these
+protections; the first three are separate switches that **start off**, so turn
+on the ones a form needs:
 - Honeypot field for bot detection
 - Time-based validation (minimum 3 seconds)
 - Rate limiting (5 submissions per 60 seconds)
-- Browser/OS/device metadata capture
+- Browser/OS/device metadata capture (on by default)
 
 ## Filesystem mirroring
 
@@ -491,8 +493,15 @@ mix phoenix_kit_entities.import
 Or programmatically:
 
 ```elixir
-PhoenixKitEntities.Mirror.Exporter.export_all(path)
-PhoenixKitEntities.Mirror.Importer.import_all(path)
+alias PhoenixKitEntities.Mirror.{Exporter, Importer, Storage}
+
+# Into / from the configured mirror directory
+Exporter.export_all()
+Importer.import_all(:skip)   # conflict strategy: :skip | :overwrite | :merge
+
+# Into / from another directory, for this call only
+Storage.with_root(path, fn -> Exporter.export_all() end)
+Storage.with_root(path, fn -> Importer.import_all(:skip) end)
 ```
 
 ## Events & PubSub

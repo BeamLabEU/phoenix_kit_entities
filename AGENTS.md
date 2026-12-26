@@ -511,7 +511,7 @@ All defined in `Events`, broadcast via `PhoenixKit.PubSub.Manager`.
 | Key | Type | Meaning |
 |---|---|---|
 | `entities_enabled` | boolean | Global on/off for the module |
-| `entities_max_per_user` | integer | Entities one user may create (default 100) |
+| `entities_max_per_user` | integer | Entities one user may create (default 100); advisory — `validate_user_entity_limit/1` reads it, `create_entity` does not call that |
 | `entities_allow_relations` | boolean | Whether NEW relation fields may be added (default true); existing ones keep working. No settings UI |
 | `entities_file_upload` | boolean | File/image field uploads enabled (default false) |
 | `entities_settings_backfilled` | string | `"true"` once `migrate_legacy/0` has granted `entities.settings` to the roles holding `entities` |
