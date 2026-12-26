@@ -529,6 +529,30 @@ defmodule PhoenixKitEntities.FieldIndexesTest do
       end
     end
 
+    test "an entity is found by name, uuid, and a name exactly 16 characters long",
+         %{entity: entity, actor: actor} do
+      assert titles(FieldQuery.list(entity.name, [{"city", :eq, "Tartu"}])) == ["small"]
+      assert titles(FieldQuery.list(entity.uuid, [{"city", :eq, "Tartu"}])) == ["small"]
+
+      # `Ecto.UUID.cast/1` accepts any 16-byte binary, so this name was read
+      # as a raw uuid and reported :entity_not_found.
+      {:ok, sixteen} =
+        Entities.create_entity(
+          %{
+            name: "customer_reviews",
+            display_name: "Review",
+            display_name_plural: "Reviews",
+            fields_definition: @fields,
+            status: "published",
+            created_by_uuid: actor
+          },
+          actor_uuid: actor
+        )
+
+      assert byte_size(sixteen.name) == 16
+      assert {:ok, []} = FieldQuery.list("customer_reviews", [{"city", :eq, "Tartu"}])
+    end
+
     test "trashed records are left out unless asked for", %{entity: entity} do
       {:ok, [small]} = FieldQuery.list(entity, [{"city", :eq, "Tartu"}])
       {:ok, _} = EntityData.trash(small)

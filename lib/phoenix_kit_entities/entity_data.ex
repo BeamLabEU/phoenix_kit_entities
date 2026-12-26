@@ -2987,14 +2987,32 @@ defmodule PhoenixKitEntities.EntityData do
     end
   end
 
-  defp translated_slug(%{data: data}, locale) when is_map(data) do
-    case get_in(data, [locale, "_slug"]) do
-      slug when is_binary(slug) and slug != "" -> slug
-      _ -> nil
+  @doc false
+  # The record's secondary-language slug for `locale`, or nil. Exact key
+  # first (`"es-ES"`), then any key with the same base code, so a base `"es"`
+  # (what the sitemap passes) finds a slug stored under `"es-ES"`. Shared with
+  # `PhoenixKitEntities.SitemapSource`, so the sitemap and `public_path/3`
+  # build the same URL.
+  @spec translated_slug(map(), String.t()) :: String.t() | nil
+  def translated_slug(%{data: data}, locale) when is_map(data) and is_binary(locale) do
+    case slug_in(Map.get(data, locale)) do
+      nil ->
+        base = DialectMapper.extract_base(locale)
+
+        Enum.find_value(data, fn {key, value} ->
+          is_binary(key) and key != locale and DialectMapper.extract_base(key) == base and
+            slug_in(value)
+        end)
+
+      slug ->
+        slug
     end
   end
 
-  defp translated_slug(_record, _locale), do: nil
+  def translated_slug(_record, _locale), do: nil
+
+  defp slug_in(%{"_slug" => slug}) when is_binary(slug) and slug != "", do: slug
+  defp slug_in(_value), do: nil
 
   @doc """
   Returns a full public URL for a record by prepending a base URL to `public_path/3`.

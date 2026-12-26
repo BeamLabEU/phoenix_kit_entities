@@ -455,7 +455,8 @@ defmodule PhoenixKitEntities.SitemapSource do
       # emit a localized URL that 404s. The default language always emits.
       |> Enum.filter(fn record -> is_default or record_has_translation?(record, language) end)
       |> Enum.map(fn record ->
-        build_entry(record, entity, effective_pattern, base_url, locale_prefix)
+        slug_language = if is_default, do: nil, else: language
+        build_entry(record, entity, effective_pattern, base_url, locale_prefix, slug_language)
       end)
     else
       Logger.warning(
@@ -560,7 +561,7 @@ defmodule PhoenixKitEntities.SitemapSource do
     end
   end
 
-  defp build_entry(record, entity, url_pattern, base_url, locale_prefix) do
+  defp build_entry(record, entity, url_pattern, base_url, locale_prefix, slug_language) do
     # Canonical path without language prefix (for hreflang grouping)
     canonical_path = UrlResolver.build_path(url_pattern, record)
     # The locale prefix already encodes the site's policy via
@@ -568,7 +569,11 @@ defmodule PhoenixKitEntities.SitemapSource do
     # for the default language when `default_language_no_prefix?` is set). Trust
     # it, consistent with every other sitemap source — do not special-case the
     # default language here.
-    path = locale_prefix <> canonical_path
+    #
+    # A non-default language uses the record's translated slug when it has
+    # one, the same substitution `EntityData.public_path/3` makes, so the
+    # sitemap lists the URL the site actually serves.
+    path = locale_prefix <> localized_path(url_pattern, record, slug_language, canonical_path)
     url = UrlResolver.build_url(path, base_url)
 
     UrlEntry.new(%{
@@ -581,6 +586,15 @@ defmodule PhoenixKitEntities.SitemapSource do
       source: :entities,
       canonical_path: canonical_path
     })
+  end
+
+  defp localized_path(_url_pattern, _record, nil, canonical_path), do: canonical_path
+
+  defp localized_path(url_pattern, record, language, canonical_path) do
+    case EntityData.translated_slug(record, language) do
+      nil -> canonical_path
+      slug -> UrlResolver.build_path(url_pattern, Map.put(record, :slug, slug))
+    end
   end
 
   # Honors the core `sitemap_include_entities` admin toggle (default true).

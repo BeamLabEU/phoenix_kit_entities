@@ -340,10 +340,12 @@ defmodule PhoenixKitEntities.FieldQuery do
   defp fetch_entity(%Entities{} = entity), do: {:ok, entity}
 
   defp fetch_entity(ref) when is_binary(ref) do
+    # `Ecto.UUID.cast/1` also accepts any 16-byte binary, which a 16-character
+    # entity name is; only the 36-character text form is read as a uuid.
     entity =
-      case Ecto.UUID.cast(ref) do
+      case byte_size(ref) == 36 and Ecto.UUID.cast(ref) do
         {:ok, uuid} -> Entities.get_entity(uuid)
-        :error -> Entities.get_entity_by_name(ref)
+        _ -> Entities.get_entity_by_name(ref)
       end
 
     if entity, do: {:ok, entity}, else: {:error, :entity_not_found}
