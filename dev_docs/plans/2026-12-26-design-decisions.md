@@ -1,0 +1,14 @@
+# Design decisions (2026-12-26)
+
+Leftovers from the review rounds of PR #61, settled with the external AI panel.
+Panel: codex (GPT-6.3-Astra), grok (Grok 4.7), agy (Gemini 4 Neon, told to use no tools), vibe (Mistral Large 4), kimi (K3.1 Pro). Each seat gave a verdict per item on a brief with file:line context; decisions below follow the arguments, not the vote count. Items marked **Max** are not built: they are data-model, hard-to-undo, money/pricing or visible privacy/security calls.
+
+| # | Question | Decision | Why |
+|---|---|---|---|
+| EN1 | Descending FieldQuery sort not index-backed | Help text and FieldQuery moduledoc say the index helps filtering and ascending sorts (et/ru) | DESC NULLS FIRST would reorder callers' lists; a second index doubles cost. |
+| EN2 | Required non-public field fails every submission | Entity form builder warns when a required field is outside the effective public set; visitors get a distinct message for missing required fields they can fill, and a configuration-error message otherwise (no internal field names) | Required stays required (codex refinement on the impossible-retry loop). |
+| EN3 | Public submissions published and in the sitemap | Entity-form checkbox for `sitemap_exclude`, ticked by default when the public form is enabled at save; docs. **Max**: whether existing public-form entities (key unset) should be excluded by default | Closes the exposure for new and re-saved forms without changing stored status; changing current sitemaps is a visible privacy/SEO call (codex, grok, agy). |
+| EN4 | Mirror file written non-atomically | Unique temp file in the same directory, then rename; temp removed on failure | No torn JSON; a stale snapshot heals on the next write. |
+| EN5 | DataNavigator reloads on any entity's events | Subscribes to the selected entity's topic (switching on change), all-data topic only for the combined view; reloads coalesced; stale messages ignored. Paging + SQL search is a follow-up | Paging collides with drag-reorder and tree order. |
+| EN6 | Slug-less records duplicate on import | Export carries the record uuid; import matches uuid within the entity first, then slug; an unused exported uuid is kept on create | Codex: keeping the uuid makes repeated imports into another DB converge too. |
+| EN7 | Mirror drops parent and position | Position exported and applied (old files without it unchanged); parents documented as not mirrored | Codex: parent resolution needs write ordering and cycle checks (prevalidation reads the parent row). |
