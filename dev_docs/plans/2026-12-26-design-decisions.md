@@ -20,3 +20,13 @@ behaviour that held before too).
 
 Escalated to Max: EN3's default for existing public-form entities (key unset =
 records stay listed in the sitemap).
+
+## Final round (2026-12-26): items escalated to Max, decided with the panel
+
+Max delegated the decision. Panel: all five seats chose (a), exclude by
+default; grok and kimi also asked for a visible notice so a site sees why
+URLs left its sitemap.
+
+| # | Question | Decision | Why | Built |
+|---|---|---|---|---|
+| EN3 | Existing public-form entities (no `sitemap_exclude` key) still listed in the sitemap | One predicate, `PhoenixKitEntities.sitemap_excluded?/1`, used by the sitemap source, the entity form checkbox and its toggle: a saved `true` leaves the entity out, a saved `false` lists it, and no key leaves it out when the entity has or had a public form (`public_form_enabled`, or the `public_form_fields` list written the first time the form is enabled and kept when it is switched off); any other entity is listed as before. The checkbox shows whenever the entity has or had a form, with the effective value, and a notice explains the default where it applies. README: leaving records out of the sitemap does not hide their URLs | Submissions are stored `published`, so visitor data was indexable (all seats). A form switched off keeps its published submissions (agy, kimi, vibe). Showing the effective value keeps the first click on an implicitly ticked box from writing `true` and looking ineffective (codex). The notice tells testimonial/listing sites why URLs left (grok, kimi). Not a delete: no record changes, reversible by unticking | ca545e4 |
