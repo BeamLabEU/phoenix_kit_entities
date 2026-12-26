@@ -1051,6 +1051,16 @@ msgstr ""
 msgid "Failed to save the new order"
 msgstr ""
 
+#: lib/phoenix_kit_entities/web/data_navigator.ex
+#, elixir-autogen, elixir-format
+msgid "Clear the search and status filter to reorder records"
+msgstr ""
+
+#: lib/phoenix_kit_entities/entity_data.ex
+#, elixir-autogen, elixir-format
+msgid "must not contain null bytes"
+msgstr ""
+
 #: lib/phoenix_kit_entities/web/data_navigator.ex:319
 #, elixir-autogen, elixir-format
 msgid "Failed to trash record"
@@ -1141,7 +1151,7 @@ msgstr ""
 
 #: lib/phoenix_kit_entities/form_builder.ex:1161
 #, elixir-autogen, elixir-format
-msgid "File uploads work in public forms (contact forms, etc.)"
+msgid "Public forms do not accept file uploads either"
 msgstr ""
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2611

@@ -1051,6 +1051,16 @@ msgstr "Failed to restore record"
 msgid "Failed to save the new order"
 msgstr "Failed to save the new order"
 
+#: lib/phoenix_kit_entities/web/data_navigator.ex
+#, elixir-autogen, elixir-format
+msgid "Clear the search and status filter to reorder records"
+msgstr "Clear the search and status filter to reorder records"
+
+#: lib/phoenix_kit_entities/entity_data.ex
+#, elixir-autogen, elixir-format
+msgid "must not contain null bytes"
+msgstr "must not contain null bytes"
+
 #: lib/phoenix_kit_entities/web/data_navigator.ex:319
 #, elixir-autogen, elixir-format
 msgid "Failed to trash record"
@@ -1141,8 +1151,8 @@ msgstr "File upload in admin forms requires LiveView upload configuration"
 
 #: lib/phoenix_kit_entities/form_builder.ex:1161
 #, elixir-autogen, elixir-format
-msgid "File uploads work in public forms (contact forms, etc.)"
-msgstr "File uploads work in public forms (contact forms, etc.)"
+msgid "Public forms do not accept file uploads either"
+msgstr "Public forms do not accept file uploads either"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2611
 #, elixir-autogen, elixir-format

@@ -1054,6 +1054,16 @@ msgstr "Не удалось восстановить запись"
 msgid "Failed to save the new order"
 msgstr "Не удалось сохранить новый порядок"
 
+#: lib/phoenix_kit_entities/web/data_navigator.ex
+#, elixir-autogen, elixir-format
+msgid "Clear the search and status filter to reorder records"
+msgstr "Чтобы изменить порядок записей, очистите поиск и фильтр статуса"
+
+#: lib/phoenix_kit_entities/entity_data.ex
+#, elixir-autogen, elixir-format
+msgid "must not contain null bytes"
+msgstr "не должно содержать нулевых байтов"
+
 #: lib/phoenix_kit_entities/web/data_navigator.ex:319
 #, elixir-autogen, elixir-format
 msgid "Failed to trash record"
@@ -1144,8 +1154,8 @@ msgstr "Загрузка файлов в формах администратор
 
 #: lib/phoenix_kit_entities/form_builder.ex:1161
 #, elixir-autogen, elixir-format
-msgid "File uploads work in public forms (contact forms, etc.)"
-msgstr "Загрузка файлов работает в публичных формах (формы обратной связи и т.д.)"
+msgid "Public forms do not accept file uploads either"
+msgstr "Публичные формы тоже не принимают загрузку файлов"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2611
 #, elixir-autogen, elixir-format
