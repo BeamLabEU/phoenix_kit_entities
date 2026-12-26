@@ -723,12 +723,13 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
       updated_settings = Map.put(current_settings, "public_form_enabled", !current_enabled)
 
-      # Initialize default fields when enabling
+      # Initialize the field list when enabling for the first time; a form
+      # switched off and back on keeps the fields it had.
       updated_settings =
         if current_enabled do
           updated_settings
         else
-          Map.put(updated_settings, "public_form_fields", [])
+          Map.put_new(updated_settings, "public_form_fields", [])
         end
 
       # Update the entity with new settings
@@ -2709,7 +2710,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       </p>
 
                       <div class="space-y-2 max-h-64 overflow-y-auto border border-base-300 rounded-lg p-3">
-                        <%= for field <- @fields, field["type"] not in ["heading", "relation"] do %>
+                        <%= for field <- @fields, field["type"] not in FieldTypes.no_public_value_types() do %>
                           <label class="flex items-center gap-3 p-2 hover:bg-base-200 rounded cursor-pointer">
                             <input
                               type="checkbox"

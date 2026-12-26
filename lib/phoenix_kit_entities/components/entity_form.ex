@@ -48,6 +48,7 @@ defmodule PhoenixKitEntities.Components.EntityForm do
   alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.EntityData
+  alias PhoenixKitEntities.FieldTypes
   alias PhoenixKitEntities.FormBuilder
   alias PhoenixKitEntities.PublicFormLocale
   alias PhoenixKitEntities.PublicFormTurnstile
@@ -87,9 +88,11 @@ defmodule PhoenixKitEntities.Components.EntityForm do
       if entity && form_enabled do
         fields_definition = entity.fields_definition || []
 
+        no_value_types = FieldTypes.no_public_value_types()
+
         public_fields =
           Enum.filter(fields_definition, fn field ->
-            field["key"] in form_fields and field["type"] != "relation"
+            field["key"] in form_fields and field["type"] not in no_value_types
           end)
 
         %{entity | fields_definition: public_fields}
@@ -232,10 +235,11 @@ defmodule PhoenixKitEntities.Components.EntityForm do
   defp turnstile_site_key(_entity, _form_enabled), do: nil
 
   # Enabled, with at least one field selected, on an entity that is not
-  # archived — the same three things the submit endpoint requires.
+  # archived, with the Entities module itself on — the same things the
+  # submit endpoint requires.
   defp form_available?(entity, settings, fields) do
     entity.status != "archived" and Map.get(settings, "public_form_enabled", false) == true and
-      fields != []
+      fields != [] and Entities.enabled?()
   end
 
   defp build_empty_changeset(entity) do

@@ -1666,7 +1666,16 @@ defmodule PhoenixKitEntities.EntityData do
   @spec get_by_slug(binary(), String.t(), keyword()) :: t() | nil
   def get_by_slug(entity_uuid, slug, opts \\ [])
       when is_binary(entity_uuid) and is_binary(slug) do
-    case repo().get_by(__MODULE__, entity_uuid: entity_uuid, slug: slug) do
+    # Nothing enforces slug uniqueness on write (a hand-typed admin slug can
+    # repeat one), so a plain `get_by` raised `Ecto.MultipleResultsError` on a
+    # duplicate. The oldest record wins, deterministically.
+    from(d in __MODULE__,
+      where: d.entity_uuid == ^entity_uuid and d.slug == ^slug,
+      order_by: [asc: d.date_created, asc: d.uuid],
+      limit: 1
+    )
+    |> repo().one()
+    |> case do
       nil -> nil
       record -> record |> repo().preload([:entity, :creator]) |> maybe_resolve_lang(opts)
     end

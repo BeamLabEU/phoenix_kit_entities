@@ -67,6 +67,9 @@ defmodule PhoenixKitEntities.PublicFormTranslationsTest do
   }
 
   setup do
+    # Public forms are off while the Entities module is disabled.
+    {:ok, _} = PhoenixKit.Settings.update_boolean_setting("entities_enabled", true)
+
     {:ok, _} = Languages.enable_system()
     {:ok, _} = Languages.add_language("de-DE")
     {:ok, _} = Languages.add_language("fr-FR")

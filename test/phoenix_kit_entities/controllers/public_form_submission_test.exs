@@ -39,12 +39,15 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
     "checkbox" => {["A", "B"], ["A", "B"], [["Z"]]}
   }
 
-  # Offered by the picker, but with nothing a visitor can fill in: `file`
-  # renders no control, `image`/`video` only an empty hidden input (the
-  # public form has no media picker).
+  # Not offered by the picker and not rendered (nothing a visitor can fill
+  # in: the public form has no upload or media picker), but an entity
+  # saved before may still list them in `public_form_fields`.
   @no_value_types ~w(file image video)
 
   setup do
+    # Public forms are off while the Entities module is disabled.
+    {:ok, _} = PhoenixKit.Settings.update_boolean_setting("entities_enabled", true)
+
     admin = Fixtures.admin_fixture()
     {:ok, admin: admin}
   end
@@ -185,10 +188,10 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
 
   describe "every field type the picker offers" do
     test "has a row here" do
-      offered = Map.keys(FieldTypes.all()) -- ["heading", "relation"]
+      offered = Map.keys(FieldTypes.all()) -- FieldTypes.no_public_value_types()
 
-      assert Enum.sort(offered) ==
-               Enum.sort(Map.keys(@cases) ++ @no_value_types)
+      assert Enum.sort(offered) == Enum.sort(Map.keys(@cases))
+      assert Enum.all?(@no_value_types, &(&1 in FieldTypes.no_public_value_types()))
     end
 
     for {type, {typed, stored, _invalid}} <- @cases do
@@ -246,23 +249,23 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
     end
 
     for type <- ~w(image video) do
-      test "#{type}: a posted media uuid is not stored, through the form or past it", %{
+      test "#{type}: renders no control and a posted media uuid is not stored", %{
         admin: admin
       } do
         type = unquote(type)
         entity = create_entity(admin, "pf_media_#{type}", ["text", type])
 
-        # Through the form: the uuid goes in the field's own hidden input.
-        conn = submit_form(entity, %{"f_text" => "kept", "f_#{type}" => @media_uuid})
-        assert info(conn) == "Form submitted successfully!"
+        # The form renders no control for it (there is no media picker)...
+        refute Enum.any?(form_controls(entity), fn {_tag, attrs, _} ->
+                 attrs["name"] =~ "f_#{type}"
+               end)
 
-        # Past it: a hand-built body.
+        # ...and a hand-built body past the form stores none of it.
         conn = post_data(entity, %{"f_text" => "kept", "f_#{type}" => @media_uuid})
         assert info(conn) == "Form submitted successfully!"
 
-        assert [first, second] = records(entity)
-        assert first.data == %{"f_text" => "kept"}
-        assert second.data == %{"f_text" => "kept"}
+        assert [record] = records(entity)
+        assert record.data == %{"f_text" => "kept"}
       end
     end
   end
@@ -330,6 +333,61 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
       {:ok, entity} = Entities.update_entity(entity, %{"status" => "archived"})
 
       assert form_controls(entity) == []
+    end
+  end
+
+  describe "a disabled Entities module" do
+    test "refuses the submission and renders no form", %{admin: admin} do
+      entity = create_entity(admin, "pf_module_off", ["text"])
+      {:ok, _} = PhoenixKit.Settings.update_boolean_setting("entities_enabled", false)
+
+      assert form_controls(entity) == []
+
+      conn = post_data(entity, %{"f_text" => "x"})
+
+      assert error(conn) == "Public form is not enabled for this entity"
+      assert records(entity) == []
+    end
+  end
+
+  describe "the generated slug" do
+    # `EntityData` accepts only `a-z0-9` words joined by single hyphens; the
+    # old hand-rolled slug gave "-4821" for a Cyrillic name and "a---b-12"
+    # for "a - b", and every such submission failed with the generic error.
+    for title <- ["Иван Петров", "Hello - question", "日本語", "  --  "] do
+      test "#{inspect(title)} as the title still stores a record", %{admin: admin} do
+        name_field = %{"type" => "text", "key" => "name", "label" => "Name"}
+
+        entity =
+          create_entity(admin, "pf_slug_#{System.unique_integer([:positive])}", [name_field])
+
+        conn = post_data(entity, %{"name" => unquote(title)})
+
+        assert info(conn) == "Form submitted successfully!"
+        assert [%{slug: slug}] = records(entity)
+        assert slug =~ ~r/^[a-z0-9]+(?:-[a-z0-9]+)*$/
+      end
+    end
+
+    test "a Cyrillic name is romanized into the slug", %{admin: admin} do
+      name_field = %{"type" => "text", "key" => "name", "label" => "Name"}
+      entity = create_entity(admin, "pf_slug_ru", [name_field])
+
+      post_data(entity, %{"name" => "Иван Петров"})
+
+      assert [%{slug: "ivan-petrov-" <> suffix}] = records(entity)
+      assert suffix =~ ~r/^[0-9]+$/
+    end
+
+    test "a non-Latin display name as the fallback title still stores a record", %{
+      admin: admin
+    } do
+      entity = create_entity(admin, "pf_slug_display", ["text"])
+      {:ok, entity} = Entities.update_entity(entity, %{"display_name" => "Обратная связь"})
+
+      assert entity |> post_data(%{"f_text" => "x"}) |> info()
+      assert [%{slug: slug}] = records(entity)
+      assert slug =~ ~r/^[a-z0-9]+(?:-[a-z0-9]+)*$/
     end
   end
 

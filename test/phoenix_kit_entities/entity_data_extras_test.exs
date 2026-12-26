@@ -127,6 +127,26 @@ defmodule PhoenixKitEntities.EntityDataExtrasTest do
                EntityData.get_by_slug(ctx.entity.uuid, "beta")
     end
 
+    test "get_by_slug/2 returns the oldest record when a slug repeats", ctx do
+      # Nothing enforces slug uniqueness on write; a duplicate made the old
+      # `Repo.get_by` raise Ecto.MultipleResultsError.
+      {:ok, _dup} =
+        EntityData.create(
+          %{
+            entity_uuid: ctx.entity.uuid,
+            title: "Beta again",
+            slug: "beta",
+            status: "draft",
+            data: %{"title" => "Beta again"},
+            created_by_uuid: ctx.actor_uuid
+          },
+          actor_uuid: ctx.actor_uuid
+        )
+
+      assert %EntityData{uuid: uuid} = EntityData.get_by_slug(ctx.entity.uuid, "beta")
+      assert uuid == ctx.beta.uuid
+    end
+
     test "get_by_slug/2 returns nil for unknown slug", ctx do
       assert EntityData.get_by_slug(ctx.entity.uuid, "ghost") == nil
     end

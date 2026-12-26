@@ -8,8 +8,10 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
   alias PhoenixKit.Users.RateLimiter
   alias PhoenixKit.Utils.Date, as: UtilsDate
   alias PhoenixKit.Utils.IpAddress
+  alias PhoenixKit.Utils.Slug
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.EntityData
+  alias PhoenixKitEntities.FieldTypes
   alias PhoenixKitEntities.FormBuilder
   alias PhoenixKitEntities.PublicFormLocale
   alias PhoenixKitEntities.PublicFormTurnstile
@@ -82,9 +84,10 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
         |> put_flash(:error, gettext("Entity not found"))
         |> redirect_back(conn)
 
-      # An archived entity is retired: its form is off whatever the
-      # settings still say.
-      entity.status == "archived" or !public_form_enabled?(entity) ->
+      # An archived entity is retired, and a disabled module takes every
+      # form down with it: the form is off whatever the settings still say.
+      not Entities.enabled?() or entity.status == "archived" or
+          !public_form_enabled?(entity) ->
         conn
         |> put_flash(:error, gettext("Public form is not enabled for this entity"))
         |> redirect_back(conn)
@@ -487,7 +490,7 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
     entity_data_params = %{
       "entity_uuid" => entity.uuid,
       "title" => title,
-      "slug" => generate_slug(title),
+      "slug" => generate_slug(entity, title),
       "status" => status,
       "data" => filtered_data,
       "metadata" => metadata,
@@ -514,15 +517,14 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
     end
   end
 
-  @no_public_value_types ~w(relation file image video heading)
-
   # The fields a public submission may fill, by key.
   defp public_fields(entity, settings) do
     allowed = Map.get(settings, "public_form_fields", [])
+    no_value_types = FieldTypes.no_public_value_types()
 
     for %{"key" => key, "type" => type} = field <- entity.fields_definition || [],
         key in allowed,
-        type not in @no_public_value_types,
+        type not in no_value_types,
         into: %{},
         do: {key, field}
   end
@@ -586,7 +588,7 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
   # SECURITY: the candidate keys are ordinary field keys — nothing forces
   # their submitted values to be strings, and a nested param
   # (`data[name][x]=1`) arrives as a map. The old `if value && value != ""`
-  # accepted it, and `generate_slug/1` immediately fed it to
+  # accepted it, and `generate_slug/2` immediately fed it to
   # `String.downcase/1`, which has no clause for a map (or a list, or a
   # number) — an unauthenticated 500, again before `EntityData.changeset/2`
   # could reject anything. Only a non-empty binary is a usable title;
@@ -604,13 +606,29 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
     end) || entity.display_name
   end
 
-  defp generate_slug(title) do
-    title
-    |> String.downcase()
-    |> String.replace(~r/[^a-z0-9\s-]/, "")
-    |> String.replace(~r/\s+/, "-")
-    |> String.trim("-")
-    |> Kernel.<>("-#{:rand.uniform(9999)}")
+  # The slug must pass `EntityData`'s format check (`a-z0-9` words joined by
+  # single hyphens), or the submission fails with the generic error. Stripping
+  # non-ASCII by hand gave "-4821" for a Cyrillic name and "a---b-12" for
+  # "a - b"; `Slug.slugify/2` romanizes and collapses separators instead, and
+  # a title with nothing slug-able falls back to the entity's name. The base is
+  # capped so base, suffix and any uniqueness counter fit the 255-char column.
+  @slug_base_max 200
+
+  defp generate_slug(entity, title) do
+    base =
+      [title, entity.name, "submission"]
+      |> Enum.find_value(fn candidate ->
+        case Slug.slugify(candidate, max_length: @slug_base_max) do
+          "" -> nil
+          slug -> slug
+        end
+      end)
+
+    Slug.ensure_unique(
+      "#{base}-#{:rand.uniform(9999)}",
+      &(EntityData.get_by_slug(entity.uuid, &1) != nil),
+      max_length: 255
+    )
   end
 
   # Cap stored header values so a malicious 50KB user-agent string

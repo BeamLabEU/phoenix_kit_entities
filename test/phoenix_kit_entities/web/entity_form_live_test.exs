@@ -574,6 +574,60 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
       refute html =~ ~s(phx-value-field="sec")
     end
 
+    test "the field selector leaves out file/image/video, which a public form cannot fill",
+         %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.create_entity(
+          %{
+            name: "ef_test_media_#{System.unique_integer([:positive])}",
+            display_name: "EF Media Test",
+            display_name_plural: "EF Media Tests",
+            fields_definition: [
+              %{"type" => "text", "key" => "name", "label" => "Name"},
+              %{"type" => "file", "key" => "doc", "label" => "Doc"},
+              %{"type" => "image", "key" => "pic", "label" => "Pic"}
+            ],
+            status: "published",
+            created_by_uuid: ctx.actor_uuid
+          },
+          actor_uuid: ctx.actor_uuid
+        )
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      html = render_hook(view, "toggle_public_form", %{})
+
+      assert html =~ ~s(phx-value-field="name")
+      refute html =~ ~s(phx-value-field="doc")
+      refute html =~ ~s(phx-value-field="pic")
+    end
+
+    test "switching the form off and on keeps the selected fields", %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.create_entity(
+          %{
+            name: "ef_test_retoggle_#{System.unique_integer([:positive])}",
+            display_name: "EF Retoggle Test",
+            display_name_plural: "EF Retoggle Tests",
+            fields_definition: [%{"type" => "text", "key" => "name", "label" => "Name"}],
+            settings: %{"public_form_enabled" => true, "public_form_fields" => ["name"]},
+            status: "published",
+            created_by_uuid: ctx.actor_uuid
+          },
+          actor_uuid: ctx.actor_uuid
+        )
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      render_hook(view, "toggle_public_form", %{})
+      render_hook(view, "toggle_public_form", %{})
+
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["public_form_fields"] ==
+               ["name"]
+    end
+
     test "security setting toggles + actions",
          %{conn: conn} = ctx do
       conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))

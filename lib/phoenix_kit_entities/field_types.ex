@@ -289,6 +289,21 @@ defmodule PhoenixKitEntities.FieldTypes do
   end
 
   @doc """
+  Field types a public form cannot fill: `heading` is display-only,
+  `relation` needs a record picker, and `file`/`image`/`video` need an
+  upload or media picker the public form does not have. The form builder's
+  public-field picker, the public form component and the submit endpoint all
+  leave them out.
+
+  ## Examples
+
+      iex> "file" in PhoenixKitEntities.FieldTypes.no_public_value_types()
+      true
+  """
+  @spec no_public_value_types() :: [String.t()]
+  def no_public_value_types, do: ~w(relation file image video heading)
+
+  @doc """
   Returns a list of all field type names.
 
   ## Examples
