@@ -481,6 +481,18 @@ on the ones a form needs:
 - Rate limiting (5 submissions per 60 seconds)
 - Browser/OS/device metadata capture (on by default)
 
+A submission is validated like an admin save, so every required field must
+be on the public form: the form settings warn about a required field that
+is not, and visitors then get "This form cannot be submitted right now"
+instead of a form they cannot complete.
+
+Submissions are stored as `published` records (a flagged one as `draft`).
+With a public route, the sitemap lists every published record, so the form
+settings offer "Keep this entity's records out of the sitemap"
+(`settings["sitemap_exclude"]`). It is ticked when the public form is first
+enabled; an entity whose form was enabled earlier keeps its records listed
+until an admin ticks it.
+
 ## Filesystem mirroring
 
 Export and import entity definitions and data as JSON files:
@@ -503,6 +515,18 @@ Importer.import_all(:skip)   # conflict strategy: :skip | :overwrite | :merge
 Storage.with_root(path, fn -> Exporter.export_all() end)
 Storage.with_root(path, fn -> Importer.import_all(:skip) end)
 ```
+
+A record is matched on import by its uuid within the entity, then by its
+slug; a new record keeps its exported uuid when that uuid is free, so a
+repeated import converges instead of duplicating. A record's `position`
+(manual order) is exported and applied. Its parent is not: a record tree
+comes back flat, and the hierarchy has to be rebuilt by hand.
+
+With `mirror_data` on, every record write re-exports the whole entity file
+(the cost grows with the number of records). Files are written to a
+temporary file and renamed, so a reader never sees a half-written file;
+when two writes race, the later rename wins, and the next write brings the
+file up to date again.
 
 ## Events & PubSub
 
