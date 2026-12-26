@@ -829,6 +829,32 @@ defmodule PhoenixKitEntities.Web.DataNavigatorLiveTest do
       assert log =~ "auto-switched sort_mode to \"manual\""
     end
 
+    test "a filtered list offers no drag handle and refuses a reorder", %{conn: conn} = ctx do
+      [r1, r2, r3] = ctx.records
+      {:ok, _} = EntityData.update(r3, %{status: "draft"})
+      before = Enum.map(ctx.records, &EntityData.get(&1.uuid).position)
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, html} = live(conn, navigator_url(ctx.entity, status: "published"))
+
+      refute html =~ "Drag to reorder"
+
+      # `reorder/3` numbers only the submitted rows, so this used to put r2
+      # and r1 at 1 and 2, tied with the filtered-out r3.
+      render_hook(view, "reorder_records", %{"ordered_ids" => [r2.uuid, r1.uuid]})
+
+      assert render(view) =~ "Clear the search and status filter to reorder records"
+      assert Enum.map(ctx.records, &EntityData.get(&1.uuid).position) == before
+      assert Entities.get_sort_mode(Entities.get_entity!(ctx.entity.uuid)) == "auto"
+    end
+
+    test "the unfiltered list offers the drag handle", %{conn: conn} = ctx do
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, _view, html} = live(conn, navigator_url(ctx.entity))
+
+      assert html =~ "Drag to reorder"
+    end
+
     test "malformed payload (no ordered_ids) flashes error without crashing",
          %{conn: conn} = ctx do
       conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))

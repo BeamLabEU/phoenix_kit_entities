@@ -66,6 +66,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
       |> assign(:relation_labels, %{})
       |> assign(:relation_ref_counts, %{})
       |> assign(:record_depths, %{})
+      |> assign(:reorderable?, false)
 
     {:ok, socket}
   end
@@ -432,6 +433,12 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
 
       is_nil(socket.assigns.selected_entity) or is_nil(socket.assigns.selected_entity_uuid) ->
         {:noreply, socket}
+
+      not socket.assigns.reorderable? ->
+        {:noreply,
+         socket
+         |> put_flash(:error, gettext("Clear the search and status filter to reorder records"))
+         |> push_event("sortable:flash", %{uuid: moved_id, status: "error"})}
 
       true ->
         apply_record_reorder(socket, ordered_ids, moved_id)
@@ -805,9 +812,18 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
 
     {records, depths} = maybe_tree_order(raw_records, entity_uuid, status, search_term)
 
+    # `EntityData.reorder/3` numbers the submitted rows 1..N and leaves every
+    # other row alone, so a drag on a filtered slice (status, search, Trash)
+    # would scramble the entity's real order. Reordering is offered on the
+    # whole, unfiltered list only.
+    reorderable? =
+      not is_nil(entity) and status == "all" and String.trim(search_term) == "" and
+        length(records) > 1
+
     socket
     |> assign(:entity_data_records, records)
     |> assign(:record_depths, depths)
+    |> assign(:reorderable?, reorderable?)
     |> assign_relation_info(records)
   end
 
@@ -1449,7 +1465,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
               <.table_default_header>
                 <.table_default_row>
                   <.table_default_header_cell
-                    :if={@selected_entity && length(@entity_data_records) > 1}
+                    :if={@reorderable?}
                     class="w-8"
                   ></.table_default_header_cell>
                   <.bulk_select_header_cell
@@ -1483,7 +1499,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
                     data-id={data_record.uuid}
                   >
                     <.table_default_cell
-                      :if={@selected_entity && length(@entity_data_records) > 1}
+                      :if={@reorderable?}
                       class="pk-drag-handle cursor-grab active:cursor-grabbing text-base-content/30 hover:text-base-content/70 transition-colors"
                       title={gettext("Drag to reorder")}
                     >
@@ -1618,7 +1634,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
               items={@entity_data_records}
               item_id={&(&1.uuid)}
               on_reorder="reorder_records"
-              draggable={not is_nil(@selected_entity) and length(@entity_data_records) > 1}
+              draggable={@reorderable?}
               sortable_handle=".pk-drag-handle"
               layout={:list}
               gap="gap-6"
@@ -1628,7 +1644,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
                 <div class="card-body">
                   <div class="flex items-start gap-3 mb-4">
                     <div
-                      :if={@selected_entity && length(@entity_data_records) > 1}
+                      :if={@reorderable?}
                       class="pk-drag-handle cursor-grab active:cursor-grabbing text-base-content/0 group-hover/card:text-base-content/50 transition-colors mt-1"
                       title={gettext("Drag to reorder")}
                     >
