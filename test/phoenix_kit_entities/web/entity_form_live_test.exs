@@ -630,7 +630,12 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
             display_name_plural: "EF Required Tests",
             fields_definition: [
               %{"type" => "text", "key" => "name", "label" => "Name"},
-              %{"type" => "text", "key" => "notes", "label" => "Internal notes", "required" => true}
+              %{
+                "type" => "text",
+                "key" => "notes",
+                "label" => "Internal notes",
+                "required" => true
+              }
             ],
             settings: %{"public_form_enabled" => true, "public_form_fields" => ["name"]},
             status: "published",
