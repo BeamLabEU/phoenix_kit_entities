@@ -205,8 +205,12 @@ defmodule PhoenixKitEntities.EntityData do
     |> validate_required([:title])
     |> validate_entity_reference()
     |> validate_creator_reference()
-    |> validate_length(:title, min: 1, max: 255)
-    |> validate_length(:slug, max: 255)
+    # Codepoints, not graphemes: the columns are varchar(255), and a title
+    # of 255 graphemes with combining marks is longer than that to Postgres,
+    # which raised instead of returning a changeset error.
+    |> validate_length(:title, min: 1, max: 255, count: :codepoints)
+    |> validate_length(:slug, max: 255, count: :codepoints)
+    |> validate_no_nul_bytes([:title, :slug, :data, :metadata])
     |> validate_inclusion(:status, @valid_statuses)
     |> validate_slug_format()
     |> validate_not_self_parent()
@@ -367,6 +371,25 @@ defmodule PhoenixKitEntities.EntityData do
       true -> add_error(changeset, :created_by_uuid, gettext("created_by_uuid must be present"))
     end
   end
+
+  # Postgres refuses a NUL byte in text and in JSONB (22021 / 22P05) by
+  # raising, which turned a posted `%00` into a 500 on the un-authed public
+  # form. Refused here, in values and map keys alike, as a field error.
+  defp validate_no_nul_bytes(changeset, fields) do
+    Enum.reduce(fields, changeset, fn field, acc ->
+      if contains_nul?(get_change(acc, field)),
+        do: add_error(acc, field, gettext("must not contain null bytes")),
+        else: acc
+    end)
+  end
+
+  defp contains_nul?(value) when is_binary(value), do: String.contains?(value, <<0>>)
+
+  defp contains_nul?(value) when is_map(value) and not is_struct(value),
+    do: Enum.any?(value, fn {k, v} -> contains_nul?(k) or contains_nul?(v) end)
+
+  defp contains_nul?(value) when is_list(value), do: Enum.any?(value, &contains_nul?/1)
+  defp contains_nul?(_value), do: false
 
   defp validate_slug_format(changeset) do
     case get_field(changeset, :slug) do

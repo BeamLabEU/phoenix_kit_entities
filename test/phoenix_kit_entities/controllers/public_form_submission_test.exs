@@ -573,6 +573,24 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
       assert [_] = records(entity)
     end
 
+    test "a NUL byte is refused with the form error, not a 500", %{admin: admin} do
+      entity = create_entity(admin, "pf_nul", ["textarea"])
+
+      assert entity |> post_data(%{"f_textarea" => "hi" <> <<0>>}) |> error()
+      assert records(entity) == []
+    end
+
+    test "a title of 255 characters but more codepoints is refused, not a 500", %{
+      admin: admin
+    } do
+      name_field = %{"type" => "text", "key" => "name", "label" => "Name"}
+      entity = create_entity(admin, "pf_codepoints", [name_field])
+
+      # 200 graphemes, 400 codepoints: past the title's varchar(255).
+      assert entity |> post_data(%{"name" => String.duplicate("e\u0301", 200)}) |> error()
+      assert records(entity) == []
+    end
+
     test "a checkbox list longer than the cap is refused", %{admin: admin} do
       entity = create_entity(admin, "pf_list", ["checkbox"])
 
