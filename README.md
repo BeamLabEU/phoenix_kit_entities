@@ -490,8 +490,12 @@ Submissions are stored as `published` records (a flagged one as `draft`).
 With a public route, the sitemap lists every published record, so the form
 settings offer "Keep this entity's records out of the sitemap"
 (`settings["sitemap_exclude"]`). It is ticked when the public form is first
-enabled; an entity whose form was enabled earlier keeps its records listed
-until an admin ticks it.
+enabled. An entity with no saved choice is left out of the sitemap when it has,
+or once had, a public form (a form switched off keeps its submissions), and the
+form settings say so; an entity that never had a public form is listed as
+before. Unticking the box saves `false` and lists the records again. Leaving
+records out of the sitemap does not hide them: their URLs still open for
+anyone who has them. No record is changed or deleted either way.
 
 ## Filesystem mirroring
 

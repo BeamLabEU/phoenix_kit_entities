@@ -810,7 +810,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
         case setting_key do
           "public_form_collect_metadata" -> Map.get(current_settings, setting_key) != false
           "public_form_turnstile" -> PublicFormTurnstile.enabled?(current_settings)
-          "sitemap_exclude" -> Map.get(current_settings, setting_key) in [true, "true"]
+          "sitemap_exclude" -> Entities.sitemap_excluded?(%{settings: current_settings})
           _ -> Map.get(current_settings, setting_key, false)
         end
 
@@ -2556,7 +2556,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                 </label>
               </div>
 
-              <%= if get_in(@entity.settings, ["public_form_enabled"]) do %>
+              <%= if Entities.public_form_used?(@entity.settings) do %>
                 <div class="fieldset">
                   <label class="label cursor-pointer justify-start gap-4">
                     <input
@@ -2564,7 +2564,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       id="entity-sitemap-exclude"
                       name="sitemap_exclude"
                       class="checkbox checkbox-primary"
-                      checked={get_in(@entity.settings, ["sitemap_exclude"]) in [true, "true"]}
+                      checked={Entities.sitemap_excluded?(@entity)}
                       phx-click="toggle_security_setting"
                       phx-value-setting="sitemap_exclude"
                       disabled={@readonly?}
@@ -2581,7 +2581,19 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     </div>
                   </label>
                 </div>
+                <%= if Entities.sitemap_excluded_by_default?(@entity) do %>
+                  <div id="entity-sitemap-exclude-default-notice" class="alert alert-info text-sm">
+                    <.icon name="hero-information-circle" class="w-5 h-5" />
+                    <span>
+                      {gettext(
+                        "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
+                      )}
+                    </span>
+                  </div>
+                <% end %>
+              <% end %>
 
+              <%= if get_in(@entity.settings, ["public_form_enabled"]) do %>
                 <div class="divider"></div>
 
                 <%!-- Form Configuration --%>

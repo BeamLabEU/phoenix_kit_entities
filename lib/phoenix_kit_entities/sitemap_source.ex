@@ -82,10 +82,12 @@ defmodule PhoenixKitEntities.SitemapSource do
     `sitemap_entities_auto_pattern` flag. Use this for internal / form entities
     (e.g. `contact_request`) whose records default to status `"published"` and
     are not meant for public indexing. The entity form shows it under the
-    public form as "Keep this entity's records out of the sitemap", ticked
-    when the public form is first enabled; an entity whose form was enabled
-    before that keeps whatever it has (no key = listed) until an admin
-    ticks it.
+    public form as "Keep this entity's records out of the sitemap". With no
+    saved choice, an entity that has or had a public form is left out (its
+    records are visitor submissions) and any other entity is listed;
+    `false` lists a public-form entity. The rule is
+    `PhoenixKitEntities.sitemap_excluded?/1`. Leaving records out of the
+    sitemap does not hide them: their URLs still open.
   - **Per record**: set `record.metadata["sitemap_exclude"] = true`.
 
   Note: only an entity with a genuinely public route or configured URL pattern
@@ -340,13 +342,9 @@ defmodule PhoenixKitEntities.SitemapSource do
   end
 
   # Per-entity opt-out (mirrors the per-record `sitemap_exclude` metadata flag).
-  defp entity_excluded?(entity) do
-    case entity.settings do
-      %{"sitemap_exclude" => true} -> true
-      %{"sitemap_exclude" => "true"} -> true
-      _ -> false
-    end
-  end
+  # Unset, an entity with (or that had) a public form is left out; see
+  # `PhoenixKitEntities.sitemap_excluded?/1`.
+  defp entity_excluded?(entity), do: PhoenixKitEntities.sitemap_excluded?(entity)
 
   # Check if entity has a public route (either in router or auto-pattern enabled)
   defp entity_has_public_route?(entity, routes_cache) do

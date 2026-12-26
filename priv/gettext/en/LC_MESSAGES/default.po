@@ -3197,3 +3197,7 @@ msgstr "Keep this entity's records out of the sitemap"
 #: lib/phoenix_kit_entities/web/entity_form.ex
 msgid "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
 msgstr "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
+msgstr "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."

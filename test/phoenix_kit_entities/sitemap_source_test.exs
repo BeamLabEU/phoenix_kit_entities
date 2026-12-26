@@ -340,6 +340,36 @@ defmodule PhoenixKitEntities.SitemapSourceTest do
       refute Enum.any?(result, fn e -> String.contains?(e.loc, "secret-internal") end)
     end
 
+    # An entity with a public form and no saved sitemap choice (one whose
+    # form predates the checkbox) is left out; a saved `false` lists it; an
+    # ordinary entity with no key stays listed.
+    test "public-form entity with no sitemap_exclude key is left out", ctx do
+      Settings.update_setting("sitemap_entities_auto_pattern", "true")
+
+      form_entity = sitemap_form_entity(ctx, "form_now", %{"public_form_enabled" => true})
+
+      form_off =
+        sitemap_form_entity(ctx, "form_was", %{
+          "public_form_enabled" => false,
+          "public_form_fields" => ["title"]
+        })
+
+      listed =
+        sitemap_form_entity(ctx, "form_listed", %{
+          "public_form_enabled" => true,
+          "sitemap_exclude" => false
+        })
+
+      result = SitemapSource.collect(base_url: "https://example.test", is_default_language: true)
+      locs = Enum.map(result, & &1.loc)
+
+      refute Enum.any?(locs, &String.contains?(&1, rec_slug(form_entity)))
+      refute Enum.any?(locs, &String.contains?(&1, rec_slug(form_off)))
+      assert Enum.any?(locs, &String.contains?(&1, rec_slug(listed)))
+      # The ordinary entity from setup (no public form, no key) is listed.
+      assert Enum.any?(locs, &String.ends_with?(&1, "/first"))
+    end
+
     test "with auto_pattern on but include_index off, no index entries", ctx do
       Settings.update_setting("sitemap_entities_auto_pattern", "true")
       Settings.update_setting("sitemap_entities_include_index", "false")
@@ -402,5 +432,39 @@ defmodule PhoenixKitEntities.SitemapSourceTest do
           end
       end
     end
+  end
+
+  defp rec_slug(entity), do: String.replace("#{entity.name}-rec", "_", "-")
+
+  defp sitemap_form_entity(ctx, prefix, settings) do
+    name = "#{prefix}_#{System.unique_integer([:positive])}"
+
+    {:ok, entity} =
+      Entities.create_entity(
+        %{
+          name: name,
+          display_name: name,
+          display_name_plural: name,
+          fields_definition: [%{"type" => "text", "key" => "title", "label" => "Title"}],
+          settings: settings,
+          created_by_uuid: ctx.actor_uuid
+        },
+        actor_uuid: ctx.actor_uuid
+      )
+
+    {:ok, _} =
+      EntityData.create(
+        %{
+          entity_uuid: entity.uuid,
+          title: "Rec",
+          slug: String.replace("#{name}-rec", "_", "-"),
+          status: "published",
+          data: %{"title" => "Rec"},
+          created_by_uuid: ctx.actor_uuid
+        },
+        actor_uuid: ctx.actor_uuid
+      )
+
+    entity
   end
 end

@@ -36,6 +36,13 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
     end
   end
 
+  defp sitemap_checkbox_tag(html) do
+    case Regex.run(~r/<input[^>]*id="entity-sitemap-exclude"[^>]*>/, html) do
+      [tag] -> tag
+      nil -> ""
+    end
+  end
+
   describe "mount new" do
     test "renders the new-entity page", %{conn: conn} = ctx do
       conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
@@ -619,6 +626,47 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
       render_hook(view, "toggle_public_form", %{})
       render_hook(view, "toggle_public_form", %{})
       assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == false
+    end
+
+    test "an older public-form entity with no saved choice shows the box ticked and a notice",
+         %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.update_entity(ctx.entity, %{
+          settings: %{"public_form_enabled" => true, "public_form_fields" => ["name"]}
+        })
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      assert sitemap_checkbox_tag(html) =~ "checked"
+      assert html =~ ~s(id="entity-sitemap-exclude-default-notice")
+
+      # The first click unticks it (saves false), the notice goes away.
+      html = render_hook(view, "toggle_security_setting", %{"setting" => "sitemap_exclude"})
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == false
+      refute sitemap_checkbox_tag(html) =~ "checked"
+      refute html =~ ~s(id="entity-sitemap-exclude-default-notice")
+    end
+
+    test "the sitemap box stays on the page after the public form is switched off",
+         %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.update_entity(ctx.entity, %{
+          settings: %{"public_form_enabled" => false, "public_form_fields" => []}
+        })
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, _view, html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      assert sitemap_checkbox_tag(html) =~ "checked"
+      assert html =~ ~s(id="entity-sitemap-exclude-default-notice")
+    end
+
+    test "an entity that never had a public form shows no sitemap box", %{conn: conn} = ctx do
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, _view, html} = live(conn, "/en/admin/entities/#{ctx.entity.uuid}/edit")
+
+      refute html =~ ~s(id="entity-sitemap-exclude")
     end
 
     test "warns while a required field is not on the public form", %{conn: conn} = ctx do
