@@ -32,14 +32,13 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
 
     project_title = Settings.get_project_title()
 
-    # Only the data topic here. `on_mount(PhoenixKitEntities.Web.Hooks)` above
-    # already calls `subscribe_to_entities/0`, and Phoenix.PubSub registers in
-    # a `keys: :duplicate` registry — so subscribing twice from the same
-    # process delivers every entity event twice, and each one runs
-    # `refresh_entities_and_data/1` (list + stats + filters, ~4 queries).
-    if connected?(socket) do
-      Events.subscribe_to_all_data()
-    end
+    # The data topic is subscribed in `handle_params/3` (`follow_data_topic/2`):
+    # the selected entity's own topic, or the all-data topic on the
+    # all-entities view, so an import into another entity does not reload
+    # this list. `on_mount(PhoenixKitEntities.Web.Hooks)` above already calls
+    # `subscribe_to_entities/0`, and Phoenix.PubSub registers in a
+    # `keys: :duplicate` registry — so subscribing twice from the same
+    # process delivers every event twice.
 
     # Set defaults only — entity list, entity resolution, and data loading
     # deferred to handle_params. Mount runs twice (HTTP + WebSocket); handle_params
@@ -59,6 +58,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
       |> assign(:trashed_records, 0)
       |> assign(:selected_entity, nil)
       |> assign(:selected_entity_uuid, nil)
+      |> assign(:data_topic, nil)
       |> assign(:selected_status, "all")
       |> assign(:search_term, "")
       |> assign(:view_mode, "table")
@@ -99,12 +99,47 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
       |> assign(:page_title, page_title)
       |> assign(:selected_entity, entity)
       |> assign(:selected_entity_uuid, entity_uuid)
+      |> follow_data_topic(entity_uuid)
       |> assign(:selected_status, status)
       |> assign(:search_term, search_term)
       |> assign(:view_mode, view_mode)
       |> apply_filters()
 
     {:noreply, socket}
+  end
+
+  # One data subscription at a time: the selected entity's topic, or the
+  # all-data topic when no entity is selected. Switching entity moves it.
+  defp follow_data_topic(socket, entity_uuid) do
+    wanted = if entity_uuid, do: {:entity, entity_uuid}, else: :all
+
+    cond do
+      not connected?(socket) ->
+        socket
+
+      socket.assigns[:data_topic] == wanted ->
+        socket
+
+      true ->
+        unsubscribe_data_topic(socket.assigns[:data_topic])
+
+        case wanted do
+          :all -> Events.subscribe_to_all_data()
+          {:entity, uuid} -> Events.subscribe_to_entity_data(uuid)
+        end
+
+        assign(socket, :data_topic, wanted)
+    end
+  end
+
+  defp unsubscribe_data_topic(nil), do: :ok
+  defp unsubscribe_data_topic(:all), do: Events.unsubscribe_from_all_data()
+  defp unsubscribe_data_topic({:entity, uuid}), do: Events.unsubscribe_from_entity_data(uuid)
+
+  # A message still queued from the topic followed before a switch.
+  defp other_entity?(socket, entity_uuid) do
+    selected = socket.assigns.selected_entity_uuid
+    not is_nil(selected) and entity_uuid != selected
   end
 
   # Resolve entity and entity_uuid from URL params
@@ -727,21 +762,29 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
     end
   end
 
-  def handle_info({event, _entity_uuid, _data_uuid}, socket)
+  def handle_info({event, entity_uuid, _data_uuid}, socket)
       when event in [:data_created, :data_updated, :data_deleted] do
-    # A bulk delete queues one event per row; one reload covers them all.
-    Events.flush_data_events()
+    if other_entity?(socket, entity_uuid) do
+      {:noreply, socket}
+    else
+      # A bulk delete queues one event per row; one reload covers them all.
+      Events.flush_data_events()
 
-    socket =
-      socket
-      |> refresh_data_stats()
-      |> apply_filters()
+      socket =
+        socket
+        |> refresh_data_stats()
+        |> apply_filters()
 
-    {:noreply, socket}
+      {:noreply, socket}
+    end
   end
 
-  def handle_info({:data_reordered, _entity_uuid}, socket) do
-    {:noreply, apply_filters(socket)}
+  def handle_info({:data_reordered, entity_uuid}, socket) do
+    if other_entity?(socket, entity_uuid) do
+      {:noreply, socket}
+    else
+      {:noreply, apply_filters(socket)}
+    end
   end
 
   # Catch-all — log at :debug rather than crashing the socket so unexpected

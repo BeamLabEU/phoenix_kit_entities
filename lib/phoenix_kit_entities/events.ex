@@ -37,6 +37,15 @@ defmodule PhoenixKitEntities.Events do
   @spec subscribe_to_entity_data(String.t()) :: :ok | {:error, term()}
   def subscribe_to_entity_data(entity_uuid), do: Manager.subscribe(data_topic(entity_uuid))
 
+  @doc "Undo `subscribe_to_all_data/0`."
+  @spec unsubscribe_from_all_data() :: :ok
+  def unsubscribe_from_all_data, do: Manager.unsubscribe(@topic_data)
+
+  @doc "Undo `subscribe_to_entity_data/1`."
+  @spec unsubscribe_from_entity_data(String.t()) :: :ok
+  def unsubscribe_from_entity_data(entity_uuid),
+    do: Manager.unsubscribe(data_topic(entity_uuid))
+
   @doc "Subscribe to collaborative events for a specific entity form."
   @spec subscribe_to_entity_form(record_key()) :: :ok | {:error, term()}
   def subscribe_to_entity_form(form_key),

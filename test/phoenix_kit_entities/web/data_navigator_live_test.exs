@@ -970,6 +970,37 @@ defmodule PhoenixKitEntities.Web.DataNavigatorLiveTest do
     end
   end
 
+  describe "data subscription" do
+    test "follows the selected entity's topic, not every entity's", %{conn: conn} = ctx do
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, _html} = live(conn, navigator_url(ctx.entity))
+
+      topics = Registry.keys(:phoenix_kit_internal_pubsub, view.pid)
+      assert "phoenix_kit:entities:data:#{ctx.entity.uuid}" in topics
+      refute "phoenix_kit:entities:data" in topics
+    end
+
+    test "a queued event for another entity does not reload the list", %{conn: conn} = ctx do
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, _html} = live(conn, navigator_url(ctx.entity))
+
+      [first | _] = ctx.records
+
+      # Changed behind the list's back (no broadcast).
+      SQL.query!(
+        repo(),
+        "UPDATE phoenix_kit_entity_data SET title = 'Renamed quietly' WHERE uuid = $1",
+        [UUID.dump!(first.uuid)]
+      )
+
+      send(view.pid, {:data_updated, UUID.generate(), UUID.generate()})
+      refute render(view) =~ "Renamed quietly"
+
+      send(view.pid, {:data_updated, ctx.entity.uuid, first.uuid})
+      assert render(view) =~ "Renamed quietly"
+    end
+  end
+
   defp navigator_url(entity, opts \\ []) do
     base = "/en/admin/entities/#{entity.name}/data"
 
