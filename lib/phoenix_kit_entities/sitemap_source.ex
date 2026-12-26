@@ -454,10 +454,16 @@ defmodule PhoenixKitEntities.SitemapSource do
       # records that actually have a translation in that locale, so we never
       # emit a localized URL that 404s. The default language always emits.
       |> Enum.filter(fn record -> is_default or record_has_translation?(record, language) end)
-      |> Enum.map(fn record ->
-        slug_language = if is_default, do: nil, else: language
-        build_entry(record, entity, effective_pattern, base_url, locale_prefix, slug_language)
-      end)
+      |> Enum.map(
+        &build_entry(
+          &1,
+          entity,
+          effective_pattern,
+          base_url,
+          locale_prefix,
+          if(is_default, do: nil, else: language)
+        )
+      )
     else
       Logger.warning(
         "Sitemap: Entity '#{entity.name}' skipped - no URL pattern configured and fallback disabled"

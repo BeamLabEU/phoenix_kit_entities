@@ -3611,13 +3611,12 @@ defmodule PhoenixKitEntities.EntityData do
   defp mirror_bulk_change(entity_uuids) do
     entity_uuids
     |> Enum.uniq()
-    |> Enum.each(fn entity_uuid ->
-      with entity when not is_nil(entity) <- Entities.get_entity(entity_uuid),
-           true <- Entities.mirror_data_enabled?(entity) do
-        Task.Supervisor.start_child(PhoenixKit.TaskSupervisor, fn ->
-          Exporter.export_entity(entity)
-        end)
-      end
+    |> Enum.map(&Entities.get_entity/1)
+    |> Enum.filter(&(&1 && Entities.mirror_data_enabled?(&1)))
+    |> Enum.each(fn entity ->
+      Task.Supervisor.start_child(PhoenixKit.TaskSupervisor, fn ->
+        Exporter.export_entity(entity)
+      end)
     end)
   end
 
