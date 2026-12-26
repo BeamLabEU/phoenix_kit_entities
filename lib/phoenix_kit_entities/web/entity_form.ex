@@ -41,6 +41,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
   alias PhoenixKitEntities.Mirror.Storage
   alias PhoenixKitEntities.Presence
   alias PhoenixKitEntities.PresenceHelpers
+  alias PhoenixKitEntities.PublicFormFields
   alias PhoenixKitEntities.PublicFormTurnstile
   alias PhoenixKitEntities.Relations
   alias PhoenixKitEntities.Web.Hooks
@@ -2742,6 +2743,25 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                             </span>
                           </label>
                         <% end %>
+                      </div>
+
+                      <% unreachable =
+                        PublicFormFields.unreachable_required(%{
+                          fields_definition: @fields,
+                          settings: @entity.settings
+                        }) %>
+                      <div
+                        :if={unreachable != []}
+                        id="public-form-unreachable-required"
+                        class="alert alert-warning mt-3"
+                      >
+                        <.icon name="hero-exclamation-triangle" class="w-5 h-5" />
+                        <span>
+                          {gettext(
+                            "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional.",
+                            fields: Enum.map_join(unreachable, ", ", &(&1["label"] || &1["key"]))
+                          )}
+                        </span>
                       </div>
                     </div>
                   <% else %>

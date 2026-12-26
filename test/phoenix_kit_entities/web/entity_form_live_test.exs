@@ -603,6 +603,34 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
       refute html =~ ~s(phx-value-field="pic")
     end
 
+    test "warns while a required field is not on the public form", %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.create_entity(
+          %{
+            name: "ef_test_required_#{System.unique_integer([:positive])}",
+            display_name: "EF Required Test",
+            display_name_plural: "EF Required Tests",
+            fields_definition: [
+              %{"type" => "text", "key" => "name", "label" => "Name"},
+              %{"type" => "text", "key" => "notes", "label" => "Internal notes", "required" => true}
+            ],
+            settings: %{"public_form_enabled" => true, "public_form_fields" => ["name"]},
+            status: "published",
+            created_by_uuid: ctx.actor_uuid
+          },
+          actor_uuid: ctx.actor_uuid
+        )
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      assert html =~ "public-form-unreachable-required"
+      assert html =~ "Required fields not on the public form: Internal notes."
+
+      html = render_hook(view, "toggle_public_form_field", %{"field" => "notes"})
+      refute html =~ "public-form-unreachable-required"
+    end
+
     test "switching the form off and on keeps the selected fields", %{conn: conn} = ctx do
       {:ok, entity} =
         Entities.create_entity(

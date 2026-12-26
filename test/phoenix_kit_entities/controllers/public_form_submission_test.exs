@@ -600,4 +600,46 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
       assert records(entity) == []
     end
   end
+
+  describe "required fields" do
+    test "a required field the form does not offer gets the configuration answer", %{
+      admin: admin
+    } do
+      shown = %{"type" => "text", "key" => "name", "label" => "Name"}
+      internal = %{"type" => "text", "key" => "notes", "label" => "Notes", "required" => true}
+
+      entity =
+        create_entity(admin, "pf_req_hidden", [shown, internal], %{
+          "public_form_fields" => ["name"]
+        })
+
+      conn = post_data(entity, %{"name" => "Ann"})
+
+      assert error(conn) ==
+               "This form cannot be submitted right now. Please contact the site owner."
+
+      assert records(entity) == []
+    end
+
+    test "a required field of a type that takes no public value is unreachable", %{admin: admin} do
+      shown = %{"type" => "text", "key" => "name", "label" => "Name"}
+      file = %{"type" => "file", "key" => "cv", "label" => "CV", "required" => true}
+      entity = create_entity(admin, "pf_req_file", [shown, file])
+
+      assert post_data(entity, %{"name" => "Ann"}) |> error() =~ "cannot be submitted"
+    end
+
+    test "a blank required field on the form asks the visitor to fill it in", %{admin: admin} do
+      req = %{"type" => "text", "key" => "name", "label" => "Name", "required" => true}
+      entity = create_entity(admin, "pf_req_blank", [req])
+
+      assert post_data(entity, %{"name" => ""}) |> error() ==
+               "Please fill in all required fields."
+
+      assert records(entity) == []
+
+      assert post_data(entity, %{"name" => "Ann"}) |> info()
+      assert [_] = records(entity)
+    end
+  end
 end

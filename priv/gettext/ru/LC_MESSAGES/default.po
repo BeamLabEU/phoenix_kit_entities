@@ -3182,3 +3182,15 @@ msgstr "Десятичное число"
 #, elixir-autogen, elixir-format
 msgid "Exact decimal number — money, rates, anything that must not round"
 msgstr "Точное десятичное число — деньги, ставки и всё, что нельзя округлять"
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "This form cannot be submitted right now. Please contact the site owner."
+msgstr "Сейчас эту форму нельзя отправить. Пожалуйста, свяжитесь с владельцем сайта."
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "Please fill in all required fields."
+msgstr "Пожалуйста, заполните все обязательные поля."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional."
+msgstr "Обязательные поля, которых нет в публичной форме: %{fields}. Каждая отправка будет завершаться ошибкой, пока их не добавят в форму или не сделают необязательными."

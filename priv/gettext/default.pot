@@ -3177,3 +3177,15 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Exact decimal number — money, rates, anything that must not round"
 msgstr ""
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "This form cannot be submitted right now. Please contact the site owner."
+msgstr ""
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "Please fill in all required fields."
+msgstr ""
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional."
+msgstr ""
