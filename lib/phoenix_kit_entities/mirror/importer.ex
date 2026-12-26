@@ -157,8 +157,25 @@ defmodule PhoenixKitEntities.Mirror.Importer do
       # A write failed mid-run (`write_record/2`): nothing was committed.
       {:error, {:write_failed, _} = reason} ->
         {Enum.map(units, &rolled_back_unit(&1, reason)), []}
+
+      # A definition update failed. `Entities.update_entity/3` runs its own
+      # transaction and rolls it back on a refusal, which inside this one
+      # marks the whole run for rollback; carrying on only crashed on the
+      # next query. Nothing was committed; the failing unit reports why.
+      {:error, {:definition_failed, name, reason}} ->
+        {Enum.map(units, &definition_failed_unit(&1, name, reason)), []}
+
+      # Any other nested rollback: nothing was committed either.
+      {:error, reason} ->
+        {Enum.map(units, &rolled_back_unit(&1, reason)), []}
     end
   end
+
+  defp definition_failed_unit(%{name: name} = unit, name, reason),
+    do: %{rolled_back_unit(unit, {:definition_failed, name}) | definition: {:error, reason}}
+
+  defp definition_failed_unit(unit, name, _reason),
+    do: rolled_back_unit(unit, {:definition_failed, name})
 
   defp rolled_back_unit(unit, reason) do
     %{
@@ -189,11 +206,14 @@ defmodule PhoenixKitEntities.Mirror.Importer do
   defp relink_definition(entity) do
     fields = Relations.import_fields(entity.fields_definition)
 
-    with true <- fields != entity.fields_definition,
-         {:ok, updated} <- Entities.update_entity(entity, %{fields_definition: fields}) do
-      updated
+    if fields == entity.fields_definition do
+      entity
     else
-      _ -> entity
+      case Entities.update_entity(entity, %{fields_definition: fields}) do
+        {:ok, updated} -> updated
+        # The nested transaction's rollback already doomed this run.
+        {:error, reason} -> repo().rollback({:definition_failed, entity.name, {:refused, reason}})
+      end
     end
   end
 
@@ -529,20 +549,30 @@ defmodule PhoenixKitEntities.Mirror.Importer do
       settings: definition["settings"] || %{}
     }
 
-    case Entities.update_entity(existing_entity, attrs) do
-      {:ok, entity} -> {:ok, :updated, entity}
-      {:error, %Ecto.Changeset{} = changeset} -> {:error, {:validation_failed, changeset}}
-      {:error, reason} -> {:error, {:refused, reason}}
-    end
+    update_from_import(existing_entity, attrs)
   end
 
   defp handle_entity_conflict(existing_entity, definition, :merge) do
     attrs = build_merged_entity_attrs(existing_entity, definition)
 
+    update_from_import(existing_entity, attrs)
+  end
+
+  # `update_entity/3` rolls back its own transaction on failure, which inside
+  # the run's transaction dooms the whole run, so the failure ends the run
+  # here rather than being reported per unit as a create failure is.
+  defp update_from_import(existing_entity, attrs) do
     case Entities.update_entity(existing_entity, attrs) do
-      {:ok, entity} -> {:ok, :updated, entity}
-      {:error, %Ecto.Changeset{} = changeset} -> {:error, {:validation_failed, changeset}}
-      {:error, reason} -> {:error, {:refused, reason}}
+      {:ok, entity} ->
+        {:ok, :updated, entity}
+
+      {:error, %Ecto.Changeset{} = changeset} ->
+        repo().rollback(
+          {:definition_failed, existing_entity.name, {:validation_failed, changeset}}
+        )
+
+      {:error, reason} ->
+        repo().rollback({:definition_failed, existing_entity.name, {:refused, reason}})
     end
   end
 

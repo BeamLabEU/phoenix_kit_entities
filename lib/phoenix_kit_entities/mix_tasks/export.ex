@@ -11,7 +11,7 @@ defmodule Mix.Tasks.PhoenixKitEntities.Export do
 
   ## Usage
 
-      # Export all entities (definitions + data if data mirroring enabled)
+      # Export all entities (definitions, plus records for entities with data mirroring on)
       mix phoenix_kit_entities.export
 
       # Export specific entity
@@ -127,11 +127,13 @@ defmodule Mix.Tasks.PhoenixKitEntities.Export do
     {Enum.into(options, %{}), remaining}
   end
 
-  defp include_data?(options) do
+  # Without a flag, each entity's own `mirror_data` setting decides, the same
+  # rule the automatic mirror follows.
+  defp include_data?(options, entity) do
     cond do
       options[:with_data] -> true
       options[:no_data] -> false
-      true -> Storage.data_enabled?()
+      true -> Entities.mirror_data_enabled?(entity)
     end
   end
 
@@ -142,7 +144,7 @@ defmodule Mix.Tasks.PhoenixKitEntities.Export do
         exit({:shutdown, 1})
 
       entity ->
-        include_data = include_data?(options)
+        include_data = include_data?(options, entity)
         result = export_entity(entity, include_data)
         log_result(entity_name, exported_count(entity, include_data, options), result, options)
         log_summary([result], options)
@@ -154,18 +156,17 @@ defmodule Mix.Tasks.PhoenixKitEntities.Export do
       Mix.shell().info("Exporting all entities...")
     end
 
-    include_data = include_data?(options)
-
     entities = Entities.list_entities()
+    with_data = Enum.filter(entities, &include_data?(options, &1))
 
     counts =
-      if include_data and options[:quiet] != true,
-        do: EntityData.counts_by_entities(Enum.map(entities, & &1.uuid)),
+      if with_data != [] and options[:quiet] != true,
+        do: EntityData.counts_by_entities(Enum.map(with_data, & &1.uuid)),
         else: %{}
 
     results =
       Enum.map(entities, fn entity ->
-        result = export_entity(entity, include_data)
+        result = export_entity(entity, entity in with_data)
         log_result(entity.name, Map.get(counts, entity.uuid, 0), result, options)
         result
       end)

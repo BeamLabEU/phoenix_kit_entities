@@ -3334,7 +3334,7 @@ defmodule PhoenixKitEntities.EntityData do
     })
 
     # Per affected record, so every open view of them refreshes.
-    broadcast_bulk_change(uuids)
+    uuids |> broadcast_bulk_change() |> mirror_bulk_change()
 
     result
   end
@@ -3384,6 +3384,8 @@ defmodule PhoenixKitEntities.EntityData do
         Enum.each(deleted, fn {data_uuid, entity_uuid} ->
           Events.broadcast_data_deleted(entity_uuid, data_uuid)
         end)
+
+        deleted |> Enum.map(&elem(&1, 1)) |> mirror_bulk_change()
 
         PhoenixKitEntities.ActivityLog.log(%{
           action: "entity_data.bulk_deleted",
@@ -3512,7 +3514,7 @@ defmodule PhoenixKitEntities.EntityData do
     })
 
     # Broadcast per affected entity so any LV viewing those records refreshes.
-    broadcast_bulk_change(uuids)
+    uuids |> broadcast_bulk_change() |> mirror_bulk_change()
 
     result
   end
@@ -3564,18 +3566,40 @@ defmodule PhoenixKitEntities.EntityData do
       metadata: %{"count" => count, "uuid_count" => length(uuids)}
     })
 
-    broadcast_bulk_change(uuids)
+    uuids |> broadcast_bulk_change() |> mirror_bulk_change()
 
     result
   end
 
   # Look up the entity_uuid for each affected row and broadcast a
   # data_updated event per (entity, record) pair so any open LV refreshes.
+  # Returns the distinct entity uuids touched, for `mirror_bulk_change/1`.
   defp broadcast_bulk_change(uuids) when is_list(uuids) do
-    from(d in __MODULE__, where: d.uuid in ^uuids, select: {d.entity_uuid, d.uuid})
-    |> repo().all()
-    |> Enum.each(fn {entity_uuid, uuid} ->
+    pairs =
+      from(d in __MODULE__, where: d.uuid in ^uuids, select: {d.entity_uuid, d.uuid})
+      |> repo().all()
+
+    Enum.each(pairs, fn {entity_uuid, uuid} ->
       Events.broadcast_data_updated(entity_uuid, uuid)
+    end)
+
+    pairs |> Enum.map(&elem(&1, 0)) |> Enum.uniq()
+  end
+
+  # Parity with the single-record paths, which re-export the mirror file
+  # after a trash, restore or delete: a bulk write that skipped it left the
+  # file at the pre-bulk state, and the next import brought deleted records
+  # back. One export per entity, not per row.
+  defp mirror_bulk_change(entity_uuids) do
+    entity_uuids
+    |> Enum.uniq()
+    |> Enum.each(fn entity_uuid ->
+      with entity when not is_nil(entity) <- Entities.get_entity(entity_uuid),
+           true <- Entities.mirror_data_enabled?(entity) do
+        Task.Supervisor.start_child(PhoenixKit.TaskSupervisor, fn ->
+          Exporter.export_entity(entity)
+        end)
+      end
     end)
   end
 

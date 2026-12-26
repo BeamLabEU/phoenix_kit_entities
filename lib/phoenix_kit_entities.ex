@@ -460,12 +460,14 @@ defmodule PhoenixKitEntities do
     end
   end
 
-  defp maybe_delete_mirrored_entity(entity) do
-    # Delete the file if it exists (regardless of current setting)
-    # This ensures cleanup when entity is deleted
-    if Storage.entity_exists?(entity.name) do
+  defp maybe_delete_mirrored_entity(entity), do: delete_mirror_file(entity.name)
+
+  # Delete the file if it exists (regardless of current setting)
+  # This ensures cleanup when entity is deleted or renamed
+  defp delete_mirror_file(name) do
+    if Storage.entity_exists?(name) do
       Task.Supervisor.start_child(PhoenixKit.TaskSupervisor, fn ->
-        Storage.delete_entity(entity.name)
+        Storage.delete_entity(name)
       end)
     end
   end
@@ -791,7 +793,7 @@ defmodule PhoenixKitEntities do
 
         with :ok <- Managed.validate_mutation(stored, attrs, opts),
              {:ok, updated} <- stored |> changeset(attrs) |> repo().update() do
-          {FieldIndexes.specs(stored), updated}
+          {FieldIndexes.specs(stored), stored.name, updated}
         else
           {:error, %Ecto.Changeset{} = changeset} -> repo().rollback({:invalid, changeset})
           {:error, reason} -> repo().rollback({:refused, reason})
@@ -799,7 +801,11 @@ defmodule PhoenixKitEntities do
       end)
 
     case txn do
-      {:ok, {indexed_before, updated}} ->
+      {:ok, {indexed_before, name_before, updated}} ->
+        # A rename leaves the mirror file under the old name, which the import
+        # modal then offers as a new entity; it goes, as on delete.
+        if name_before != updated.name, do: delete_mirror_file(name_before)
+
         {:ok, updated}
         |> notify_entity_event(:updated, opts)
         |> tap(&maybe_sync_field_indexes(&1, indexed_before))
