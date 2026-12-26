@@ -267,6 +267,71 @@ defmodule PhoenixKitEntities.Mirror.ImporterTest do
     end
   end
 
+  defp slugless_payload(name, uuid, extra \\ %{}) do
+    build_payload(name, "ignored",
+      data: [
+        Map.merge(
+          %{
+            "uuid" => uuid,
+            "title" => "Slugless",
+            "slug" => nil,
+            "status" => "published",
+            "data" => %{},
+            "metadata" => %{}
+          },
+          extra
+        )
+      ]
+    )
+  end
+
+  describe "import_from_data/2 — matching by exported uuid" do
+    test "a slug-less record imported twice is created once, under its exported uuid" do
+      name = "imp_uuid_#{System.unique_integer([:positive])}"
+      uuid = UUIDv7.generate()
+
+      assert {:ok, first} = Importer.import_from_data(slugless_payload(name, uuid), :skip)
+      assert [{:ok, :created, _}] = first.data
+      assert {:ok, second} = Importer.import_from_data(slugless_payload(name, uuid), :skip)
+      assert [{:ok, :skipped, _}] = second.data
+
+      entity = Entities.get_entity_by_name(name)
+      assert [%EntityData{uuid: ^uuid}] = EntityData.list_by_entity(entity.uuid)
+    end
+
+    test "an exported uuid taken by another entity's record gets a fresh uuid" do
+      name = "imp_uuid_taken_#{System.unique_integer([:positive])}"
+      other = "imp_uuid_other_#{System.unique_integer([:positive])}"
+      uuid = UUIDv7.generate()
+
+      assert {:ok, _} = Importer.import_from_data(slugless_payload(other, uuid), :skip)
+      assert {:ok, result} = Importer.import_from_data(slugless_payload(name, uuid), :skip)
+      assert [{:ok, :created, _}] = result.data
+
+      entity = Entities.get_entity_by_name(name)
+      assert [%EntityData{uuid: fresh}] = EntityData.list_by_entity(entity.uuid)
+      refute fresh == uuid
+    end
+
+    test "the exported position is applied on create and on overwrite" do
+      name = "imp_pos_#{System.unique_integer([:positive])}"
+      uuid = UUIDv7.generate()
+
+      assert {:ok, _} =
+               Importer.import_from_data(slugless_payload(name, uuid, %{"position" => 7}), :skip)
+
+      assert %EntityData{position: 7} = Repo.get(EntityData, uuid)
+
+      assert {:ok, _} =
+               Importer.import_from_data(
+                 slugless_payload(name, uuid, %{"position" => 3}),
+                 :overwrite
+               )
+
+      assert %EntityData{position: 3} = Repo.get(EntityData, uuid)
+    end
+  end
+
   describe "import_entity/2 via Storage round-trip" do
     test "successfully reads and imports a written file" do
       name = "imp_via_storage_#{System.unique_integer([:positive])}"

@@ -22,7 +22,14 @@ defmodule PhoenixKitEntities.Mirror.Importer do
   ## Conflict Detection
 
   - Entity definitions: matched by `name` field
-  - Entity data records: matched by `entity_name` + `slug`
+  - Entity data records: matched by their exported `uuid` within the
+    entity, else by `entity_name` + `slug`. A new record keeps its exported
+    uuid when that uuid is free, so a record without a slug is found again
+    on the next import instead of being created twice.
+  - `position` (manual order) is exported and applied when the file has
+    one. A record's parent is NOT exported: an imported tree comes back
+    flat (restoring it needs write ordering and cycle checks this run does
+    not do).
 
   ## Relation fields
 
@@ -35,7 +42,7 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     1. every definition in the run is imported, then relation fields are
        pointed at the local uuids of their targets;
     2. every record gets its uuid up front — an existing record (matched
-       by slug) keeps its own, a new one is assigned one — so a link can
+       by uuid, then slug) keeps its own, a new one is assigned one — so a link can
        name a record that is written later in the run, in any file and in
        any order, cycles included;
     3. every record is validated before anything is written. A record that
@@ -217,40 +224,95 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     end
   end
 
-  # Each record's operation, with its uuid decided now.
+  # Each record's operation, with its uuid decided now. `claimed` holds the
+  # uuids this run will create, so two records exporting the same uuid do
+  # not both try to keep it.
   defp plan_records(units) do
-    Enum.map(units, fn unit ->
-      records =
-        unit.data
-        |> Enum.with_index()
-        |> Enum.map(fn {json, index} -> plan_record(unit, json, index) end)
+    {units, _claimed} =
+      Enum.map_reduce(units, MapSet.new(), fn unit, claimed ->
+        {records, claimed} =
+          unit.data
+          |> Enum.with_index()
+          |> Enum.map_reduce(claimed, fn {json, index}, claimed ->
+            plan_record(unit, json, index, claimed)
+          end)
 
-      Map.put(unit, :records, records)
-    end)
+        {Map.put(unit, :records, records), claimed}
+      end)
+
+    units
   end
 
-  defp plan_record(%{entity: nil} = unit, json, _index),
-    do: %{json: json, op: {:error, {:entity_not_found, unit.name, json["slug"]}}}
+  defp plan_record(%{entity: nil} = unit, json, _index, claimed),
+    do: {%{json: json, op: {:error, {:entity_not_found, unit.name, json["slug"]}}}, claimed}
 
-  defp plan_record(unit, json, index) do
-    slug = json["slug"]
-
-    op =
+  defp plan_record(unit, json, index, claimed) do
+    {op, claimed} =
       case unit.record_action.(json, index) do
-        :leave -> :leave
-        action -> plan_op(unit.entity, slug, action)
+        :leave -> {:leave, claimed}
+        action -> plan_op(unit.entity, json, action, claimed)
       end
 
-    %{json: json, op: op}
+    {%{json: json, op: op}, claimed}
   end
 
-  defp plan_op(entity, slug, action) do
-    case if(slug in [nil, ""], do: nil, else: EntityData.get_by_slug(entity.uuid, slug)) do
-      nil -> {:create, UUIDv7.generate()}
-      existing when action == :skip -> {:skip, existing}
-      existing -> {:update, existing, action}
+  defp plan_op(entity, json, action, claimed) do
+    case existing_record(entity.uuid, json) do
+      nil ->
+        uuid = fresh_uuid(json["uuid"], claimed)
+        {{:create, uuid}, MapSet.put(claimed, uuid)}
+
+      existing when action == :skip ->
+        {{:skip, existing}, claimed}
+
+      existing ->
+        {{:update, existing, action}, claimed}
     end
   end
+
+  # The record an exported one stands for: the same uuid in this entity,
+  # else the same slug. A record exported without a slug is found again by
+  # its uuid, so re-importing a file does not add a copy each run.
+  defp existing_record(entity_uuid, json) do
+    by_uuid =
+      case exported_uuid(json["uuid"]) do
+        nil ->
+          nil
+
+        uuid ->
+          case repo().get(EntityData, uuid) do
+            %EntityData{entity_uuid: ^entity_uuid} = record -> record
+            _ -> nil
+          end
+      end
+
+    by_uuid || by_slug(entity_uuid, json["slug"])
+  end
+
+  defp by_slug(_entity_uuid, slug) when slug in [nil, ""], do: nil
+  defp by_slug(entity_uuid, slug), do: EntityData.get_by_slug(entity_uuid, slug)
+
+  # A new record keeps its exported uuid when no row (in any entity) has it
+  # and no other record of this run claimed it, so importing the same file
+  # into another database twice converges too.
+  defp fresh_uuid(candidate, claimed) do
+    with uuid when is_binary(uuid) <- exported_uuid(candidate),
+         false <- MapSet.member?(claimed, uuid),
+         nil <- repo().get(EntityData, uuid) do
+      uuid
+    else
+      _ -> UUIDv7.generate()
+    end
+  end
+
+  defp exported_uuid(value) when is_binary(value) do
+    case Ecto.UUID.cast(value) do
+      {:ok, uuid} -> uuid
+      :error -> nil
+    end
+  end
+
+  defp exported_uuid(_value), do: nil
 
   # `%{{entity_name, slug} => uuid}` for every record the run will write
   # or keeps — what a slug ref resolves to.
@@ -604,7 +666,15 @@ defmodule PhoenixKitEntities.Mirror.Importer do
       metadata: record_data["metadata"] || %{},
       created_by_uuid: get_default_user_uuid()
     }
+    |> put_exported_position(record_data)
   end
+
+  # Manual order travels as `position`; a file without one (older exports)
+  # leaves the record's position to the usual default.
+  defp put_exported_position(attrs, %{"position" => position}) when is_integer(position),
+    do: Map.put(attrs, :position, position)
+
+  defp put_exported_position(attrs, _record_data), do: attrs
 
   defp update_attrs(existing, record_data, :overwrite) do
     %{
@@ -614,10 +684,11 @@ defmodule PhoenixKitEntities.Mirror.Importer do
       data: record_data["data"] || %{},
       metadata: record_data["metadata"] || %{}
     }
+    |> put_exported_position(record_data)
   end
 
   defp update_attrs(existing, record_data, :merge),
-    do: build_merged_data_attrs(existing, record_data)
+    do: existing |> build_merged_data_attrs(record_data) |> put_exported_position(record_data)
 
   defp generate_slug_if_missing(_entity_uuid, slug, _title) when is_binary(slug) and slug != "",
     do: slug

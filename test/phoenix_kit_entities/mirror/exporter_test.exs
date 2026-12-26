@@ -81,6 +81,8 @@ defmodule PhoenixKitEntities.Mirror.ExporterTest do
 
       assert result["title"] == "Acme"
       assert result["slug"] == "acme"
+      assert result["uuid"] == ctx.record.uuid
+      assert result["position"] == ctx.record.position
       assert is_binary(result["status"])
       assert result["data"] == %{"title" => "Acme"}
       assert is_map(result["metadata"]) or is_nil(result["metadata"])

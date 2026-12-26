@@ -184,8 +184,10 @@ defmodule PhoenixKitEntities.Mirror.Exporter do
   @spec serialize_entity_data(struct()) :: map()
   def serialize_entity_data(record) do
     %{
+      "uuid" => Map.get(record, :uuid),
       "title" => record.title,
       "slug" => record.slug,
+      "position" => Map.get(record, :position),
       "status" => to_string(record.status),
       "data" => record.data,
       "metadata" => record.metadata,
