@@ -3,6 +3,31 @@ defmodule PhoenixKitEntities.UrlResolverTest do
 
   alias PhoenixKitEntities.UrlResolver
 
+  describe "route introspection maps" do
+    test "a plural or singular route segment maps to the entity, trimming one suffix at most" do
+      routes =
+        for path <- ~w(/products/:slug /news/:slug /class/:id /addresses/:slug),
+            do: %{path: path}
+
+      map = UrlResolver.build_entity_pattern_map(routes)
+
+      assert map["product"] == "/products/:slug"
+      assert map["products"] == "/products/:slug"
+      # Trimming every trailing "s" keyed these as "new" and "cla".
+      assert map["news"] == "/news/:slug"
+      assert map["class"] == "/class/:id"
+      assert map["address"] == "/addresses/:slug"
+      refute Map.has_key?(map, "cla")
+    end
+
+    test "index paths follow the same rule" do
+      map = UrlResolver.build_entity_index_map(for p <- ~w(/news /brands), do: %{path: p})
+
+      assert map["news"] == "/news"
+      assert map["brand"] == "/brands"
+    end
+  end
+
   describe "build_path/2" do
     test "substitutes :slug" do
       record = %{uuid: "018e3c4a-9f6b-7890-abcd-ef1234567890", slug: "my-item"}

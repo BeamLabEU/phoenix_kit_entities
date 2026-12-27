@@ -205,8 +205,12 @@ defmodule PhoenixKitEntities.EntityData do
     |> validate_required([:title])
     |> validate_entity_reference()
     |> validate_creator_reference()
-    |> validate_length(:title, min: 1, max: 255)
-    |> validate_length(:slug, max: 255)
+    # Codepoints, not graphemes: the columns are varchar(255), and a title
+    # of 255 graphemes with combining marks is longer than that to Postgres,
+    # which raised instead of returning a changeset error.
+    |> validate_length(:title, min: 1, max: 255, count: :codepoints)
+    |> validate_length(:slug, max: 255, count: :codepoints)
+    |> validate_no_nul_bytes([:title, :slug, :data, :metadata])
     |> validate_inclusion(:status, @valid_statuses)
     |> validate_slug_format()
     |> validate_not_self_parent()
@@ -367,6 +371,25 @@ defmodule PhoenixKitEntities.EntityData do
       true -> add_error(changeset, :created_by_uuid, gettext("created_by_uuid must be present"))
     end
   end
+
+  # Postgres refuses a NUL byte in text and in JSONB (22021 / 22P05) by
+  # raising, which turned a posted `%00` into a 500 on the un-authed public
+  # form. Refused here, in values and map keys alike, as a field error.
+  defp validate_no_nul_bytes(changeset, fields) do
+    Enum.reduce(fields, changeset, fn field, acc ->
+      if contains_nul?(get_change(acc, field)),
+        do: add_error(acc, field, gettext("must not contain null bytes")),
+        else: acc
+    end)
+  end
+
+  defp contains_nul?(value) when is_binary(value), do: String.contains?(value, <<0>>)
+
+  defp contains_nul?(value) when is_map(value) and not is_struct(value),
+    do: Enum.any?(value, fn {k, v} -> contains_nul?(k) or contains_nul?(v) end)
+
+  defp contains_nul?(value) when is_list(value), do: Enum.any?(value, &contains_nul?/1)
+  defp contains_nul?(_value), do: false
 
   defp validate_slug_format(changeset) do
     case get_field(changeset, :slug) do
@@ -1666,7 +1689,16 @@ defmodule PhoenixKitEntities.EntityData do
   @spec get_by_slug(binary(), String.t(), keyword()) :: t() | nil
   def get_by_slug(entity_uuid, slug, opts \\ [])
       when is_binary(entity_uuid) and is_binary(slug) do
-    case repo().get_by(__MODULE__, entity_uuid: entity_uuid, slug: slug) do
+    # Nothing enforces slug uniqueness on write (a hand-typed admin slug can
+    # repeat one), so a plain `get_by` raised `Ecto.MultipleResultsError` on a
+    # duplicate. The oldest record wins, deterministically.
+    from(d in __MODULE__,
+      where: d.entity_uuid == ^entity_uuid and d.slug == ^slug,
+      order_by: [asc: d.date_created, asc: d.uuid],
+      limit: 1
+    )
+    |> repo().one()
+    |> case do
       nil -> nil
       record -> record |> repo().preload([:entity, :creator]) |> maybe_resolve_lang(opts)
     end
@@ -2955,14 +2987,32 @@ defmodule PhoenixKitEntities.EntityData do
     end
   end
 
-  defp translated_slug(%{data: data}, locale) when is_map(data) do
-    case get_in(data, [locale, "_slug"]) do
-      slug when is_binary(slug) and slug != "" -> slug
-      _ -> nil
+  @doc false
+  # The record's secondary-language slug for `locale`, or nil. Exact key
+  # first (`"es-ES"`), then any key with the same base code, so a base `"es"`
+  # (what the sitemap passes) finds a slug stored under `"es-ES"`. Shared with
+  # `PhoenixKitEntities.SitemapSource`, so the sitemap and `public_path/3`
+  # build the same URL.
+  @spec translated_slug(map(), String.t()) :: String.t() | nil
+  def translated_slug(%{data: data}, locale) when is_map(data) and is_binary(locale) do
+    case slug_in(Map.get(data, locale)) do
+      nil ->
+        base = DialectMapper.extract_base(locale)
+
+        Enum.find_value(data, fn {key, value} ->
+          is_binary(key) and key != locale and DialectMapper.extract_base(key) == base and
+            slug_in(value)
+        end)
+
+      slug ->
+        slug
     end
   end
 
-  defp translated_slug(_record, _locale), do: nil
+  def translated_slug(_record, _locale), do: nil
+
+  defp slug_in(%{"_slug" => slug}) when is_binary(slug) and slug != "", do: slug
+  defp slug_in(_value), do: nil
 
   @doc """
   Returns a full public URL for a record by prepending a base URL to `public_path/3`.
@@ -3264,6 +3314,10 @@ defmodule PhoenixKitEntities.EntityData do
   emitted — bulk operations log at the operation level so the audit
   trail doesn't explode.
 
+  Trashed rows are skipped, and `"trashed"` is not a target: a row enters
+  the trash through `bulk_trash/2` (which stashes the status it leaves) and
+  leaves it through `bulk_restore_from_trash/2` (which returns it there).
+
   ## Options
 
     * `:actor_uuid` — UUID of the user performing the bulk update.
@@ -3277,12 +3331,12 @@ defmodule PhoenixKitEntities.EntityData do
   """
   @spec bulk_update_status([String.t()], String.t(), keyword()) :: {non_neg_integer(), nil}
   def bulk_update_status(uuids, status, opts \\ [])
-      when is_list(uuids) and status in @valid_statuses do
+      when is_list(uuids) and status in @restorable_statuses do
     now = UtilsDate.utc_now()
 
     {count, _} =
       result =
-      from(d in __MODULE__, where: d.uuid in ^uuids)
+      from(d in __MODULE__, where: d.uuid in ^uuids and d.status != ^@soft_delete_status)
       |> repo().update_all(set: [status: status, date_updated: now])
 
     PhoenixKitEntities.ActivityLog.log(%{
@@ -3298,7 +3352,7 @@ defmodule PhoenixKitEntities.EntityData do
     })
 
     # Per affected record, so every open view of them refreshes.
-    broadcast_bulk_change(uuids)
+    uuids |> broadcast_bulk_change() |> mirror_bulk_change()
 
     result
   end
@@ -3348,6 +3402,8 @@ defmodule PhoenixKitEntities.EntityData do
         Enum.each(deleted, fn {data_uuid, entity_uuid} ->
           Events.broadcast_data_deleted(entity_uuid, data_uuid)
         end)
+
+        deleted |> Enum.map(&elem(&1, 1)) |> mirror_bulk_change()
 
         PhoenixKitEntities.ActivityLog.log(%{
           action: "entity_data.bulk_deleted",
@@ -3476,7 +3532,7 @@ defmodule PhoenixKitEntities.EntityData do
     })
 
     # Broadcast per affected entity so any LV viewing those records refreshes.
-    broadcast_bulk_change(uuids)
+    uuids |> broadcast_bulk_change() |> mirror_bulk_change()
 
     result
   end
@@ -3528,18 +3584,39 @@ defmodule PhoenixKitEntities.EntityData do
       metadata: %{"count" => count, "uuid_count" => length(uuids)}
     })
 
-    broadcast_bulk_change(uuids)
+    uuids |> broadcast_bulk_change() |> mirror_bulk_change()
 
     result
   end
 
   # Look up the entity_uuid for each affected row and broadcast a
   # data_updated event per (entity, record) pair so any open LV refreshes.
+  # Returns the distinct entity uuids touched, for `mirror_bulk_change/1`.
   defp broadcast_bulk_change(uuids) when is_list(uuids) do
-    from(d in __MODULE__, where: d.uuid in ^uuids, select: {d.entity_uuid, d.uuid})
-    |> repo().all()
-    |> Enum.each(fn {entity_uuid, uuid} ->
+    pairs =
+      from(d in __MODULE__, where: d.uuid in ^uuids, select: {d.entity_uuid, d.uuid})
+      |> repo().all()
+
+    Enum.each(pairs, fn {entity_uuid, uuid} ->
       Events.broadcast_data_updated(entity_uuid, uuid)
+    end)
+
+    pairs |> Enum.map(&elem(&1, 0)) |> Enum.uniq()
+  end
+
+  # Parity with the single-record paths, which re-export the mirror file
+  # after a trash, restore or delete: a bulk write that skipped it left the
+  # file at the pre-bulk state, and the next import brought deleted records
+  # back. One export per entity, not per row.
+  defp mirror_bulk_change(entity_uuids) do
+    entity_uuids
+    |> Enum.uniq()
+    |> Enum.map(&Entities.get_entity/1)
+    |> Enum.filter(&(&1 && Entities.mirror_data_enabled?(&1)))
+    |> Enum.each(fn entity ->
+      Task.Supervisor.start_child(PhoenixKit.TaskSupervisor, fn ->
+        Exporter.export_entity(entity)
+      end)
     end)
   end
 

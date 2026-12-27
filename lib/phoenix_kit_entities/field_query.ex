@@ -27,6 +27,12 @@ defmodule PhoenixKitEntities.FieldQuery do
   `false`), `:order_by` (`{key, :asc | :desc}`; default the records'
   position), `:limit` (default 100, at most 1000), `:offset`, `:lang`
   (resolves the returned records like `EntityData.list_by_entity/2`).
+
+  Ordering puts records with no value last in both directions. The field's
+  index (ascending, NULLS LAST) can serve an `:asc` order; a `:desc` order
+  is `DESC NULLS LAST`, which a backward scan of that index does not give,
+  so it is sorted rather than read in index order. The tie-breakers
+  (position, uuid) can still add a sort step on top of either.
   """
 
   alias PhoenixKitEntities, as: Entities
@@ -340,10 +346,12 @@ defmodule PhoenixKitEntities.FieldQuery do
   defp fetch_entity(%Entities{} = entity), do: {:ok, entity}
 
   defp fetch_entity(ref) when is_binary(ref) do
+    # `Ecto.UUID.cast/1` also accepts any 16-byte binary, which a 16-character
+    # entity name is; only the 36-character text form is read as a uuid.
     entity =
-      case Ecto.UUID.cast(ref) do
+      case byte_size(ref) == 36 and Ecto.UUID.cast(ref) do
         {:ok, uuid} -> Entities.get_entity(uuid)
-        :error -> Entities.get_entity_by_name(ref)
+        _ -> Entities.get_entity_by_name(ref)
       end
 
     if entity, do: {:ok, entity}, else: {:error, :entity_not_found}

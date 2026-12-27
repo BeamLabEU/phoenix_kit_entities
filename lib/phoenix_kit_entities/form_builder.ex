@@ -1158,7 +1158,7 @@ defmodule PhoenixKitEntities.FormBuilder do
           {gettext("File upload in admin forms requires LiveView upload configuration")}
         </p>
         <p class="text-base-content/40 text-xs mb-3">
-          {gettext("File uploads work in public forms (contact forms, etc.)")}
+          {gettext("Public forms do not accept file uploads either")}
         </p>
 
         <%!-- Show field configuration --%>

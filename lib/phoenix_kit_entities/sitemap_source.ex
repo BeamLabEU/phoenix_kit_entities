@@ -81,7 +81,13 @@ defmodule PhoenixKitEntities.SitemapSource do
     entire entity out of the sitemap regardless of its routes or the
     `sitemap_entities_auto_pattern` flag. Use this for internal / form entities
     (e.g. `contact_request`) whose records default to status `"published"` and
-    are not meant for public indexing.
+    are not meant for public indexing. The entity form shows it under the
+    public form as "Keep this entity's records out of the sitemap". With no
+    saved choice, an entity that has or had a public form is left out (its
+    records are visitor submissions) and any other entity is listed;
+    `false` lists a public-form entity. The rule is
+    `PhoenixKitEntities.sitemap_excluded?/1`. Leaving records out of the
+    sitemap does not hide them: their URLs still open.
   - **Per record**: set `record.metadata["sitemap_exclude"] = true`.
 
   Note: only an entity with a genuinely public route or configured URL pattern
@@ -336,13 +342,9 @@ defmodule PhoenixKitEntities.SitemapSource do
   end
 
   # Per-entity opt-out (mirrors the per-record `sitemap_exclude` metadata flag).
-  defp entity_excluded?(entity) do
-    case entity.settings do
-      %{"sitemap_exclude" => true} -> true
-      %{"sitemap_exclude" => "true"} -> true
-      _ -> false
-    end
-  end
+  # Unset, an entity with (or that had) a public form is left out; see
+  # `PhoenixKitEntities.sitemap_excluded?/1`.
+  defp entity_excluded?(entity), do: PhoenixKitEntities.sitemap_excluded?(entity)
 
   # Check if entity has a public route (either in router or auto-pattern enabled)
   defp entity_has_public_route?(entity, routes_cache) do
@@ -454,9 +456,16 @@ defmodule PhoenixKitEntities.SitemapSource do
       # records that actually have a translation in that locale, so we never
       # emit a localized URL that 404s. The default language always emits.
       |> Enum.filter(fn record -> is_default or record_has_translation?(record, language) end)
-      |> Enum.map(fn record ->
-        build_entry(record, entity, effective_pattern, base_url, locale_prefix)
-      end)
+      |> Enum.map(
+        &build_entry(
+          &1,
+          entity,
+          effective_pattern,
+          base_url,
+          locale_prefix,
+          if(is_default, do: nil, else: language)
+        )
+      )
     else
       Logger.warning(
         "Sitemap: Entity '#{entity.name}' skipped - no URL pattern configured and fallback disabled"
@@ -560,7 +569,7 @@ defmodule PhoenixKitEntities.SitemapSource do
     end
   end
 
-  defp build_entry(record, entity, url_pattern, base_url, locale_prefix) do
+  defp build_entry(record, entity, url_pattern, base_url, locale_prefix, slug_language) do
     # Canonical path without language prefix (for hreflang grouping)
     canonical_path = UrlResolver.build_path(url_pattern, record)
     # The locale prefix already encodes the site's policy via
@@ -568,7 +577,11 @@ defmodule PhoenixKitEntities.SitemapSource do
     # for the default language when `default_language_no_prefix?` is set). Trust
     # it, consistent with every other sitemap source — do not special-case the
     # default language here.
-    path = locale_prefix <> canonical_path
+    #
+    # A non-default language uses the record's translated slug when it has
+    # one, the same substitution `EntityData.public_path/3` makes, so the
+    # sitemap lists the URL the site actually serves.
+    path = locale_prefix <> localized_path(url_pattern, record, slug_language, canonical_path)
     url = UrlResolver.build_url(path, base_url)
 
     UrlEntry.new(%{
@@ -581,6 +594,15 @@ defmodule PhoenixKitEntities.SitemapSource do
       source: :entities,
       canonical_path: canonical_path
     })
+  end
+
+  defp localized_path(_url_pattern, _record, nil, canonical_path), do: canonical_path
+
+  defp localized_path(url_pattern, record, language, canonical_path) do
+    case EntityData.translated_slug(record, language) do
+      nil -> canonical_path
+      slug -> UrlResolver.build_path(url_pattern, Map.put(record, :slug, slug))
+    end
   end
 
   # Honors the core `sitemap_include_entities` admin toggle (default true).
