@@ -104,6 +104,34 @@ defmodule PhoenixKitEntities.Mirror.ImporterTest do
     end
   end
 
+  describe "import_from_data/2 — a refused definition update" do
+    # `update_entity/3` rolls back its own transaction on failure, which
+    # dooms the importer's: the run carried on and crashed on its next
+    # query instead of reporting the failure.
+    for strategy <- [:overwrite, :merge] do
+      test "#{strategy}: reports it and writes nothing" do
+        name = "imp_refused_#{unquote(strategy)}_#{System.unique_integer([:positive])}"
+        assert {:ok, _} = Importer.import_from_data(build_payload(name, "kept-1"), :skip)
+
+        # A definition the owning module never claimed suddenly claiming an
+        # owner is refused by `Managed.validate_mutation/3`.
+        refused =
+          build_payload(name, "new-1",
+            display_name: "Changed",
+            settings: %{"managed_by" => "some_module"}
+          )
+
+        assert {:ok, result} = Importer.import_from_data(refused, unquote(strategy))
+        assert {:error, {:refused, :managed_blueprint}} = result.definition
+        assert [{:error, {:rolled_back, _}}] = result.data
+
+        entity = Entities.get_entity_by_name(name)
+        assert entity.display_name == "Importer Widget"
+        assert EntityData.get_by_slug(entity.uuid, "new-1") == nil
+      end
+    end
+  end
+
   describe "import_from_data/2 — :overwrite strategy" do
     test "updates existing definition with new fields" do
       name = "imp_ow_a_#{System.unique_integer([:positive])}"
@@ -236,6 +264,71 @@ defmodule PhoenixKitEntities.Mirror.ImporterTest do
       # land us on :error if the changeset rejects empty slug; both
       # shapes are acceptable for this branch coverage test.
       assert action in [:created, :error] or match?({:error, _}, {:ok, action, nil})
+    end
+  end
+
+  defp slugless_payload(name, uuid, extra \\ %{}) do
+    build_payload(name, "ignored",
+      data: [
+        Map.merge(
+          %{
+            "uuid" => uuid,
+            "title" => "Slugless",
+            "slug" => nil,
+            "status" => "published",
+            "data" => %{},
+            "metadata" => %{}
+          },
+          extra
+        )
+      ]
+    )
+  end
+
+  describe "import_from_data/2 — matching by exported uuid" do
+    test "a slug-less record imported twice is created once, under its exported uuid" do
+      name = "imp_uuid_#{System.unique_integer([:positive])}"
+      uuid = UUIDv7.generate()
+
+      assert {:ok, first} = Importer.import_from_data(slugless_payload(name, uuid), :skip)
+      assert [{:ok, :created, _}] = first.data
+      assert {:ok, second} = Importer.import_from_data(slugless_payload(name, uuid), :skip)
+      assert [{:ok, :skipped, _}] = second.data
+
+      entity = Entities.get_entity_by_name(name)
+      assert [%EntityData{uuid: ^uuid}] = EntityData.list_by_entity(entity.uuid)
+    end
+
+    test "an exported uuid taken by another entity's record gets a fresh uuid" do
+      name = "imp_uuid_taken_#{System.unique_integer([:positive])}"
+      other = "imp_uuid_other_#{System.unique_integer([:positive])}"
+      uuid = UUIDv7.generate()
+
+      assert {:ok, _} = Importer.import_from_data(slugless_payload(other, uuid), :skip)
+      assert {:ok, result} = Importer.import_from_data(slugless_payload(name, uuid), :skip)
+      assert [{:ok, :created, _}] = result.data
+
+      entity = Entities.get_entity_by_name(name)
+      assert [%EntityData{uuid: fresh}] = EntityData.list_by_entity(entity.uuid)
+      refute fresh == uuid
+    end
+
+    test "the exported position is applied on create and on overwrite" do
+      name = "imp_pos_#{System.unique_integer([:positive])}"
+      uuid = UUIDv7.generate()
+
+      assert {:ok, _} =
+               Importer.import_from_data(slugless_payload(name, uuid, %{"position" => 7}), :skip)
+
+      assert %EntityData{position: 7} = Repo.get(EntityData, uuid)
+
+      assert {:ok, _} =
+               Importer.import_from_data(
+                 slugless_payload(name, uuid, %{"position" => 3}),
+                 :overwrite
+               )
+
+      assert %EntityData{position: 3} = Repo.get(EntityData, uuid)
     end
   end
 

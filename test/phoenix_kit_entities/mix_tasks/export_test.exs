@@ -100,12 +100,21 @@ defmodule Mix.Tasks.PhoenixKitEntities.ExportTest do
       assert "Output path: #{@tmp_root}" in info_lines()
     end
 
-    test "the data-mirroring setting decides whether records are included" do
-      Settings.update_setting("entities_mirror_data_enabled", "true")
+    test "each entity's own data-mirroring setting decides whether records are included",
+         ctx do
+      {:ok, _} = Entities.update_mirror_settings(ctx.entity, %{"mirror_data" => true})
 
       Export.run(["-q"])
 
       assert [%{"slug" => "alpha", "title" => "Alpha"}] = exported("export_task_widget")["data"]
+    end
+
+    test "the unused global data-mirroring setting does not include records" do
+      Settings.update_setting("entities_mirror_data_enabled", "true")
+
+      Export.run(["-q"])
+
+      assert exported("export_task_widget")["data"] == []
     end
 
     test "--with-data includes records although the setting is off" do
@@ -153,8 +162,8 @@ defmodule Mix.Tasks.PhoenixKitEntities.ExportTest do
       assert hd(content["data"])["data"]["gadget"] == %{"slug" => "linked-gadget"}
     end
 
-    test "--no-data leaves records out although the setting is on" do
-      Settings.update_setting("entities_mirror_data_enabled", "true")
+    test "--no-data leaves records out although the setting is on", ctx do
+      {:ok, _} = Entities.update_mirror_settings(ctx.entity, %{"mirror_data" => true})
 
       Export.run(["--no-data"])
 

@@ -81,6 +81,8 @@ defmodule PhoenixKitEntities.Mirror.ExporterTest do
 
       assert result["title"] == "Acme"
       assert result["slug"] == "acme"
+      assert result["uuid"] == ctx.record.uuid
+      assert result["position"] == ctx.record.position
       assert is_binary(result["status"])
       assert result["data"] == %{"title" => "Acme"}
       assert is_map(result["metadata"]) or is_nil(result["metadata"])
@@ -225,6 +227,103 @@ defmodule PhoenixKitEntities.Mirror.ExporterTest do
       assert {:ok, %{definitions: _, data: data}} = Exporter.export_all()
       # data branch shouldn't accumulate when off, so it should be 0.
       assert data == 0
+    end
+
+    test "keeps the records of an entity whose own data mirroring is on", ctx do
+      # The global setting is not what the automatic mirror reads; a full
+      # export that followed it wrote this file with `data: []`.
+      Storage.disable_data()
+      {:ok, _} = Entities.update_mirror_settings(ctx.entity, %{"mirror_data" => true})
+
+      assert {:ok, %{data: data}} = Exporter.export_all()
+      assert data >= 1
+
+      %{"data" => records} =
+        @tmp_root |> Path.join("exporter_widget.json") |> File.read!() |> JSON.decode!()
+
+      assert Enum.map(records, & &1["slug"]) == ["acme"]
+    end
+  end
+
+  describe "renaming an entity" do
+    test "removes the mirror file under the old name", ctx do
+      {:ok, _path, _mode} = Exporter.export_entity(ctx.entity)
+      old_file = Path.join(@tmp_root, "exporter_widget.json")
+      assert File.exists?(old_file)
+
+      {:ok, _} = Entities.update_entity(ctx.entity, %{name: "exporter_widget_renamed"})
+
+      assert Enum.any?(1..100, fn _ ->
+               Process.sleep(20)
+               not File.exists?(old_file)
+             end),
+             "the old mirror file is still there"
+    end
+  end
+
+  describe "bulk writes re-export the mirror file" do
+    # The single-record trash/restore/delete paths re-export; the bulk ones
+    # left the file at its pre-bulk state, so the next import brought the
+    # records back. The export runs in a task, hence the polling.
+    defp file_slugs do
+      path = Path.join(@tmp_root, "exporter_widget.json")
+
+      with {:ok, body} <- File.read(path),
+           {:ok, %{"data" => data}} <- JSON.decode(body) do
+        data |> Enum.map(&{&1["slug"], &1["status"]}) |> Enum.sort()
+      else
+        _ -> nil
+      end
+    end
+
+    defp eventually(expected, tries \\ 100) do
+      cond do
+        file_slugs() == expected ->
+          :ok
+
+        tries == 0 ->
+          flunk("mirror file holds #{inspect(file_slugs())}, expected #{inspect(expected)}")
+
+        true ->
+          Process.sleep(20)
+          eventually(expected, tries - 1)
+      end
+    end
+
+    setup ctx do
+      {:ok, entity} = Entities.update_mirror_settings(ctx.entity, %{"mirror_data" => true})
+
+      {:ok, beta} =
+        EntityData.create(
+          %{
+            entity_uuid: entity.uuid,
+            title: "Beta",
+            slug: "beta",
+            status: "published",
+            data: %{"title" => "Beta"},
+            created_by_uuid: ctx.actor_uuid
+          },
+          actor_uuid: ctx.actor_uuid
+        )
+
+      eventually([{"acme", "published"}, {"beta", "published"}])
+      {:ok, beta: beta}
+    end
+
+    test "bulk_update_status", ctx do
+      EntityData.bulk_update_status([ctx.record.uuid], "archived")
+      eventually([{"acme", "archived"}, {"beta", "published"}])
+    end
+
+    test "bulk_trash, bulk_restore_from_trash and bulk_delete", ctx do
+      EntityData.bulk_trash([ctx.record.uuid])
+      eventually([{"beta", "published"}])
+
+      EntityData.bulk_restore_from_trash([ctx.record.uuid])
+      eventually([{"acme", "published"}, {"beta", "published"}])
+
+      {1, _} = EntityData.bulk_delete([ctx.beta.uuid])
+      eventually([{"acme", "published"}])
     end
   end
 end

@@ -250,13 +250,36 @@ defmodule PhoenixKitEntities.Mirror.Storage do
   defp write_json_file(file_path, content) when is_map(content) do
     case encode_pretty(content) do
       {:ok, json} ->
-        case File.write(file_path, json) do
+        case write_atomically(file_path, json) do
           :ok -> {:ok, file_path}
           {:error, reason} -> {:error, {:write_failed, file_path, reason}}
         end
 
       {:error, reason} ->
         {:error, {:encode_failed, reason}}
+    end
+  end
+
+  # A whole entity file is rewritten on every record write (with mirror_data
+  # on), so a write that dies halfway must not leave a torn file in place of
+  # the last good one: write a temporary file beside it, then rename it over
+  # the target (atomic within one directory). The temporary name starts with
+  # a dot and does not end in `.json`, so listing never picks it up. Two racing
+  # writes still end with whichever renamed last; the next write corrects it.
+  defp write_atomically(file_path, json) do
+    tmp_path =
+      Path.join(
+        Path.dirname(file_path),
+        ".#{Path.basename(file_path)}.#{System.unique_integer([:positive])}.tmp"
+      )
+
+    with :ok <- File.write(tmp_path, json),
+         :ok <- File.rename(tmp_path, file_path) do
+      :ok
+    else
+      {:error, _} = error ->
+        _ = File.rm(tmp_path)
+        error
     end
   end
 
