@@ -116,21 +116,17 @@ defmodule PhoenixKitEntities.MixProject do
   defp deps do
     [
       # PhoenixKit provides the Module behaviour and Settings API.
-      # Floor 3.13.0: the core this release is built and tested against
+      # Floor 3.14.1: the core this release is built and tested against
       # (the public form's Turnstile option needs 3.7.0+ on its own).
       # Ceiling open through every core 3.x (see
       # test/core_pin_conformance_test.exs).
-      pk_dep(:phoenix_kit, ">= 3.13.0 and < 4.0.0"),
+      pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0"),
 
       # mdex_native (pulled in transitively through phoenix_kit's mdex dep)
       # builds from source when MDEX_NATIVE_BUILD=1 is set in the
       # environment; that path requires rustler itself, not just
       # rustler_precompiled. Same declaration as phoenix_kit's own mix.exs.
       {:rustler, ">= 0.0.0", optional: true},
-
-      # Optional: our own code uses the built-in JSON module. Named so that the
-      # structs that derive an encoder are compiled after Jason where a host has it.
-      {:jason, "~> 1.4", optional: true},
 
       # LiveView is needed for the admin pages.
       {:phoenix_live_view, "~> 1.0"},
