@@ -88,11 +88,22 @@ defmodule PhoenixKitEntities.Web.DataForm do
     locale = params["locale"] || socket.assigns[:current_locale]
 
     # Create mode with slug
-    entity = Entities.get_entity_by_name(entity_slug, lang: locale)
-    data_record = %EntityData{entity_uuid: entity.uuid}
-    changeset = EntityData.change(data_record)
+    case Entities.get_entity_by_name(entity_slug, lang: locale) do
+      # A bookmarked URL for an entity renamed or deleted since.
+      nil ->
+        {:noreply,
+         socket
+         |> put_flash(:error, gettext("Entity not found"))
+         |> push_navigate(
+           to: Routes.path("/admin/entities", locale: socket.assigns[:current_locale_base])
+         )}
 
-    {:noreply, hydrate_data_form(socket, entity, data_record, changeset, locale)}
+      entity ->
+        data_record = %EntityData{entity_uuid: entity.uuid}
+        changeset = EntityData.change(data_record)
+
+        {:noreply, hydrate_data_form(socket, entity, data_record, changeset, locale)}
+    end
   end
 
   # The record is loaded by uuid, the entity comes from the URL, and until now

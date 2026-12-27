@@ -1053,6 +1053,19 @@ defmodule PhoenixKitEntities.Web.DataFormLiveTest do
     end
   end
 
+  describe "the new-record page for an unknown entity" do
+    test "redirects to the entity list instead of crashing", %{conn: conn} = ctx do
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+
+      assert {:error, {:live_redirect, %{to: to, flash: flash}}} =
+               live(conn, "/en/admin/entities/no_such_entity/data/new")
+
+      assert to =~ "/admin/entities"
+      refute to =~ "no_such_entity"
+      assert flash["error"] == "Entity not found"
+    end
+  end
+
   describe "live slug derivation (2026-08-28: no typing pause)" do
     test "the title field is wired for live derivation", %{conn: conn} = ctx do
       # Asserted unconditionally. This used to be wrapped in `if html =~

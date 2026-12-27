@@ -36,6 +36,13 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
     end
   end
 
+  defp sitemap_checkbox_tag(html) do
+    case Regex.run(~r/<input[^>]*id="entity-sitemap-exclude"[^>]*>/, html) do
+      [tag] -> tag
+      nil -> ""
+    end
+  end
+
   describe "mount new" do
     test "renders the new-entity page", %{conn: conn} = ctx do
       conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
@@ -572,6 +579,152 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
 
       assert html =~ ~s(phx-value-field="name")
       refute html =~ ~s(phx-value-field="sec")
+    end
+
+    test "the field selector leaves out file/image/video, which a public form cannot fill",
+         %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.create_entity(
+          %{
+            name: "ef_test_media_#{System.unique_integer([:positive])}",
+            display_name: "EF Media Test",
+            display_name_plural: "EF Media Tests",
+            fields_definition: [
+              %{"type" => "text", "key" => "name", "label" => "Name"},
+              %{"type" => "file", "key" => "doc", "label" => "Doc"},
+              %{"type" => "image", "key" => "pic", "label" => "Pic"}
+            ],
+            status: "published",
+            created_by_uuid: ctx.actor_uuid
+          },
+          actor_uuid: ctx.actor_uuid
+        )
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      html = render_hook(view, "toggle_public_form", %{})
+
+      assert html =~ ~s(phx-value-field="name")
+      refute html =~ ~s(phx-value-field="doc")
+      refute html =~ ~s(phx-value-field="pic")
+    end
+
+    test "enabling the public form ticks sitemap exclusion; the admin can untick it",
+         %{conn: conn} = ctx do
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, _html} = live(conn, "/en/admin/entities/#{ctx.entity.uuid}/edit")
+
+      html = render_hook(view, "toggle_public_form", %{})
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == true
+      assert html =~ ~s(id="entity-sitemap-exclude")
+
+      render_hook(view, "toggle_security_setting", %{"setting" => "sitemap_exclude"})
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == false
+
+      # Off and on again keeps the admin's choice.
+      render_hook(view, "toggle_public_form", %{})
+      render_hook(view, "toggle_public_form", %{})
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == false
+    end
+
+    test "an older public-form entity with no saved choice shows the box ticked and a notice",
+         %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.update_entity(ctx.entity, %{
+          settings: %{"public_form_enabled" => true, "public_form_fields" => ["name"]}
+        })
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      assert sitemap_checkbox_tag(html) =~ "checked"
+      assert html =~ ~s(id="entity-sitemap-exclude-default-notice")
+
+      # The first click unticks it (saves false), the notice goes away.
+      html = render_hook(view, "toggle_security_setting", %{"setting" => "sitemap_exclude"})
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == false
+      refute sitemap_checkbox_tag(html) =~ "checked"
+      refute html =~ ~s(id="entity-sitemap-exclude-default-notice")
+    end
+
+    test "the sitemap box stays on the page after the public form is switched off",
+         %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.update_entity(ctx.entity, %{
+          settings: %{"public_form_enabled" => false, "public_form_fields" => []}
+        })
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, _view, html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      assert sitemap_checkbox_tag(html) =~ "checked"
+      assert html =~ ~s(id="entity-sitemap-exclude-default-notice")
+    end
+
+    test "an entity that never had a public form shows no sitemap box", %{conn: conn} = ctx do
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, _view, html} = live(conn, "/en/admin/entities/#{ctx.entity.uuid}/edit")
+
+      refute html =~ ~s(id="entity-sitemap-exclude")
+    end
+
+    test "warns while a required field is not on the public form", %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.create_entity(
+          %{
+            name: "ef_test_required_#{System.unique_integer([:positive])}",
+            display_name: "EF Required Test",
+            display_name_plural: "EF Required Tests",
+            fields_definition: [
+              %{"type" => "text", "key" => "name", "label" => "Name"},
+              %{
+                "type" => "text",
+                "key" => "notes",
+                "label" => "Internal notes",
+                "required" => true
+              }
+            ],
+            settings: %{"public_form_enabled" => true, "public_form_fields" => ["name"]},
+            status: "published",
+            created_by_uuid: ctx.actor_uuid
+          },
+          actor_uuid: ctx.actor_uuid
+        )
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      assert html =~ "public-form-unreachable-required"
+      assert html =~ "Required fields not on the public form: Internal notes."
+
+      html = render_hook(view, "toggle_public_form_field", %{"field" => "notes"})
+      refute html =~ "public-form-unreachable-required"
+    end
+
+    test "switching the form off and on keeps the selected fields", %{conn: conn} = ctx do
+      {:ok, entity} =
+        Entities.create_entity(
+          %{
+            name: "ef_test_retoggle_#{System.unique_integer([:positive])}",
+            display_name: "EF Retoggle Test",
+            display_name_plural: "EF Retoggle Tests",
+            fields_definition: [%{"type" => "text", "key" => "name", "label" => "Name"}],
+            settings: %{"public_form_enabled" => true, "public_form_fields" => ["name"]},
+            status: "published",
+            created_by_uuid: ctx.actor_uuid
+          },
+          actor_uuid: ctx.actor_uuid
+        )
+
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      render_hook(view, "toggle_public_form", %{})
+      render_hook(view, "toggle_public_form", %{})
+
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["public_form_fields"] ==
+               ["name"]
     end
 
     test "security setting toggles + actions",
