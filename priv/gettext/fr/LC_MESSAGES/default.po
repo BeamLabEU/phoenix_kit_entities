@@ -271,3 +271,11 @@ msgstr "Système d'entités désactivé avec succès"
 #, elixir-autogen, elixir-format
 msgid "Nothing was imported: %{reason}"
 msgstr "Rien n'a été importé : %{reason}"
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "This form cannot be submitted right now. Please contact the site owner."
+msgstr "Ce formulaire ne peut pas être envoyé pour le moment. Veuillez contacter le propriétaire du site."
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "Please fill in all required fields."
+msgstr "Veuillez remplir tous les champs obligatoires."

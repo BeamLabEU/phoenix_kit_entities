@@ -1051,6 +1051,16 @@ msgstr "Kirje taastamine ebaõnnestus"
 msgid "Failed to save the new order"
 msgstr "Uue järjestuse salvestamine ebaõnnestus"
 
+#: lib/phoenix_kit_entities/web/data_navigator.ex
+#, elixir-autogen, elixir-format
+msgid "Clear the search and status filter to reorder records"
+msgstr "Kirjete ümberjärjestamiseks tühjenda otsing ja olekufilter"
+
+#: lib/phoenix_kit_entities/entity_data.ex
+#, elixir-autogen, elixir-format
+msgid "must not contain null bytes"
+msgstr "ei tohi sisaldada nullbaite"
+
 #: lib/phoenix_kit_entities/web/data_navigator.ex:319
 #, elixir-autogen, elixir-format
 msgid "Failed to trash record"
@@ -1141,8 +1151,8 @@ msgstr "Faili üleslaadimine administraatori vormides nõuab LiveView üleslaadi
 
 #: lib/phoenix_kit_entities/form_builder.ex:1161
 #, elixir-autogen, elixir-format
-msgid "File uploads work in public forms (contact forms, etc.)"
-msgstr "Failide üleslaadimine töötab avalikes vormides (kontaktvormid jne)"
+msgid "Public forms do not accept file uploads either"
+msgstr "Ka avalikud vormid ei võta faile vastu"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2611
 #, elixir-autogen, elixir-format
@@ -3140,8 +3150,8 @@ msgstr "Indeksita"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:3591
 #, elixir-autogen, elixir-format
-msgid "Makes filtering and sorting records by this field fast. The index is built in the background after you save the entity."
-msgstr "Muudab kirjete filtreerimise ja sortimise selle välja järgi kiireks. Indeks luuakse taustal pärast üksuse salvestamist."
+msgid "Speeds up filtering, and ascending sorts, by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
+msgstr "Kiirendab selle välja järgi filtreerimist ja kasvavat sortimist sinu saidi enda päringutes (FieldQuery). Halduse kirjete loend seda ei kasuta. Indeks luuakse taustal pärast üksuse salvestamist."
 
 #: lib/phoenix_kit_entities.ex:312
 #, elixir-autogen, elixir-format
@@ -3167,3 +3177,27 @@ msgstr "Kümnendarv"
 #, elixir-autogen, elixir-format
 msgid "Exact decimal number — money, rates, anything that must not round"
 msgstr "Täpne kümnendarv — raha, määrad ja kõik, mida ei tohi ümardada"
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "This form cannot be submitted right now. Please contact the site owner."
+msgstr "Seda vormi ei saa praegu saata. Palun võta ühendust saidi omanikuga."
+
+#: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
+msgid "Please fill in all required fields."
+msgstr "Palun täida kõik kohustuslikud väljad."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Required fields not on the public form: %{fields}. Every submission will fail until they are added to the form or made optional."
+msgstr "Kohustuslikud väljad, mida avalikul vormil pole: %{fields}. Iga saatmine ebaõnnestub, kuni need vormile lisatakse või muudetakse valikuliseks."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Keep this entity's records out of the sitemap"
+msgstr "Jäta selle üksuse kirjed saidikaardist välja"
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
+msgstr "Saadetud vormid salvestatakse avaldatud kirjetena. Avaliku marsruudi korral loetleb saidikaart kõik avaldatud kirjed, kui see pole märgitud."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex
+msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
+msgstr "Selle üksuse avaliku vormi kaudu saadetud kirjeid saidikaardil enam ei loetleta. Nende uuesti loetlemiseks eemaldage märge valikult \"Jäta selle üksuse kirjed saidikaardist välja\"."
