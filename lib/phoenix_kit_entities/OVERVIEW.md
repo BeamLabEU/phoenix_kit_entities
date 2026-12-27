@@ -10,7 +10,7 @@ PhoenixKit's Entities layer is a dynamic content type engine. It lets administra
 - **Dynamic fields** – 12 built-in field types (text, textarea, number, boolean, date, email, URL, select, radio, checkbox, rich text, file). Field definitions live in JSONB and are validated at creation time. `relation` fields link a record to records of another entity (see "Relation fields" below).
 - **Entity data records** – Store instances of an entity (`phoenix_kit_entity_data`) with slug support, status workflow (draft/published/archived), JSONB data payload, metadata, creator tracking, and timestamps.
 - **Admin UI** – LiveView dashboards for managing blueprints, browsing/creating data, filtering, and adjusting module settings.
-- **Settings + security** – Feature toggle and max entities per user are enforced; additional settings (relation/file flags, auto slugging, etc.) are persisted in `phoenix_kit_settings` but reserved for future use. All surfaces are gated behind the admin scope.
+- **Settings + security** – The feature toggle is enforced; the max-entities-per-user limit is advisory (`validate_user_entity_limit/1` checks it, but `create_entity` does not call it, so a caller that wants the limit checks it first); additional settings (relation/file flags, auto slugging, etc.) are persisted in `phoenix_kit_settings` but reserved for future use. All surfaces are gated behind the admin scope.
 - **Statistics** – Counts and summaries for dashboards and monitoring.
 - **URL Resolution Engine** – Robust path resolution logic that introspects the router and entity settings to generate localized public URLs for records.
 - **Public Form Builder** – Create embeddable forms for public-facing pages with security features (honeypot, time-based validation, rate limiting), configurable actions, and submission statistics.
@@ -112,7 +112,7 @@ Responsible for entity blueprints:
 - Statistics (`get_system_stats/0`, `count_entities/0`, `count_user_entities/1`).
 - Settings helpers (`enabled?/0`, `enable_system/0`, `disable_system/0`, `get_config/0`).
 - Sort mode helpers (`get_sort_mode/1`, `get_sort_mode_by_uuid/1`, `manual_sort?/1`, `update_sort_mode/3`).
-- Limit enforcement (`validate_user_entity_limit/1`).
+- Limit check (`validate_user_entity_limit/1`), for callers to run before `create_entity`; nothing in the library calls it.
 - Language resolution (`resolve_language/2`, `resolve_languages/2`) for applying translations to entity structs.
 
 Note: `create_entity/1` auto-fills `created_by_uuid` with the first admin user if not provided.
@@ -248,7 +248,7 @@ Each field definition is a map like:
 | Setting | Description | Exposed via | Status |
 |---------|-------------|-------------|--------|
 | `entities_enabled` | Master on/off switch for the module | `/admin/modules`, `Entities.enable_system/0` | ✅ Active |
-| `entities_max_per_user` | Blueprint limit per creator | `phoenix_kit_settings` (no UI), `Entities.get_max_per_user/0` | ✅ Active |
+| `entities_max_per_user` | Blueprint limit per creator | `phoenix_kit_settings` (no UI), `Entities.get_max_per_user/0` | ⚠️ Advisory: read by `validate_user_entity_limit/1`, which nothing calls |
 | `entities_allow_relations` | Whether NEW relation fields may be added (existing ones keep working) | `phoenix_kit_settings` (no UI) | ✅ Active |
 | `entities_file_upload` | Reserved for future file/image upload toggle | Settings UI | 🚧 Not yet enforced |
 
@@ -343,7 +343,7 @@ PhoenixKitEntities.get_system_stats()
 # => %{total_entities: 5, active_entities: 4, total_data_records: 23}
 ```
 
-### Enforcing limits
+### Checking the per-user limit (not enforced on create)
 ```elixir
 PhoenixKitEntities.validate_user_entity_limit(admin.uuid)
 # {:ok, :valid} or {:error, {:user_entity_limit_reached, 100}}
