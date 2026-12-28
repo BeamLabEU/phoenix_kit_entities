@@ -76,6 +76,8 @@ defmodule PhoenixKitEntities.Errors do
           | {:validation_failed, Ecto.Changeset.t()}
           | {:broken_links, list()}
           | {:file_not_found, String.t()}
+          | {:decode_failed, String.t(), term()}
+          | {:read_failed, String.t(), term()}
           | {:entity_not_found, String.t(), term()}
 
   @doc """
@@ -145,6 +147,23 @@ defmodule PhoenixKitEntities.Errors do
     )
   end
 
+  # A mirror file that cannot be read or decoded. The file is named by its
+  # basename only: the full path would leak the host's directory layout into
+  # the admin flash.
+  def message({:decode_failed, path, reason}) when is_binary(path) do
+    gettext("the file '%{name}' could not be decoded: %{reason}",
+      name: Path.basename(path),
+      reason: error_detail(reason)
+    )
+  end
+
+  def message({:read_failed, path, reason}) when is_binary(path) do
+    gettext("the file '%{name}' could not be read: %{reason}",
+      name: Path.basename(path),
+      reason: error_detail(reason)
+    )
+  end
+
   def message({:write_failed, reason}), do: message(reason)
   def message({:refused, reason}), do: message(reason)
 
@@ -189,6 +208,12 @@ defmodule PhoenixKitEntities.Errors do
   def message(reason) do
     gettext("Unexpected error: %{reason}", reason: inspect(reason))
   end
+
+  # The reason inside a file error is a POSIX atom (:eacces) or a decode
+  # exception; render either as text, never as a raw term in the flash.
+  defp error_detail(reason) when is_atom(reason), do: to_string(reason)
+  defp error_detail(%{__exception__: true} = error), do: Exception.message(error)
+  defp error_detail(reason), do: inspect(reason)
 
   # Field names and already-translated messages only — never the values.
   #

@@ -3211,3 +3211,11 @@ msgstr "Отправленные формы сохраняются как опу
 #: lib/phoenix_kit_entities/web/entity_form.ex
 msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
 msgstr "Записи, отправленные через публичную форму этой сущности, больше не включаются в карту сайта. Снимите флажок \"Не включать записи этой сущности в карту сайта\", чтобы снова включить их."
+
+#: lib/phoenix_kit_entities/errors.ex
+msgid "the file '%{name}' could not be decoded: %{reason}"
+msgstr "файл '%{name}' не удалось декодировать: %{reason}"
+
+#: lib/phoenix_kit_entities/errors.ex
+msgid "the file '%{name}' could not be read: %{reason}"
+msgstr "файл '%{name}' не удалось прочитать: %{reason}"

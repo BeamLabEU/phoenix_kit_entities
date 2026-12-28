@@ -11,6 +11,22 @@ defmodule PhoenixKitEntities.UrlResolverExtrasTest do
   alias PhoenixKit.Settings
   alias PhoenixKitEntities.UrlResolver
 
+  # A router with a catchall index route (/:entity_name) next to a plain
+  # index route — the shape `build_routes_cache/0` must see end to end.
+  defmodule FakePlug do
+    def init(opts), do: opts
+    def call(conn, _opts), do: conn
+  end
+
+  defmodule CatchallRouter do
+    use Phoenix.Router
+
+    scope "/" do
+      get("/products", FakePlug, [])
+      get("/:entity_name", FakePlug, [])
+    end
+  end
+
   describe "build_path_with_language/3" do
     test "returns path unchanged in single-language mode" do
       # No languages configured → single_language_mode? returns true.
@@ -77,6 +93,29 @@ defmodule PhoenixKitEntities.UrlResolverExtrasTest do
       assert Map.has_key?(cache, :entity_patterns)
       assert Map.has_key?(cache, :entity_index_paths)
       assert Map.has_key?(cache, :content_routes)
+    end
+
+    test "finds the catchall index route, which the param-less pre-filter cannot see" do
+      previous = Application.get_env(:phoenix_kit, :router)
+      Application.put_env(:phoenix_kit, :router, CatchallRouter)
+
+      on_exit(fn ->
+        if previous do
+          Application.put_env(:phoenix_kit, :router, previous)
+        else
+          Application.delete_env(:phoenix_kit, :router)
+        end
+      end)
+
+      cache = UrlResolver.build_routes_cache()
+
+      assert %{path: "/:entity_name"} = cache.entity_index_paths[:catchall]
+      assert cache.entity_index_paths["products"] == "/products"
+
+      # The consumer path: an entity with no route of its own takes the
+      # catchall's index path.
+      assert UrlResolver.get_index_path_cached(%{name: "widgets", settings: %{}}, cache) ==
+               "/widgets"
     end
   end
 

@@ -183,8 +183,13 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
       end)
 
     if has_error do
-      # Get the first error type for the message
-      {:triggered, error_type, _} = List.first(reject_flags)
+      # The message names the first flag that asks for an error: a silent
+      # flag earlier in the list must not lend its cause to an error flash.
+      {:triggered, error_type, _} =
+        Enum.find(reject_flags, List.first(reject_flags), fn {:triggered, _type, action} ->
+          action == "reject_error"
+        end)
+
       error_message = get_error_message(error_type, debug_mode)
 
       conn
@@ -256,7 +261,11 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
       if honeypot_value == "" do
         :ok
       else
-        action = Map.get(settings, "public_form_honeypot_action", "reject_silent")
+        action =
+          settings
+          |> Map.get("public_form_honeypot_action", "reject_silent")
+          |> security_action()
+
         {:triggered, :honeypot, action}
       end
     else
@@ -275,7 +284,11 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
           :ok
 
         _too_fast ->
-          action = Map.get(settings, "public_form_time_check_action", "reject_error")
+          action =
+            settings
+            |> Map.get("public_form_time_check_action", "reject_error")
+            |> security_action()
+
           {:triggered, :too_fast, action}
       end
     else
@@ -317,7 +330,11 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
           :ok
 
         {:deny, _retry_after} ->
-          action = Map.get(settings, "public_form_rate_limit_action", "reject_error")
+          action =
+            settings
+            |> Map.get("public_form_rate_limit_action", "reject_error")
+            |> security_action()
+
           {:triggered, :rate_limited, action}
       end
     else
@@ -327,7 +344,7 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
     # Hammer raises when its backend isn't started yet (test envs, boot
     # races); allow the request. Narrow rescues so genuine bugs surface.
     e in [ArgumentError, RuntimeError, UndefinedFunctionError] ->
-      Logger.debug(
+      Logger.warning(
         "[EntityFormController] rate-limit check falling open: #{Exception.message(e)}"
       )
 
@@ -566,8 +583,11 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
   defp public_value_fits?(field, value) when is_binary(value) do
     case field["max_length"] do
       max when is_integer(max) and max > 0 ->
-        byte_size(value) <= max(@public_value_max_bytes, max * 4) and
-          String.length(value) <= max
+        # Codepoints, as the title/slug varchar(255) checks count them:
+        # String.length/1 counts graphemes, which a combining-mark stack
+        # stretches past the field's max_length. The byte room is max * 4
+        # (four bytes per codepoint), not the flat ceiling.
+        byte_size(value) <= max * 4 and codepoint_length(value) <= max
 
       _ ->
         byte_size(value) <= @public_value_max_bytes
@@ -581,6 +601,8 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
 
   # Maps and other terms: the changeset's shape gate has the say.
   defp public_value_fits?(_field, _value), do: true
+
+  defp codepoint_length(value), do: value |> String.codepoints() |> length()
 
   # SECURITY: this endpoint is un-authed by design (see the moduledoc), so
   # the request body is entirely attacker-shaped — `phoenix_kit_entity_data`
@@ -600,9 +622,12 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
   defp public_form_enabled?(entity) do
     settings = entity.settings || %{}
     enabled = Map.get(settings, "public_form_enabled", false)
-    fields = Map.get(settings, "public_form_fields", [])
-    # Form is only truly enabled if it's enabled AND has at least one field selected
-    enabled && not Enum.empty?(fields)
+
+    # Form is only truly enabled if it's enabled AND has at least one
+    # fillable field selected: a stale `public_form_fields` list naming
+    # only no-value types leaves no input to submit, so the endpoint
+    # refuses it exactly as the rendering component hides the form.
+    enabled && map_size(PublicFormFields.public_fields(entity)) > 0
   end
 
   # SECURITY: the candidate keys are ordinary field keys — nothing forces
@@ -699,9 +724,28 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
 
   defp cap_string(nil, _cap), do: nil
 
+  # Capped in BYTES, not graphemes: one grapheme cluster (a base character
+  # plus arbitrarily many combining marks) is a single grapheme but many
+  # bytes, and slicing by graphemes stored it whole — a crafted user-agent
+  # could bloat the metadata JSONB far past the cap.
   defp cap_string(value, cap) when is_binary(value) do
-    if byte_size(value) > cap, do: String.slice(value, 0, cap), else: value
+    if byte_size(value) > cap, do: take_bytes(value, cap, ""), else: value
   end
+
+  # The longest valid-UTF-8 prefix within `cap` bytes.
+  defp take_bytes(rest, cap, acc) when byte_size(acc) < cap do
+    case String.next_codepoint(rest) do
+      {codepoint, rest} ->
+        if byte_size(acc) + byte_size(codepoint) <= cap,
+          do: take_bytes(rest, cap, acc <> codepoint),
+          else: acc
+
+      nil ->
+        acc
+    end
+  end
+
+  defp take_bytes(_rest, _cap, acc), do: acc
 
   # `cap_string/2` deliberately has no non-binary clause — the header values
   # it guards are always strings, and a surprise there should crash rather

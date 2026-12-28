@@ -169,6 +169,11 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
         value -> Plug.Conn.put_req_header(conn, "x-forwarded-for", value)
       end
 
+    conn =
+      Enum.reduce(Keyword.get(conn_opts, :headers, []), conn, fn {name, value}, acc ->
+        Plug.Conn.put_req_header(acc, name, value)
+      end)
+
     conn
     |> Phoenix.ConnTest.fetch_flash()
     |> EntityFormController.submit(params)
@@ -530,6 +535,69 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
 
       assert [record] = records(entity)
       assert record.metadata["ip_address"] == "203.0.113.7"
+    end
+
+    test "caps a header in bytes, not graphemes: one cluster cannot bloat the JSONB", %{
+      admin: admin
+    } do
+      entity = create_entity(admin, "pf_meta_cap", ["text"])
+
+      # One grapheme cluster — a base character plus 300 combining marks:
+      # a single grapheme but 601 bytes. Slicing by graphemes stored it whole.
+      cluster = "a" <> String.duplicate("\u0301", 300)
+
+      post_data(entity, %{"f_text" => "x"}, headers: [{"user-agent", cluster}])
+
+      assert [record] = records(entity)
+      assert byte_size(record.metadata["user_agent"]) <= 255
+      assert String.valid?(record.metadata["user_agent"])
+    end
+  end
+
+  describe "security actions" do
+    test "an unrecognized stored action refuses the submission instead of opening the form", %{
+      admin: admin
+    } do
+      entity =
+        create_entity(admin, "pf_bad_action", ["text"], %{
+          "public_form_honeypot" => true,
+          # A hand-edited setting: an action nobody understands.
+          "public_form_honeypot_action" => "reject_silnet"
+        })
+
+      conn =
+        post(%{
+          "entity_slug" => entity.name,
+          "_hp_website" => "bot",
+          "phoenix_kit_entity_data" => %{"data" => %{"f_text" => "x"}}
+        })
+
+      assert error(conn)
+      assert records(entity) == []
+    end
+
+    test "the rejection message names the flag that asked for an error, not an earlier silent one",
+         %{
+           admin: admin
+         } do
+      entity =
+        create_entity(admin, "pf_msg_flag", ["text"], %{
+          "public_form_honeypot" => true,
+          "public_form_time_check" => true
+        })
+
+      conn =
+        post(%{
+          "entity_slug" => entity.name,
+          "_hp_website" => "bot",
+          "_form_loaded_at" => DateTime.utc_now() |> DateTime.to_iso8601(),
+          "phoenix_kit_entity_data" => %{"data" => %{"f_text" => "x"}}
+        })
+
+      # The honeypot flag (reject_silent) fires first, the time check
+      # (reject_error) second: the error flash must name the time check.
+      assert error(conn) == "Please take your time filling out the form."
+      assert records(entity) == []
     end
   end
 

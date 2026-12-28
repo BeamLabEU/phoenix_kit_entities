@@ -422,6 +422,61 @@ defmodule PhoenixKitEntities.Relations do
     end
   end
 
+  @doc """
+  The safety net for a mirror import, run once every record is written:
+  each link a written record holds must point at a row of the field's
+  target entity.
+
+  Status is deliberately NOT checked, unlike the write path's
+  `check_references/4`: a link to a trashed record is a legitimate held
+  state — the write path never re-checks held links, and the exporter
+  writes such links into the mirror file — so refusing it here rolled
+  back whole import runs for files the module itself produced. Links to
+  records the same run creates exist by the time this runs, and refs that
+  resolved to nothing were already dropped and reported when the file was
+  read.
+  """
+  @spec verify_import_links(Entities.t(), map() | nil) :: :ok | {:error, [{map(), String.t()}]}
+  def verify_import_links(%Entities{} = entity, data) do
+    fields = relation_fields(entity)
+    links = link_data(data)
+    targets = target_entities(fields)
+
+    errors =
+      Enum.flat_map(fields, fn field ->
+        case uuids(links[field["key"]]) do
+          [] -> []
+          linked -> import_link_errors(field, linked, Map.get(targets, field["target_entity"]))
+        end
+      end)
+
+    if errors == [], do: :ok, else: {:error, errors}
+  end
+
+  def verify_import_links(_entity, _data), do: :ok
+
+  # Existence and target entity only — no status clause, see above.
+  defp import_link_errors(field, _linked, nil),
+    do: [{field, gettext("links to an entity that no longer exists")}]
+
+  defp import_link_errors(field, linked, target) do
+    found =
+      from(d in EntityData, where: d.uuid in ^linked, select: {d.uuid, d.entity_uuid})
+      |> repo().all()
+      |> Map.new()
+
+    if Enum.any?(linked, &(Map.get(found, &1) != target.uuid)) do
+      [
+        {field,
+         gettext("can only link to %{entity} records",
+           entity: target.display_name_plural || target.display_name
+         )}
+      ]
+    else
+      []
+    end
+  end
+
   # ── Reading ──────────────────────────────────────────────────────
 
   @doc """

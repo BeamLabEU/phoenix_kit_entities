@@ -70,6 +70,28 @@
   (PR #61)
 - Opening the new-record page of an entity that no longer exists returns to the
   entity list instead of crashing. (PR #61)
+- Import: a link to a trashed record no longer rolls back the whole run. The
+  run's final link check verifies existence and target entity, never status —
+  a held link to a trashed target is a state the write path itself preserves,
+  and the exporter writes such links into the file. Two records of one file
+  sharing a slug are never written into one row: the later one is created.
+- Import: an unreadable or undecodable mirror file names the file (basename
+  only) and the reason, instead of flashing a raw Elixir term with the host's
+  directory layout. A refused single-entity import no longer flashes
+  "Import complete, 0 created" next to the error.
+- A host router's catchall index route (`/:entity_name`) is detected again —
+  the param-less pre-filter had made it unreachable, so hosts relying on it
+  got no index sitemap entries.
+- Public form: an unrecognized stored security action (hand-edited settings)
+  refuses the submission instead of silently saving it, and the rejection
+  message names the check that asked for an error rather than an earlier
+  silent one. Stored metadata is capped in bytes (one grapheme cluster could
+  bypass the cap), and a field's `max_length` counts codepoints.
+- A stale `public_form_fields` list naming only no-value types no longer
+  opens an empty public form that accepted submissions.
+- The record list and record form answer an entity deleted between the
+  update broadcast and its handling with the deleted-entity redirect, not a
+  crashed socket.
 
 ## 0.10.0 - 2026-12-20
 

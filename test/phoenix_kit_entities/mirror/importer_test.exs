@@ -105,6 +105,34 @@ defmodule PhoenixKitEntities.Mirror.ImporterTest do
     end
   end
 
+  describe "import_from_data/2 — two records of one file sharing a slug" do
+    test "the later one is created, never written into the earlier one's row" do
+      name = "imp_dup_#{System.unique_integer([:positive])}"
+      assert {:ok, _} = Importer.import_from_data(build_payload(name, "dup"), :skip)
+
+      record = fn title ->
+        %{
+          "title" => title,
+          "slug" => "dup",
+          "status" => "published",
+          "data" => %{"title" => title},
+          "metadata" => %{}
+        }
+      end
+
+      payload = build_payload(name, "dup", data: [record.("One"), record.("Two")])
+
+      assert {:ok, result} = Importer.import_from_data(payload, :overwrite)
+      assert [{:ok, :updated, _}, {:ok, :created, _}] = result.data
+
+      entity = Entities.get_entity_by_name(name)
+      rows = EntityData.list_by_entity(entity.uuid)
+
+      assert length(rows) == 2
+      assert rows |> Enum.map(& &1.title) |> Enum.sort() == ["One", "Two"]
+    end
+  end
+
   describe "import_from_data/2 — a refused definition update" do
     # `update_entity/3` rolls back its own transaction on failure, which
     # dooms the importer's: the run carried on and crashed on its next

@@ -112,6 +112,23 @@ defmodule PhoenixKitEntities.ErrorsTest do
       assert Errors.message({:entity_not_found, "brand", "acme"}) ==
                "entity 'brand' does not exist"
     end
+
+    test "{:decode_failed, path, reason} names the basename, not the host path" do
+      assert Errors.message({:decode_failed, "/host/priv/entities/brand.json", :unexpected_end}) ==
+               "the file 'brand.json' could not be decoded: unexpected_end"
+    end
+
+    test "{:decode_failed, path, exception} renders the exception message" do
+      error = RuntimeError.exception("unexpected byte at position 4")
+
+      assert Errors.message({:decode_failed, "/host/priv/entities/brand.json", error}) ==
+               "the file 'brand.json' could not be decoded: unexpected byte at position 4"
+    end
+
+    test "{:read_failed, path, reason} names the basename, not the host path" do
+      assert Errors.message({:read_failed, "/host/priv/entities/brand.json", :eacces}) ==
+               "the file 'brand.json' could not be read: eacces"
+    end
   end
 
   describe "message/1 tagged tuples" do

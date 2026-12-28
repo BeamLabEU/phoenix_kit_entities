@@ -724,27 +724,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
   def handle_info({:entity_updated, entity_uuid}, socket) do
     # If the currently viewed entity was updated, check if it was archived
     if socket.assigns.selected_entity_uuid && entity_uuid == socket.assigns.selected_entity_uuid do
-      locale = socket.assigns[:current_locale]
-      entity = Entities.get_entity!(entity_uuid, lang: locale)
-
-      # If entity was archived or unpublished, redirect to entities list
-      if Hooks.left_published?(socket.assigns.selected_entity, entity) do
-        {:noreply,
-         socket
-         |> put_flash(:warning, Hooks.unavailable_entity_message(entity))
-         |> redirect(
-           to: Routes.path("/admin/entities", locale: socket.assigns.current_locale_base)
-         )}
-      else
-        # Update the selected entity and page title with fresh data
-        socket =
-          socket
-          |> assign(:selected_entity, entity)
-          |> assign(:page_title, entity.display_name_plural || entity.display_name)
-          |> refresh_entities_and_data()
-
-        {:noreply, socket}
-      end
+      handle_selected_entity_updated(socket, entity_uuid)
     else
       {:noreply, refresh_entities_and_data(socket)}
     end
@@ -795,6 +775,45 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
     end)
 
     {:noreply, socket}
+  end
+
+  # The viewed entity was updated: re-read it — nil when it was deleted
+  # between the broadcast and this handling (messages from different senders
+  # are not ordered), which gets the same answer as the {:entity_deleted}
+  # clause, not a bang-read that kills the socket — then redirect when it
+  # left published.
+  defp handle_selected_entity_updated(socket, entity_uuid) do
+    locale = socket.assigns[:current_locale]
+
+    case Entities.get_entity(entity_uuid, lang: locale) do
+      nil ->
+        {:noreply,
+         socket
+         |> put_flash(:error, gettext("Entity was deleted in another session."))
+         |> redirect(
+           to: Routes.path("/admin/entities", locale: socket.assigns.current_locale_base)
+         )}
+
+      entity ->
+        # If entity was archived or unpublished, redirect to entities list
+        if Hooks.left_published?(socket.assigns.selected_entity, entity) do
+          {:noreply,
+           socket
+           |> put_flash(:warning, Hooks.unavailable_entity_message(entity))
+           |> redirect(
+             to: Routes.path("/admin/entities", locale: socket.assigns.current_locale_base)
+           )}
+        else
+          # Update the selected entity and page title with fresh data
+          socket =
+            socket
+            |> assign(:selected_entity, entity)
+            |> assign(:page_title, entity.display_name_plural || entity.display_name)
+            |> refresh_entities_and_data()
+
+          {:noreply, socket}
+        end
+    end
   end
 
   # Helper Functions

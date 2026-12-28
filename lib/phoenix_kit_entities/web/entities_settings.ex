@@ -539,15 +539,27 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
         )
 
       {[first | _], nil} ->
-        socket
-        |> put_flash(:info, import_counts_text(def_results, data_results))
-        |> put_flash(
-          :error,
-          gettext("Import finished with %{count} error(s), the first: %{reason}",
-            count: length(errors),
-            reason: Errors.message(first)
+        # Errors without a rolled-back tuple: a single unit whose definition
+        # was refused carries its raw reason, not a rolled-back wrapper. When
+        # nothing succeeded at all, the counts must not read as "complete,
+        # 0 created" next to the error — flash the failure alone.
+        if Enum.any?(def_results ++ data_results, &match?({:ok, _, _}, &1)) do
+          socket
+          |> put_flash(:info, import_counts_text(def_results, data_results))
+          |> put_flash(
+            :error,
+            gettext("Import finished with %{count} error(s), the first: %{reason}",
+              count: length(errors),
+              reason: Errors.message(first)
+            )
           )
-        )
+        else
+          put_flash(
+            socket,
+            :error,
+            gettext("Import failed. %{reason}", reason: Errors.message(first))
+          )
+        end
     end
   end
 

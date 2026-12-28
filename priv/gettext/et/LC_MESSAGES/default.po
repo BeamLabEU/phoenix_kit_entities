@@ -3206,3 +3206,11 @@ msgstr "Saadetud vormid salvestatakse avaldatud kirjetena. Avaliku marsruudi kor
 #: lib/phoenix_kit_entities/web/entity_form.ex
 msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
 msgstr "Selle üksuse avaliku vormi kaudu saadetud kirjeid saidikaardil enam ei loetleta. Nende uuesti loetlemiseks eemaldage märge valikult \"Jäta selle üksuse kirjed saidikaardist välja\"."
+
+#: lib/phoenix_kit_entities/errors.ex
+msgid "the file '%{name}' could not be decoded: %{reason}"
+msgstr "faili '%{name}' dekodeerimine ebaõnnestus: %{reason}"
+
+#: lib/phoenix_kit_entities/errors.ex
+msgid "the file '%{name}' could not be read: %{reason}"
+msgstr "faili '%{name}' lugemine ebaõnnestus: %{reason}"

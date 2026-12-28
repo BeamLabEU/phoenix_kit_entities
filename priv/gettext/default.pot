@@ -3206,3 +3206,11 @@ msgstr ""
 #: lib/phoenix_kit_entities/web/entity_form.ex
 msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
 msgstr ""
+
+#: lib/phoenix_kit_entities/errors.ex
+msgid "the file '%{name}' could not be decoded: %{reason}"
+msgstr ""
+
+#: lib/phoenix_kit_entities/errors.ex
+msgid "the file '%{name}' could not be read: %{reason}"
+msgstr ""

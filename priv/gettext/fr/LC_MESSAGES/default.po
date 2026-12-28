@@ -284,3 +284,11 @@ msgstr "Ce formulaire ne peut pas être envoyé pour le moment. Veuillez contact
 #: lib/phoenix_kit_entities/controllers/entity_form_controller.ex
 msgid "Please fill in all required fields."
 msgstr "Veuillez remplir tous les champs obligatoires."
+
+#: lib/phoenix_kit_entities/errors.ex
+msgid "the file '%{name}' could not be decoded: %{reason}"
+msgstr "le fichier « %{name} » n'a pas pu être décodé : %{reason}"
+
+#: lib/phoenix_kit_entities/errors.ex
+msgid "the file '%{name}' could not be read: %{reason}"
+msgstr "le fichier « %{name} » n'a pas pu être lu : %{reason}"

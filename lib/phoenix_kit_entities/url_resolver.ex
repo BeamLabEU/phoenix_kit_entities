@@ -49,7 +49,16 @@ defmodule PhoenixKitEntities.UrlResolver do
 
     # Build entity name -> pattern map for quick lookups
     entity_patterns = build_entity_pattern_map(content_routes)
-    entity_index_paths = build_entity_index_map(index_routes)
+
+    # Index paths come from every GET route, not the param-less pre-filter
+    # above: the catchall index route (/:entity_name) carries a param, so
+    # the pre-filter could never see it and `entity_index_paths[:catchall]`
+    # was always nil on this path. Param and multi-segment paths never
+    # match the single-segment index pattern, so they add no false entries.
+    entity_index_paths =
+      routes
+      |> Enum.filter(&(&1.verb == :get))
+      |> build_entity_index_map()
 
     %{
       all_routes: routes,

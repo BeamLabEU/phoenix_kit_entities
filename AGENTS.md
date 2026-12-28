@@ -372,7 +372,13 @@ Repo-local aliases:
   overwrites local records. The internal `EntityData` options
   (`relation_check: :defer`, `uuid:`) exist for the importer only;
   `defer_notify: true` is public (a caller writing inside its own
-  transaction runs `EntityData.notify_committed/2` after the commit).
+  transaction runs `EntityData.notify_committed/2` after the commit). The
+  run's final link check (`Relations.verify_import_links/2`) verifies
+  existence and target entity only, never status: a link to a trashed record
+  is a held state the write path preserves, and the exporter writes such
+  links into the file. Two records of one file are never written into one
+  row — a later record claiming a row an earlier one already writes is
+  created instead.
 - **Rich-text field values are sanitized on the write path** through
   `PhoenixKit.Utils.HtmlSanitizer.sanitize_rich_text_fields/2` (per language
   too) — never store raw user HTML in the `data` JSONB.

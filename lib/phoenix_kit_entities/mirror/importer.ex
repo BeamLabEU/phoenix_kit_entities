@@ -204,7 +204,14 @@ defmodule PhoenixKitEntities.Mirror.Importer do
 
   # After every definition of the run exists, relation fields can point at
   # their targets' uuids (a target imported after its source still had
-  # only a name when the source was written).
+  # only a name when the source was written). A unit whose definition the
+  # user left out keeps its stored definition untouched — name-based
+  # targets included, which `Relations.target_entity/1` resolves all the
+  # same — so the relink write (and its refusal) never fires for it.
+  defp load_unit_entity(%{def_action: :leave} = unit) do
+    Map.put(unit, :entity, Entities.get_entity_by_name(unit.name))
+  end
+
   defp load_unit_entity(unit) do
     entity =
       case Entities.get_entity_by_name(unit.name) do
@@ -237,11 +244,12 @@ defmodule PhoenixKitEntities.Mirror.Importer do
       Enum.map_reduce(units, MapSet.new(), fn unit, claimed ->
         named = named_by_uuid(unit.entity && unit.entity.uuid, unit.data)
 
-        {records, claimed} =
+        {records, {claimed, _taken}} =
           unit.data
           |> Enum.with_index()
-          |> Enum.map_reduce(claimed, fn {json, index}, claimed ->
-            plan_record(unit, json, index, named, claimed)
+          |> Enum.map_reduce({claimed, MapSet.new()}, fn {json, index}, {claimed, taken} ->
+            {record, claimed, taken} = plan_record(unit, json, index, named, claimed, taken)
+            {record, {claimed, taken}}
           end)
 
         {Map.put(unit, :records, records), claimed}
@@ -250,30 +258,45 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     units
   end
 
-  defp plan_record(%{entity: nil} = unit, json, _index, _named, claimed),
-    do: {%{json: json, op: {:error, {:entity_not_found, unit.name, json["slug"]}}}, claimed}
+  defp plan_record(%{entity: nil} = unit, json, _index, _named, claimed, taken),
+    do:
+      {%{json: json, op: {:error, {:entity_not_found, unit.name, json["slug"]}}}, claimed, taken}
 
-  defp plan_record(unit, json, index, named, claimed) do
-    {op, claimed} =
+  defp plan_record(unit, json, index, named, claimed, taken) do
+    {op, claimed, taken} =
       case unit.record_action.(json, index) do
-        :leave -> {:leave, claimed}
-        action -> plan_op(unit.entity, json, action, named, claimed)
+        :leave -> {:leave, claimed, taken}
+        action -> plan_op(unit.entity, json, action, named, claimed, taken)
       end
 
-    {%{json: json, op: op}, claimed}
+    {%{json: json, op: op}, claimed, taken}
   end
 
-  defp plan_op(entity, json, action, named, claimed) do
+  defp plan_op(entity, json, action, named, claimed, taken) do
     case existing_record(entity.uuid, json, named) do
       nil ->
         uuid = fresh_uuid(json["uuid"], claimed)
-        {{:create, uuid}, MapSet.put(claimed, uuid)}
+        {{:create, uuid}, MapSet.put(claimed, uuid), taken}
 
       existing when action == :skip ->
-        {{:skip, existing}, claimed}
+        {{:skip, existing}, claimed, taken}
 
       existing ->
-        {{:update, existing, action}, claimed}
+        # A row an earlier record of this file already writes is not matched
+        # again: two records of one file are never written into one row. A
+        # file can legitimately hold two records sharing a slug (nothing
+        # enforces slug uniqueness on write, and `get_by_slug/3` answers the
+        # oldest), so the later one is created instead of silently replacing
+        # the earlier one's write. The preview still shows both records
+        # against the same row — the modal keys records by slug and cannot
+        # represent a same-slug pair — but the divergence is the safe
+        # direction: the import creates rather than overwrites.
+        if MapSet.member?(taken, existing.uuid) do
+          uuid = fresh_uuid(json["uuid"], claimed)
+          {{:create, uuid}, MapSet.put(claimed, uuid), taken}
+        else
+          {{:update, existing, action}, claimed, MapSet.put(taken, existing.uuid)}
+        end
     end
   end
 
@@ -490,16 +513,17 @@ defmodule PhoenixKitEntities.Mirror.Importer do
   defp write_record(_entity, %{op: {:error, reason}} = record),
     do: Map.put(record, :result, {:error, reason})
 
-  # Every record is in; now each written link must be a live record of its
-  # target. It is by construction — this is the safety net.
+  # Every record is in; now each link a written record holds must point at a
+  # row of its target entity. It is by construction — this is the safety net.
+  # Status is not checked (see `Relations.verify_import_links/2`): a link to
+  # a trashed record is a held state the write path itself preserves, and
+  # refusing it here rolled back whole runs for legitimate mirror files.
   defp verify_links(units) do
     broken =
       for unit <- units,
           %{result: {:ok, status, written}} <- unit.records,
           status in [:created, :updated],
-          fields <- [Relations.relation_fields(unit.entity)],
-          fields != [],
-          {:error, errors} <- [Relations.check_references(fields, written.data, nil, nil)],
+          {:error, errors} <- [Relations.verify_import_links(unit.entity, written.data)],
           do: {unit.name, written.slug, Enum.map(errors, &elem(&1, 1))}
 
     if broken == [], do: units, else: repo().rollback({:aborted, {:broken_links, broken}, units})

@@ -472,6 +472,52 @@ defmodule PhoenixKitEntities.RelationsTest do
              |> Enum.map(& &1.title)
              |> Enum.sort() == ["A", "B"]
     end
+
+    test "a link to a trashed target survives the import" do
+      target = %{
+        "definition" => %{
+          "name" => "rel_trash_grade",
+          "display_name" => "Trash grade",
+          "display_name_plural" => "Trash grades",
+          "fields_definition" => []
+        },
+        "data" => [%{"title" => "A", "slug" => "a", "data" => %{}}]
+      }
+
+      source = %{
+        "definition" => %{
+          "name" => "rel_trash_size",
+          "display_name" => "Trash size",
+          "display_name_plural" => "Trash sizes",
+          "fields_definition" => [
+            FieldTypes.relation_field("grades", "Grades", "rel_trash_grade", multiple: true)
+          ]
+        },
+        "data" => [
+          %{
+            "title" => "Imported",
+            "slug" => "imported",
+            "data" => %{"grades" => [%{"slug" => "a"}]}
+          }
+        ]
+      }
+
+      assert {:ok, _} = Importer.import_from_data(target, :skip)
+      assert {:ok, _} = Importer.import_from_data(source, :skip)
+
+      target_entity = Entities.get_entity_by_name("rel_trash_grade")
+      trashed = EntityData.get_by_slug(target_entity.uuid, "a")
+      assert {:ok, _} = EntityData.trash(trashed)
+
+      # Re-import the source: the link to the now-trashed target is a held
+      # state the write path itself preserves (held links are never
+      # re-checked), and the exporter writes such links into the file — so
+      # the run must not roll back over it.
+      assert {:ok, %{data: [{:ok, :updated, written}]}} =
+               Importer.import_from_data(source, :overwrite)
+
+      assert written.data["grades"] == [trashed.uuid]
+    end
   end
 
   # Regression tests from the Codex review (dev_docs/release_reviews/0.5.0/CODEX_REVIEW.md).

@@ -50,6 +50,7 @@ defmodule PhoenixKitEntities.Components.EntityForm do
   alias PhoenixKitEntities.EntityData
   alias PhoenixKitEntities.FieldTypes
   alias PhoenixKitEntities.FormBuilder
+  alias PhoenixKitEntities.PublicFormFields
   alias PhoenixKitEntities.PublicFormLocale
   alias PhoenixKitEntities.PublicFormTurnstile
   alias PhoenixKitWeb.Components.Core.TurnstileWidget
@@ -234,12 +235,14 @@ defmodule PhoenixKitEntities.Components.EntityForm do
   defp turnstile_site_key(%{settings: settings}, true), do: PublicFormTurnstile.site_key(settings)
   defp turnstile_site_key(_entity, _form_enabled), do: nil
 
-  # Enabled, with at least one field selected, on an entity that is not
+  # Enabled, with at least one fillable field selected, on an entity that is not
   # archived, with the Entities module itself on — the same things the
-  # submit endpoint requires.
+  # submit endpoint requires. A stale `public_form_fields` list naming only
+  # no-value types leaves no input to render, so it does not open the form.
   defp form_available?(entity, settings, fields) do
     entity.status != "archived" and Map.get(settings, "public_form_enabled", false) == true and
-      fields != [] and Entities.enabled?()
+      fields != [] and Entities.enabled?() and
+      map_size(PublicFormFields.public_fields(entity)) > 0
   end
 
   defp build_empty_changeset(entity) do

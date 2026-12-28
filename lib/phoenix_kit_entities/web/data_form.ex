@@ -1197,25 +1197,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
 
   def handle_info({:entity_updated, entity_uuid}, socket) do
     if entity_uuid == socket.assigns.entity.uuid do
-      locale = socket.assigns[:current_locale]
-      entity = Entities.get_entity!(entity_uuid, lang: locale)
-
-      # If entity was archived or unpublished, redirect to entities list
-      if Hooks.left_published?(socket.assigns.entity, entity) do
-        {:noreply,
-         socket
-         |> put_flash(:warning, Hooks.unavailable_entity_message(entity))
-         |> redirect(
-           to: Routes.path("/admin/entities", locale: socket.assigns.current_locale_base)
-         )}
-      else
-        socket =
-          socket
-          |> refresh_entity_assignment(entity)
-          |> put_flash(:info, gettext("Entity schema updated. Form revalidated."))
-
-        {:noreply, socket}
-      end
+      handle_own_entity_updated(socket, entity_uuid)
     else
       {:noreply, socket}
     end
@@ -1273,6 +1255,43 @@ defmodule PhoenixKitEntities.Web.DataForm do
     end)
 
     {:noreply, socket}
+  end
+
+  # The form's own entity was updated: re-read it — nil when it was deleted
+  # between the broadcast and this handling (messages from different senders
+  # are not ordered), which gets the same answer as the {:entity_deleted}
+  # clause, not a bang-read that kills the socket — then redirect when it
+  # left published.
+  defp handle_own_entity_updated(socket, entity_uuid) do
+    locale = socket.assigns[:current_locale]
+
+    case Entities.get_entity(entity_uuid, lang: locale) do
+      nil ->
+        {:noreply,
+         socket
+         |> put_flash(:error, gettext("Entity was deleted in another session."))
+         |> push_navigate(
+           to: Routes.path("/admin/entities", locale: socket.assigns.current_locale_base)
+         )}
+
+      entity ->
+        # If entity was archived or unpublished, redirect to entities list
+        if Hooks.left_published?(socket.assigns.entity, entity) do
+          {:noreply,
+           socket
+           |> put_flash(:warning, Hooks.unavailable_entity_message(entity))
+           |> redirect(
+             to: Routes.path("/admin/entities", locale: socket.assigns.current_locale_base)
+           )}
+        else
+          socket =
+            socket
+            |> refresh_entity_assignment(entity)
+            |> put_flash(:info, gettext("Entity schema updated. Form revalidated."))
+
+          {:noreply, socket}
+        end
+    end
   end
 
   # The language key submitted values get merged under.
