@@ -1099,39 +1099,44 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
                                 </span>
                             <% end %>
                           </div>
-                          <label class="select select-sm">
-                            <select
-                              phx-change="set_definition_action"
-                              phx-value-entity={entity.name}
-                              name="action"
-                            >
-                              <option
-                                value="skip"
-                                selected={
-                                  get_definition_action(@import_selections, entity.name) == :skip
-                                }
-                              >
-                                {gettext("Skip")}
-                              </option>
-                              <option
-                                value="overwrite"
-                                selected={
-                                  get_definition_action(@import_selections, entity.name) ==
-                                    :overwrite
-                                }
-                              >
-                                {gettext("Import/Overwrite")}
-                              </option>
-                              <option
-                                value="merge"
-                                selected={
-                                  get_definition_action(@import_selections, entity.name) == :merge
-                                }
-                              >
-                                {gettext("Merge")}
-                              </option>
-                            </select>
-                          </label>
+                          <%!-- The event and what it is for are on the form:
+                                the client takes phx-value-* from there. --%>
+                          <form
+                            id={"import-definition-#{entity.name}"}
+                            phx-change="set_definition_action"
+                            phx-value-entity={entity.name}
+                            class="contents"
+                          >
+                            <label class="select select-sm">
+                              <select name="action">
+                                <option
+                                  value="skip"
+                                  selected={
+                                    get_definition_action(@import_selections, entity.name) == :skip
+                                  }
+                                >
+                                  {gettext("Skip")}
+                                </option>
+                                <option
+                                  value="overwrite"
+                                  selected={
+                                    get_definition_action(@import_selections, entity.name) ==
+                                      :overwrite
+                                  }
+                                >
+                                  {gettext("Import/Overwrite")}
+                                </option>
+                                <option
+                                  value="merge"
+                                  selected={
+                                    get_definition_action(@import_selections, entity.name) == :merge
+                                  }
+                                >
+                                  {gettext("Merge")}
+                                </option>
+                              </select>
+                            </label>
+                          </form>
                         </div>
                       </div>
 
@@ -1172,7 +1177,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
                               </tr>
                             </thead>
                             <tbody>
-                              <%= for record <- entity.data do %>
+                              <%= for {record, index} <- Enum.with_index(entity.data) do %>
                                 <tr>
                                   <td>
                                     <%= case record.action do %>
@@ -1213,51 +1218,54 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
                                   </td>
                                   <td class="truncate max-w-32">{record[:title] || "-"}</td>
                                   <td class="text-right">
-                                    <label class="select select-xs">
-                                      <select
-                                        phx-change="set_record_action"
-                                        phx-value-entity={entity.name}
-                                        phx-value-slug={record.slug}
-                                        name="action"
-                                      >
-                                        <option
-                                          value="skip"
-                                          selected={
-                                            get_record_action(
-                                              @import_selections,
-                                              entity.name,
-                                              record.slug
-                                            ) == :skip
-                                          }
-                                        >
-                                          {gettext("Skip")}
-                                        </option>
-                                        <option
-                                          value="overwrite"
-                                          selected={
-                                            get_record_action(
-                                              @import_selections,
-                                              entity.name,
-                                              record.slug
-                                            ) == :overwrite
-                                          }
-                                        >
-                                          {gettext("Import")}
-                                        </option>
-                                        <option
-                                          value="merge"
-                                          selected={
-                                            get_record_action(
-                                              @import_selections,
-                                              entity.name,
-                                              record.slug
-                                            ) == :merge
-                                          }
-                                        >
-                                          {gettext("Merge")}
-                                        </option>
-                                      </select>
-                                    </label>
+                                    <form
+                                      id={"import-record-#{entity.name}-#{index}"}
+                                      phx-change="set_record_action"
+                                      phx-value-entity={entity.name}
+                                      phx-value-slug={record.slug}
+                                      class="contents"
+                                    >
+                                      <label class="select select-xs">
+                                        <select name="action">
+                                          <option
+                                            value="skip"
+                                            selected={
+                                              get_record_action(
+                                                @import_selections,
+                                                entity.name,
+                                                record.slug
+                                              ) == :skip
+                                            }
+                                          >
+                                            {gettext("Skip")}
+                                          </option>
+                                          <option
+                                            value="overwrite"
+                                            selected={
+                                              get_record_action(
+                                                @import_selections,
+                                                entity.name,
+                                                record.slug
+                                              ) == :overwrite
+                                            }
+                                          >
+                                            {gettext("Import")}
+                                          </option>
+                                          <option
+                                            value="merge"
+                                            selected={
+                                              get_record_action(
+                                                @import_selections,
+                                                entity.name,
+                                                record.slug
+                                              ) == :merge
+                                            }
+                                          >
+                                            {gettext("Merge")}
+                                          </option>
+                                        </select>
+                                      </label>
+                                    </form>
                                   </td>
                                 </tr>
                               <% end %>
