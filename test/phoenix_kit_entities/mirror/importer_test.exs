@@ -332,6 +332,95 @@ defmodule PhoenixKitEntities.Mirror.ImporterTest do
     end
   end
 
+  defp record_json(uuid, slug, title) do
+    %{
+      "uuid" => uuid,
+      "title" => title,
+      "slug" => slug,
+      "status" => "published",
+      "data" => %{},
+      "metadata" => %{}
+    }
+  end
+
+  describe "uuid matching against local records that moved" do
+    # The file: the record locally known as "b" was renamed to "a", and a new
+    # record took over the slug "b".
+    setup do
+      name = "imp_moved_#{System.unique_integer([:positive])}"
+      renamed = UUIDv7.generate()
+      new = UUIDv7.generate()
+
+      local = build_payload(name, "b", data: [record_json(renamed, "b", "Local")])
+      assert {:ok, _} = Importer.import_from_data(local, :skip)
+
+      file =
+        build_payload(name, "b",
+          data: [record_json(renamed, "a", "Renamed"), record_json(new, "b", "New")]
+        )
+
+      {:ok, name: name, renamed: renamed, new: new, payload: file}
+    end
+
+    for strategy <- [:overwrite, :merge] do
+      test "#{strategy}: a slug reused by another record does not overwrite the renamed one",
+           ctx do
+        assert {:ok, result} = Importer.import_from_data(ctx.payload, unquote(strategy))
+        assert [{:ok, :updated, _}, {:ok, :created, _}] = result.data
+
+        assert %EntityData{title: "Renamed", slug: "a"} = Repo.get(EntityData, ctx.renamed)
+        assert %EntityData{title: "New", slug: "b"} = Repo.get(EntityData, ctx.new)
+      end
+    end
+
+    test "the preview matches records the way the import does", ctx do
+      assert {:ok, _} = Storage.write_entity(ctx.name, ctx.payload)
+
+      assert %{data: [renamed, new]} =
+               Enum.find(Importer.preview_import().entities, &(&1.name == ctx.name))
+
+      # Shown as NEW, the modal pre-selects it and overwrites the local row.
+      assert %{action: :conflict, slug: "a", existing_uuid: uuid} = renamed
+      assert uuid == ctx.renamed
+      assert %{action: :create, slug: "b"} = new
+    end
+  end
+
+  describe "a slug-less file record that exists locally" do
+    setup do
+      name = "imp_slugless_#{System.unique_integer([:positive])}"
+      uuid = UUIDv7.generate()
+      file = slugless_payload(name, uuid)
+      assert {:ok, _} = Importer.import_from_data(file, :skip)
+      assert %EntityData{slug: "slugless"} = Repo.get(EntityData, uuid)
+
+      {:ok, name: name, uuid: uuid, payload: file}
+    end
+
+    test "an overwrite keeps the local slug", ctx do
+      assert {:ok, result} = Importer.import_from_data(ctx.payload, :overwrite)
+      assert [{:ok, :updated, _}] = result.data
+      assert %EntityData{slug: "slugless"} = Repo.get(EntityData, ctx.uuid)
+    end
+
+    test "previews as identical, and as changed once it differs", ctx do
+      preview = fn file ->
+        assert {:ok, _} = Storage.write_entity(ctx.name, file)
+
+        assert %{data: [r]} =
+                 Enum.find(Importer.preview_import().entities, &(&1.name == ctx.name))
+
+        r
+      end
+
+      # Keyed as `import_selected/1` keys a record without a slug.
+      assert %{action: :identical, slug: "new-0"} = preview.(ctx.payload)
+
+      moved = slugless_payload(ctx.name, ctx.uuid, %{"position" => 42})
+      assert %{action: :conflict} = preview.(moved)
+    end
+  end
+
   describe "import_entity/2 via Storage round-trip" do
     test "successfully reads and imports a written file" do
       name = "imp_via_storage_#{System.unique_integer([:positive])}"

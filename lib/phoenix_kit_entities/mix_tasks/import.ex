@@ -46,7 +46,8 @@ defmodule Mix.Tasks.PhoenixKitEntities.Import do
   ## Conflict Detection
 
   - Entity definitions: matched by `name` field
-  - Entity data records: matched by `entity_name` + `slug`
+  - Entity data records: matched by their exported `uuid` within the entity,
+    else by `entity_name` + `slug`
 
   ## Examples
 

@@ -59,6 +59,8 @@ defmodule PhoenixKitEntities.Mirror.Importer do
   every result says so.
   """
 
+  import Ecto.Query, only: [from: 2]
+
   alias PhoenixKit.Users.Auth
   alias PhoenixKit.Utils.Slug
   alias PhoenixKitEntities, as: Entities
@@ -230,11 +232,13 @@ defmodule PhoenixKitEntities.Mirror.Importer do
   defp plan_records(units) do
     {units, _claimed} =
       Enum.map_reduce(units, MapSet.new(), fn unit, claimed ->
+        named = named_by_uuid(unit.entity && unit.entity.uuid, unit.data)
+
         {records, claimed} =
           unit.data
           |> Enum.with_index()
           |> Enum.map_reduce(claimed, fn {json, index}, claimed ->
-            plan_record(unit, json, index, claimed)
+            plan_record(unit, json, index, named, claimed)
           end)
 
         {Map.put(unit, :records, records), claimed}
@@ -243,21 +247,21 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     units
   end
 
-  defp plan_record(%{entity: nil} = unit, json, _index, claimed),
+  defp plan_record(%{entity: nil} = unit, json, _index, _named, claimed),
     do: {%{json: json, op: {:error, {:entity_not_found, unit.name, json["slug"]}}}, claimed}
 
-  defp plan_record(unit, json, index, claimed) do
+  defp plan_record(unit, json, index, named, claimed) do
     {op, claimed} =
       case unit.record_action.(json, index) do
         :leave -> {:leave, claimed}
-        action -> plan_op(unit.entity, json, action, claimed)
+        action -> plan_op(unit.entity, json, action, named, claimed)
       end
 
     {%{json: json, op: op}, claimed}
   end
 
-  defp plan_op(entity, json, action, claimed) do
-    case existing_record(entity.uuid, json) do
+  defp plan_op(entity, json, action, named, claimed) do
+    case existing_record(entity.uuid, json, named) do
       nil ->
         uuid = fresh_uuid(json["uuid"], claimed)
         {{:create, uuid}, MapSet.put(claimed, uuid)}
@@ -270,23 +274,32 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     end
   end
 
+  # The local records of the entity that the file's records name by uuid.
+  defp named_by_uuid(nil, _data), do: %{}
+
+  defp named_by_uuid(entity_uuid, data) do
+    uuids = data |> Enum.map(&exported_uuid(&1["uuid"])) |> Enum.reject(&is_nil/1)
+
+    from(d in EntityData, where: d.entity_uuid == ^entity_uuid and d.uuid in ^uuids)
+    |> repo().all()
+    |> Map.new(&{&1.uuid, &1})
+  end
+
   # The record an exported one stands for: the same uuid in this entity,
   # else the same slug. A record exported without a slug is found again by
   # its uuid, so re-importing a file does not add a copy each run.
-  defp existing_record(entity_uuid, json) do
-    by_uuid =
-      case exported_uuid(json["uuid"]) do
-        nil ->
-          nil
-
-        uuid ->
-          case repo().get(EntityData, uuid) do
-            %EntityData{entity_uuid: ^entity_uuid} = record -> record
-            _ -> nil
-          end
-      end
-
-    by_uuid || by_slug(entity_uuid, json["slug"])
+  #
+  # A local record that the file names by uuid is that record and no other:
+  # after a rename, another record of the file can carry its old slug, and
+  # matching that one by slug would write both into the same row.
+  #
+  # The import and the preview both match through here, so the modal never
+  # offers as new a record the import would overwrite.
+  defp existing_record(entity_uuid, json, named) do
+    with nil <- named[exported_uuid(json["uuid"])],
+         %EntityData{} = record <- by_slug(entity_uuid, json["slug"]) do
+      if Map.has_key?(named, record.uuid), do: nil, else: record
+    end
   end
 
   defp by_slug(_entity_uuid, slug) when slug in [nil, ""], do: nil
@@ -669,6 +682,11 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     |> put_exported_position(record_data)
   end
 
+  # A record exported without a slug got one when it was created here; an
+  # overwrite keeps it, since its public URL is built from it.
+  defp file_slug(%{"slug" => slug}) when is_binary(slug) and slug != "", do: slug
+  defp file_slug(_record_data), do: nil
+
   # Manual order travels as `position`; a file without one (older exports)
   # leaves the record's position to the usual default.
   defp put_exported_position(attrs, %{"position" => position}) when is_integer(position),
@@ -679,7 +697,7 @@ defmodule PhoenixKitEntities.Mirror.Importer do
   defp update_attrs(existing, record_data, :overwrite) do
     %{
       title: record_data["title"],
-      slug: record_data["slug"],
+      slug: file_slug(record_data) || existing.slug,
       status: record_data["status"] || existing.status,
       data: record_data["data"] || %{},
       metadata: record_data["metadata"] || %{}
@@ -942,7 +960,7 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     entity_uuid_for_slugs = if existing_entity, do: existing_entity.uuid, else: nil
 
     data_previews =
-      preview_data_records(entity_name, existing_entity, entity_uuid_for_slugs, data)
+      preview_data_records(entity_name, entity_uuid_for_slugs, data)
 
     %{definition: definition_preview, data: data_previews}
   end
@@ -959,7 +977,9 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     end
   end
 
-  defp preview_data_records(entity_name, existing_entity, entity_uuid_for_slugs, data) do
+  defp preview_data_records(entity_name, entity_uuid_for_slugs, data) do
+    named = named_by_uuid(entity_uuid_for_slugs, data)
+
     {data_previews, _slug_counts} =
       data
       |> Enum.with_index()
@@ -967,10 +987,10 @@ defmodule PhoenixKitEntities.Mirror.Importer do
         preview =
           preview_single_record(
             entity_name,
-            existing_entity,
             entity_uuid_for_slugs,
             record,
             index,
+            named,
             slug_counts
           )
 
@@ -987,34 +1007,25 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     data_previews
   end
 
-  defp preview_single_record(
-         entity_name,
-         _existing_entity,
-         entity_uuid_for_slugs,
-         record,
-         index,
-         slug_counts
-       ) do
-    slug = record["slug"]
-    title = record["title"]
+  defp preview_single_record(entity_name, entity_uuid, record, index, named, slug_counts) do
+    slug = file_slug(record)
+    existing = entity_uuid && existing_record(entity_uuid, record, named)
 
-    if is_nil(slug) or slug == "" do
-      preview_new_record_without_slug(
-        entity_name,
-        entity_uuid_for_slugs,
-        title,
-        index,
-        slug_counts
-      )
-    else
-      preview_record_with_slug(
-        entity_name,
-        entity_uuid_for_slugs,
-        record,
-        slug,
-        title,
-        slug_counts
-      )
+    cond do
+      existing ->
+        preview_existing_record(entity_name, existing, record, index, slug_counts)
+
+      is_nil(slug) ->
+        preview_new_record_without_slug(
+          entity_name,
+          entity_uuid,
+          record["title"],
+          index,
+          slug_counts
+        )
+
+      true ->
+        %{entity_name: entity_name, slug: slug, title: record["title"], action: :create}
     end
   end
 
@@ -1043,28 +1054,26 @@ defmodule PhoenixKitEntities.Mirror.Importer do
     }
   end
 
-  defp preview_record_with_slug(entity_name, nil, _record, slug, title, _slug_counts) do
-    # Entity will be created, so all data records will be new
-    %{entity_name: entity_name, slug: slug, title: title, action: :create}
-  end
+  # `slug` is the key `import_selected/1` looks the record's action up by
+  # (`record_selection/3`): the file's slug, or its index when it has none.
+  defp preview_existing_record(entity_name, existing, record, index, slug_counts) do
+    preview = %{
+      entity_name: entity_name,
+      title: record["title"],
+      action: if(data_records_match?(existing, record), do: :identical, else: :conflict),
+      existing_uuid: existing.uuid
+    }
 
-  defp preview_record_with_slug(entity_name, entity_uuid, record, slug, title, slug_counts) do
-    case EntityData.get_by_slug(entity_uuid, slug) do
+    case file_slug(record) do
       nil ->
-        %{entity_name: entity_name, slug: slug, title: title, action: :create}
+        Map.merge(preview, %{slug: "new-#{index}", display_slug: existing.slug || "(no slug)"})
 
-      existing ->
-        new_slug_if_imported = find_next_available_slug_preview(slug, entity_uuid, slug_counts)
-        action = if data_records_match?(existing, record), do: :identical, else: :conflict
+      slug when slug == existing.slug ->
+        generated = find_next_available_slug_preview(slug, existing.entity_uuid, slug_counts)
+        Map.merge(preview, %{slug: slug, generated_slug: generated})
 
-        %{
-          entity_name: entity_name,
-          slug: slug,
-          title: title,
-          action: action,
-          existing_uuid: existing.uuid,
-          generated_slug: new_slug_if_imported
-        }
+      slug ->
+        Map.put(preview, :slug, slug)
     end
   end
 
@@ -1168,7 +1177,9 @@ defmodule PhoenixKitEntities.Mirror.Importer do
   # Check if existing data record matches imported record
   defp data_records_match?(existing, imported) do
     existing.title == imported["title"] and
-      existing.slug == imported["slug"] and
+      existing.slug == (file_slug(imported) || existing.slug) and
+      existing.position ==
+        Map.get(put_exported_position(%{}, imported), :position, existing.position) and
       to_string(existing.status) == (imported["status"] || "published") and
       normalize_map(exported_data(existing)) == normalize_map(imported["data"]) and
       normalize_map(existing.metadata) == normalize_map(imported["metadata"])

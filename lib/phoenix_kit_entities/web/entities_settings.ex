@@ -1191,7 +1191,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
                                         → {record[:generated_slug]}
                                       </span>
                                     <% else %>
-                                      {record.slug}
+                                      {record[:display_slug] || record.slug}
                                       <%= if record[:generated_slug] do %>
                                         <span class="text-warning text-xs block">
                                           → {record[:generated_slug]}

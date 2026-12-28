@@ -366,7 +366,10 @@ Repo-local aliases:
   a test passing is no proof. A definition update goes through
   `Entities.update_entity/3`, whose own transaction rolls back on a refusal,
   so a failed one ends the run explicitly (`{:definition_failed, name,
-  reason}`): nothing is written, and that unit reports why. The internal `EntityData` options
+  reason}`): nothing is written, and that unit reports why. The import and its
+  preview match records through the one `existing_record/3` (uuid, then slug):
+  the modal pre-selects what it shows as new, so a preview with its own rule
+  overwrites local records. The internal `EntityData` options
   (`relation_check: :defer`, `uuid:`) exist for the importer only;
   `defer_notify: true` is public (a caller writing inside its own
   transaction runs `EntityData.notify_committed/2` after the commit).

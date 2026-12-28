@@ -2990,7 +2990,9 @@ defmodule PhoenixKitEntities.EntityData do
   @doc false
   # The record's secondary-language slug for `locale`, or nil. Exact key
   # first (`"es-ES"`), then any key with the same base code, so a base `"es"`
-  # (what the sitemap passes) finds a slug stored under `"es-ES"`. Shared with
+  # (what the sitemap passes) finds a slug stored under `"es-ES"`. Not for the
+  # primary language's base: its slug is the record's own `slug`, and a sibling
+  # dialect's (`"en-GB"` beside a primary `"en-US"`) is another URL. Shared with
   # `PhoenixKitEntities.SitemapSource`, so the sitemap and `public_path/3`
   # build the same URL.
   @spec translated_slug(map(), String.t()) :: String.t() | nil
@@ -2998,11 +3000,7 @@ defmodule PhoenixKitEntities.EntityData do
     case slug_in(Map.get(data, locale)) do
       nil ->
         base = DialectMapper.extract_base(locale)
-
-        Enum.find_value(data, fn {key, value} ->
-          is_binary(key) and key != locale and DialectMapper.extract_base(key) == base and
-            slug_in(value)
-        end)
+        if primary_base(data) != base, do: slug_for_base(data, base)
 
       slug ->
         slug
@@ -3010,6 +3008,17 @@ defmodule PhoenixKitEntities.EntityData do
   end
 
   def translated_slug(_record, _locale), do: nil
+
+  defp slug_for_base(data, base) do
+    Enum.find_value(data, fn {key, value} ->
+      is_binary(key) and DialectMapper.extract_base(key) == base and slug_in(value)
+    end)
+  end
+
+  defp primary_base(%{"_primary_language" => primary}) when is_binary(primary),
+    do: DialectMapper.extract_base(primary)
+
+  defp primary_base(_data), do: nil
 
   defp slug_in(%{"_slug" => slug}) when is_binary(slug) and slug != "", do: slug
   defp slug_in(_value), do: nil

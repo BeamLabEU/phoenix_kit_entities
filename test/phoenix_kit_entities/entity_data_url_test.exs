@@ -123,6 +123,26 @@ defmodule PhoenixKitEntities.EntityDataUrlTest do
                "/p/mi-articulo"
     end
 
+    test "the primary language never takes a sibling dialect's override" do
+      entity = %{name: "product", settings: %{"sitemap_url_pattern" => "/p/:slug"}}
+
+      record = %{
+        uuid: "uuid-1",
+        slug: "color-chart",
+        data: %{
+          "_primary_language" => "en-US",
+          "en-US" => %{"title" => "Color chart"},
+          "en-GB" => %{"_slug" => "colour-chart"}
+        }
+      }
+
+      path = &EntityData.public_path(entity, record, locale: &1, routes_cache: empty_cache())
+
+      assert path.("en-US") == "/p/color-chart"
+      assert path.("en") == "/p/color-chart"
+      assert path.("en-GB") == "/p/colour-chart"
+    end
+
     test "falls back to primary slug when locale has no _slug override" do
       entity = %{name: "product", settings: %{"sitemap_url_pattern" => "/p/:slug"}}
 
