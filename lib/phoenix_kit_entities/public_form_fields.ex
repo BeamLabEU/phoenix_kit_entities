@@ -44,9 +44,13 @@ defmodule PhoenixKitEntities.PublicFormFields do
   def missing_required(public_fields, data) do
     for {key, field} <- public_fields,
         required?(field),
-        Map.get(data, key) in [nil, "", []],
+        blank?(Map.get(data, key)),
         do: field
   end
+
+  # `[""]` is what a checkbox group nobody ticked posts (its hidden input).
+  defp blank?(values) when is_list(values), do: Enum.all?(values, &(&1 in [nil, ""]))
+  defp blank?(value), do: value in [nil, ""]
 
   # Mirrors `EntityData`'s changeset: any truthy "required", headings exempt.
   defp required?(%{"type" => "heading"}), do: false

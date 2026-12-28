@@ -1,3 +1,76 @@
+## 0.11.0 - 2026-12-28
+
+### Upgrade notes
+
+- **Core pin raised to `>= 3.14.1 and < 4.0.0`.** Upgrade core first and run
+  `mix phoenix_kit.update`.
+- **Entities that have, or once had, a public form leave the sitemap** on its
+  next build unless a choice is saved: their records are visitor submissions
+  stored as `published`. To list them again, untick "Keep this entity's records
+  out of the sitemap" in the entity form (`settings["sitemap_exclude"] = false`).
+  No record changes, and record URLs still open. (PR #61)
+- **Public forms are off while the Entities module is disabled**: the form is not
+  rendered and a submission is refused. (PR #61)
+- **`EntityData.bulk_update_status/3` no longer accepts `"trashed"`** (it raises
+  `FunctionClauseError`) and skips trashed rows. Use `bulk_trash/2` and
+  `bulk_restore_from_trash/2`. (PR #61)
+- **A full export follows each entity's own `mirror_data` setting**, no longer the
+  global `entities_mirror_data_enabled` one. `mix phoenix_kit_entities.export
+  --with-data` still exports every record. (PR #61)
+
+### Added
+
+- The entity form has a "Keep this entity's records out of the sitemap" checkbox,
+  ticked when a public form is first enabled, and
+  `PhoenixKitEntities.sitemap_excluded?/1` answers the rule. (PR #61)
+- The entity form warns about required fields the public form does not offer.
+  Visitors are told when a required field is blank, or that the form cannot be
+  submitted, instead of one generic error. (PR #61)
+- Mirror files carry each record's `uuid` and `position`. An import matches a
+  record by uuid, then slug, so records without a slug no longer duplicate and
+  manual order is kept. A record's parent is still not exported. (PR #61)
+
+### Changed
+
+- JSON goes through Elixir's built-in `JSON`; both schemas derive `JSON.Encoder`,
+  and `Jason.Encoder` when Jason is present. (PR #61)
+- Records can be dragged into order only on the unfiltered list; a drag on a
+  filtered one scrambled the real order. (PR #61)
+- The record list reloads only for changes to the entity it shows, and the project
+  Data tab loads only the rows it shows. (PR #61)
+- The field index help says what an index speeds up: filters and ascending sorts
+  in `FieldQuery`. (PR #61)
+
+### Fixed
+
+- Public form: names in Cyrillic or with punctuation produced an invalid slug and
+  failed the submission; a null byte was a server error. (PR #61)
+- Public form: a name, title, subject or email value longer than 255 characters,
+  or made only of spaces, failed the submission. The record title is now cut or
+  taken from the next field, and the value itself is stored whole.
+- Public form: a required checkbox group left unticked gets the "fill in all
+  required fields" message.
+- `file`, `image` and `video` fields are no longer offered for the public form,
+  which has no input for them. (PR #61)
+- Mirror: bulk status changes, trash, restore and delete update the file; renaming
+  an entity removes the file under its old name; files are replaced by rename, so
+  a reader never sees half of one. (PR #61)
+- Import: a refused definition update no longer crashes the run. Nothing is
+  written, and the settings page names the entity and the reason.
+- Import: the preview matches records the way the import does, two records of one
+  file are never written into one row, and an overwrite keeps the local slug when
+  the file has none.
+- `get_by_slug/3` returns the oldest record instead of raising when two share a
+  slug. (PR #61)
+- The sitemap uses translated slugs, as `public_path/3` does, and the primary
+  language never takes a sibling dialect's slug. (PR #61)
+- Entities whose name ends in "s" ("news", "class") match their own routes, and a
+  route spelled like the entity wins over a plural one declared earlier.
+- `FieldQuery` accepts a 16-character entity name, which it read as a uuid.
+  (PR #61)
+- Opening the new-record page of an entity that no longer exists returns to the
+  entity list instead of crashing. (PR #61)
+
 ## 0.10.0 - 2026-12-20
 
 ### Changed

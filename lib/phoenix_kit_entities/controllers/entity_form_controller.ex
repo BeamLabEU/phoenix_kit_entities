@@ -618,12 +618,25 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
     # Try to use a meaningful field value as title, or use entity display name
     title_candidates = ["name", "title", "subject", "email"]
 
-    Enum.find_value(title_candidates, fn field ->
+    Enum.find_value(title_candidates, entity.display_name, fn field ->
       case Map.get(data, field) do
-        value when is_binary(value) and value != "" -> value
+        value when is_binary(value) -> title_text(value)
         _ -> nil
       end
-    end) || entity.display_name
+    end)
+  end
+
+  # The title is a label derived from the value, which `data` keeps whole: a
+  # long subject is cut to the column's 255 codepoints and a blank one is
+  # passed over, where either failed the submission with an error the visitor
+  # could not act on.
+  @title_max 255
+
+  defp title_text(value) do
+    case String.trim(value) do
+      "" -> nil
+      text -> text |> String.codepoints() |> Enum.take(@title_max) |> Enum.join()
+    end
   end
 
   # The slug must pass `EntityData`'s format check (`a-z0-9` words joined by

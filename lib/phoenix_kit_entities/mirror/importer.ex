@@ -181,10 +181,13 @@ defmodule PhoenixKitEntities.Mirror.Importer do
   end
 
   defp definition_failed_unit(%{name: name} = unit, name, reason),
-    do: %{rolled_back_unit(unit, {:definition_failed, name}) | definition: {:error, reason}}
+    do: %{
+      rolled_back_unit(unit, {:definition_failed, name, reason})
+      | definition: {:error, reason}
+    }
 
-  defp definition_failed_unit(unit, name, _reason),
-    do: rolled_back_unit(unit, {:definition_failed, name})
+  defp definition_failed_unit(unit, name, reason),
+    do: rolled_back_unit(unit, {:definition_failed, name, reason})
 
   defp rolled_back_unit(unit, reason) do
     %{

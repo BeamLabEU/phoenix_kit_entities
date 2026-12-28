@@ -71,6 +71,7 @@ defmodule PhoenixKitEntities.Errors do
           | {:user_entity_limit_reached, non_neg_integer()}
           | {:rolled_back, term()}
           | {:write_failed, term()}
+          | {:definition_failed, String.t(), term()}
           | {:refused, term()}
           | {:validation_failed, Ecto.Changeset.t()}
           | {:broken_links, list()}
@@ -135,6 +136,13 @@ defmodule PhoenixKitEntities.Errors do
   # run; the reason inside it names why.
   def message({:rolled_back, reason}) do
     gettext("Nothing was imported: %{reason}", reason: message(reason))
+  end
+
+  def message({:definition_failed, name, reason}) when is_binary(name) do
+    gettext("the definition of '%{name}' was refused: %{reason}",
+      name: name,
+      reason: message(reason)
+    )
   end
 
   def message({:write_failed, reason}), do: message(reason)

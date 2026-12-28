@@ -580,15 +580,34 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
       assert records(entity) == []
     end
 
-    test "a title of 255 characters but more codepoints is refused, not a 500", %{
+    test "a title value past 255 codepoints is cut in the title and kept whole in the data", %{
       admin: admin
     } do
       name_field = %{"type" => "text", "key" => "name", "label" => "Name"}
       entity = create_entity(admin, "pf_codepoints", [name_field])
 
       # 200 graphemes, 400 codepoints: past the title's varchar(255).
-      assert entity |> post_data(%{"name" => String.duplicate("e\u0301", 200)}) |> error()
-      assert records(entity) == []
+      long = String.duplicate("e\u0301", 200)
+
+      assert entity |> post_data(%{"name" => long}) |> info()
+      assert [%{title: title, data: %{"name" => ^long}}] = records(entity)
+      assert title |> String.codepoints() |> length() == 255
+      assert String.starts_with?(long, title)
+    end
+
+    test "a blank value is passed over for the title", %{admin: admin} do
+      name = %{"type" => "text", "key" => "name", "label" => "Name"}
+      subject = %{"type" => "text", "key" => "subject", "label" => "Subject"}
+      entity = create_entity(admin, "pf_blank_title", [name, subject])
+
+      assert entity |> post_data(%{"name" => "   ", "subject" => "Hello"}) |> info()
+      assert [%{title: "Hello"}] = records(entity)
+    end
+
+    test "a NUL byte in the entity name is an unknown entity, not a 500" do
+      conn = post(%{"entity_slug" => "contact" <> <<0>>, "phoenix_kit_entity_data" => %{}})
+
+      assert error(conn) == "Entity not found"
     end
 
     test "a checkbox list longer than the cap is refused", %{admin: admin} do
@@ -627,6 +646,19 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
       entity = create_entity(admin, "pf_req_file", [shown, file])
 
       assert post_data(entity, %{"name" => "Ann"}) |> error() =~ "cannot be submitted"
+    end
+
+    test "a required checkbox group nobody ticked asks the visitor to fill it in", %{
+      admin: admin
+    } do
+      entity =
+        create_entity(admin, "pf_req_checkbox", [Map.put(field("checkbox"), "required", true)])
+
+      for untouched <- [%{}, %{"f_checkbox" => [""]}] do
+        assert post_data(entity, untouched) |> error() == "Please fill in all required fields."
+      end
+
+      assert records(entity) == []
     end
 
     test "a blank required field on the form asks the visitor to fill it in", %{admin: admin} do

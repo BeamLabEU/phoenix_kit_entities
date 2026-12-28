@@ -67,15 +67,8 @@ defmodule PhoenixKitEntities.UrlResolver do
     # Check for catchall route first
     catchall_route = find_catchall_content_route(content_routes)
 
-    content_routes
-    |> Enum.reduce(%{catchall: catchall_route}, fn route, acc ->
-      path_lower = String.downcase(route.path)
-
-      # Extract entity name from path like /products/:slug or /product/:id
-      path_lower
-      |> extract_entity_from_path()
-      |> Enum.reduce(acc, &Map.put_new(&2, &1, route.path))
-    end)
+    # Extract entity names from paths like /products/:slug or /product/:id
+    put_route_paths(%{catchall: catchall_route}, content_routes, &content_segment/1)
   end
 
   # Build map of entity_name -> index_path from routes
@@ -85,14 +78,25 @@ defmodule PhoenixKitEntities.UrlResolver do
     # Check for catchall index route first
     catchall_route = find_catchall_index_route(index_routes)
 
-    index_routes
-    |> Enum.reduce(%{catchall: catchall_route}, fn route, acc ->
-      path_lower = String.downcase(route.path)
+    # Extract entity names from paths like /products or /product
+    put_route_paths(%{catchall: catchall_route}, index_routes, &index_segment/1)
+  end
 
-      # Extract entity name from path like /products or /product
-      path_lower
-      |> extract_entity_from_index_path()
-      |> Enum.reduce(acc, &Map.put_new(&2, &1, route.path))
+  # `name => path` for the entity names each route can belong to. A route
+  # spelled exactly like the name wins over one that only matches by its
+  # singular, whatever order the router declares them in: /news/:slug before
+  # /new/:slug must not take the URL of an entity named "new". Within each
+  # group the first declared route wins.
+  defp put_route_paths(acc, routes, segment_fun) do
+    segments =
+      for route <- routes, segment = segment_fun.(String.downcase(route.path)) do
+        {segment, route.path}
+      end
+
+    singulars = for {segment, path} <- segments, name <- singulars(segment), do: {name, path}
+
+    Enum.reduce(segments ++ singulars, acc, fn {name, path}, acc ->
+      Map.put_new(acc, name, path)
     end)
   end
 
@@ -115,32 +119,30 @@ defmodule PhoenixKitEntities.UrlResolver do
     end)
   end
 
-  # The entity names a content path like /products/:slug can belong to.
-  defp extract_entity_from_path(path) do
+  # The segment naming the entity in a content path like /products/:slug.
+  defp content_segment(path) do
     case Regex.run(~r{^/([a-z_]+)/:[a-z_]+$}, path) do
-      [_, segment] -> name_candidates(segment)
-      _ -> []
+      [_, segment] -> segment
+      _ -> nil
     end
   end
 
-  # The entity names an index path like /products can belong to.
-  defp extract_entity_from_index_path(path) do
+  # The segment naming the entity in an index path like /products.
+  defp index_segment(path) do
     case Regex.run(~r{^/([a-z_]+)$}, path) do
-      [_, segment] -> name_candidates(segment)
-      _ -> []
+      [_, segment] -> segment
+      _ -> nil
     end
   end
 
-  # The segment itself and its singular forms, one suffix at most: "products"
-  # -> product, "addresses" -> addresse/address, while "news" and "class" keep
-  # their own name too. Trimming every trailing "s" made "news" "new" and
-  # "class" "cla", so those entities never matched their own routes.
-  defp name_candidates(segment) do
-    singulars =
-      [String.replace_suffix(segment, "es", ""), String.replace_suffix(segment, "s", "")]
-      |> Enum.reject(&(&1 == "" or &1 == segment))
-
-    Enum.uniq([segment | singulars])
+  # The singular forms of a segment, one suffix at most: "products" ->
+  # product, "addresses" -> address/addresse. Trimming every trailing "s" made
+  # "news" "new" and "class" "cla", so those entities never matched their own
+  # routes.
+  defp singulars(segment) do
+    [String.replace_suffix(segment, "es", ""), String.replace_suffix(segment, "s", "")]
+    |> Enum.uniq()
+    |> Enum.reject(&(&1 in ["", segment]))
   end
 
   @doc """

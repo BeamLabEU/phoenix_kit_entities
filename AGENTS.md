@@ -11,7 +11,7 @@ the `PhoenixKit.Module` behaviour, so a host app gets the admin UI, settings,
 permissions, migrations and routes by adding the dependency — no wiring.
 
 - **Depends on:** `phoenix_kit` `>= 3.14.1 and < 4.0.0` (Hex; floor 3.14.1 —
-  the core release 0.10.0 is built and tested against; the public form's
+  the core release 0.11.0 is built and tested against; the public form's
   Turnstile option alone needs 3.7.0+ — ceiling open through core 3.x),
   `phoenix_live_view` `~> 1.0`, `gettext` `~> 1.0`. `lazy_html` is test-only (`Phoenix.LiveViewTest`'s HTML
   parser). No sibling `phoenix_kit_*` deps.
@@ -366,7 +366,7 @@ Repo-local aliases:
   a test passing is no proof. A definition update goes through
   `Entities.update_entity/3`, whose own transaction rolls back on a refusal,
   so a failed one ends the run explicitly (`{:definition_failed, name,
-  reason}`): nothing is written, and that unit reports why. The import and its
+  reason}`): nothing is written, and every unit reports why. The import and its
   preview match records through the one `existing_record/3` (uuid, then slug):
   the modal pre-selects what it shows as new, so a preview with its own rule
   overwrites local records. The internal `EntityData` options

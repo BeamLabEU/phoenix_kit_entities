@@ -2929,6 +2929,11 @@ msgstr ""
 msgid "Nothing was imported: %{reason}"
 msgstr ""
 
+#: lib/phoenix_kit_entities/errors.ex
+#, elixir-autogen, elixir-format
+msgid "the definition of '%{name}' was refused: %{reason}"
+msgstr ""
+
 #: lib/phoenix_kit_entities/errors.ex:144
 #: lib/phoenix_kit_entities/errors.ex:160
 #, elixir-autogen, elixir-format

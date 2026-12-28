@@ -10,6 +10,7 @@ defmodule PhoenixKitEntities.Mirror.ImporterTest do
 
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.EntityData
+  alias PhoenixKitEntities.Errors
   alias PhoenixKitEntities.Mirror.{Importer, Storage}
   alias PhoenixKitEntities.Test.MirrorDir
 
@@ -123,7 +124,12 @@ defmodule PhoenixKitEntities.Mirror.ImporterTest do
 
         assert {:ok, result} = Importer.import_from_data(refused, unquote(strategy))
         assert {:error, {:refused, :managed_blueprint}} = result.definition
-        assert [{:error, {:rolled_back, _}}] = result.data
+        assert [{:error, {:rolled_back, _} = rolled_back}] = result.data
+
+        # What the settings page flashes: the reason, not an Elixir term.
+        message = Errors.message(rolled_back)
+        assert message =~ "Nothing was imported: the definition of '#{name}' was refused: "
+        assert message =~ Errors.message(:managed_blueprint)
 
         entity = Entities.get_entity_by_name(name)
         assert entity.display_name == "Importer Widget"

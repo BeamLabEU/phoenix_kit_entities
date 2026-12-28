@@ -680,9 +680,13 @@ defmodule PhoenixKitEntities do
   """
   @spec get_entity_by_name(String.t(), keyword()) :: t() | nil
   def get_entity_by_name(name, opts \\ []) when is_binary(name) do
-    case repo().get_by(__MODULE__, name: name) do
-      nil -> nil
-      entity -> maybe_resolve_lang(entity, opts)
+    # The name can come straight from a public URL, and Postgres raises on a
+    # NUL byte in text; no entity has one in its name.
+    with false <- String.contains?(name, <<0>>),
+         %__MODULE__{} = entity <- repo().get_by(__MODULE__, name: name) do
+      maybe_resolve_lang(entity, opts)
+    else
+      _ -> nil
     end
   end
 

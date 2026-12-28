@@ -2934,6 +2934,11 @@ msgstr "Слишком много записей в одном запросе."
 msgid "Nothing was imported: %{reason}"
 msgstr "Ничего не импортировано: %{reason}"
 
+#: lib/phoenix_kit_entities/errors.ex
+#, elixir-autogen, elixir-format
+msgid "the definition of '%{name}' was refused: %{reason}"
+msgstr "определение сущности '%{name}' отклонено: %{reason}"
+
 #: lib/phoenix_kit_entities/errors.ex:144
 #: lib/phoenix_kit_entities/errors.ex:160
 #, elixir-autogen, elixir-format

@@ -283,10 +283,8 @@ defmodule PhoenixKitEntities.Mirror.Storage do
     end
   end
 
-  # Through plain JSON first: core up to 3.13 indents plain maps and lists only,
-  # and an entity's content can hold dates and decimals.
   defp encode_pretty(content) do
-    {:ok, content |> JSON.encode!() |> JSON.decode!() |> Json.encode_pretty!()}
+    {:ok, Json.encode_pretty!(content)}
   rescue
     error in [ErlangError, Protocol.UndefinedError] -> {:error, error}
   end

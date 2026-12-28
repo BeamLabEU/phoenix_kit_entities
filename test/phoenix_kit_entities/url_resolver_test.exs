@@ -20,6 +20,16 @@ defmodule PhoenixKitEntities.UrlResolverTest do
       refute Map.has_key?(map, "cla")
     end
 
+    test "a route spelled like the entity wins over a plural one declared first" do
+      content = for p <- ~w(/news/:slug /new/:slug), do: %{path: p}
+      index = for p <- ~w(/news /new), do: %{path: p}
+
+      assert %{"new" => "/new/:slug", "news" => "/news/:slug"} =
+               UrlResolver.build_entity_pattern_map(content)
+
+      assert %{"new" => "/new", "news" => "/news"} = UrlResolver.build_entity_index_map(index)
+    end
+
     test "index paths follow the same rule" do
       map = UrlResolver.build_entity_index_map(for p <- ~w(/news /brands), do: %{path: p})
 
