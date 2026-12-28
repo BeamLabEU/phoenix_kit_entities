@@ -264,7 +264,7 @@ defmodule PhoenixKitEntities.EntityDataAnonymousCreatorTest do
   `created_by_uuid: nil` means "this submission has no author" and is stored as
   NULL instead of being replaced with the first administrator.
 
-  The core floor (3.13.0) is past V169, so these tests run in the default
+  The core floor (3.14.1) is past V169, so these tests run in the default
   suite. The runtime gate in `EntityData` still covers a database that lags
   the code — an app that boots before its release task migrates, or a host
   that has not run `mix phoenix_kit.update` yet.
