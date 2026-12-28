@@ -586,7 +586,9 @@ defmodule PhoenixKitEntities.Controllers.EntityFormController do
         # Codepoints, as the title/slug varchar(255) checks count them:
         # String.length/1 counts graphemes, which a combining-mark stack
         # stretches past the field's max_length. The byte room is max * 4
-        # (four bytes per codepoint), not the flat ceiling.
+        # (four bytes per codepoint), not the flat ceiling. A browser posts a
+        # textarea's line break as CRLF but its `maxlength` counts it as one.
+        value = String.replace(value, "\r\n", "\n")
         byte_size(value) <= max * 4 and codepoint_length(value) <= max
 
       _ ->

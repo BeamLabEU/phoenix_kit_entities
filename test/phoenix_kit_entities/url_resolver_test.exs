@@ -30,6 +30,15 @@ defmodule PhoenixKitEntities.UrlResolverTest do
       assert %{"new" => "/new", "news" => "/news"} = UrlResolver.build_entity_index_map(index)
     end
 
+    test "only /:entity_name is the catchall index route" do
+      for path <- ~w(/:locale /:slug /:username /:entity_name/:slug) do
+        assert UrlResolver.build_entity_index_map([%{path: path}]).catchall == nil
+      end
+
+      routes = for path <- ~w(/:locale /:entity_name), do: %{path: path}
+      assert UrlResolver.build_entity_index_map(routes).catchall == %{path: "/:entity_name"}
+    end
+
     test "index paths follow the same rule" do
       map = UrlResolver.build_entity_index_map(for p <- ~w(/news /brands), do: %{path: p})
 

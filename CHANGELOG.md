@@ -79,14 +79,15 @@
   only) and the reason, instead of flashing a raw Elixir term with the host's
   directory layout. A refused single-entity import no longer flashes
   "Import complete, 0 created" next to the error.
-- A host router's catchall index route (`/:entity_name`) is detected again —
-  the param-less pre-filter had made it unreachable, so hosts relying on it
-  got no index sitemap entries.
+- A host router's catchall index route is detected, so those hosts get index
+  sitemap entries. It must be spelled `/:entity_name`; any other one-param route
+  (`/:locale`, `/:slug`) is not taken for it.
 - Public form: an unrecognized stored security action (hand-edited settings)
   refuses the submission instead of silently saving it, and the rejection
   message names the check that asked for an error rather than an earlier
   silent one. Stored metadata is capped in bytes (one grapheme cluster could
-  bypass the cap), and a field's `max_length` counts codepoints.
+  bypass the cap), and a field's `max_length` counts codepoints, a line break
+  as one.
 - A stale `public_form_fields` list naming only no-value types no longer
   opens an empty public form that accepted submissions.
 - The record list and record form answer an entity deleted between the

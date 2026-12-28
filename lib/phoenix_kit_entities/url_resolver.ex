@@ -120,12 +120,14 @@ defmodule PhoenixKitEntities.UrlResolver do
     end)
   end
 
-  # Find catchall index route like /:entity_name
+  # The catchall index route, `/:entity_name` by that name only. Any other
+  # single-param root route is something else far more often than not (a
+  # `/:locale` home page, a `/:slug` page, a `/:username` profile), and taking
+  # it for the catchall listed an index URL that does not exist for every
+  # entity in the sitemap. A host whose route names the param differently sets
+  # the entity's `sitemap_index_path`.
   defp find_catchall_index_route(routes) do
-    Enum.find(routes, fn route ->
-      # Match patterns like /:entity_name, /:name (single param at root)
-      Regex.match?(~r{^/:[a-z_]+$}, route.path)
-    end)
+    Enum.find(routes, &(&1.path == "/:entity_name"))
   end
 
   # The segment naming the entity in a content path like /products/:slug.

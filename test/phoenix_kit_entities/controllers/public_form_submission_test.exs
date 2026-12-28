@@ -629,6 +629,17 @@ defmodule PhoenixKitEntities.Controllers.PublicFormSubmissionTest do
       assert [%{data: %{"f_long" => ^at_limit}}] = records(entity)
     end
 
+    test "a line break counts once against max_length, as the browser counts it", %{admin: admin} do
+      field = %{"type" => "textarea", "key" => "f_note", "label" => "Note", "max_length" => 10}
+      entity = create_entity(admin, "pf_len_crlf", [field])
+
+      assert entity |> post_data(%{"f_note" => "aaaaa\r\nbbbbb"}) |> error()
+      assert records(entity) == []
+
+      assert entity |> post_data(%{"f_note" => "aaaaa\r\nbbbb"}) |> info()
+      assert [_] = records(entity)
+    end
+
     test "a field with no max_length keeps the flat byte ceiling for multibyte text", %{
       admin: admin
     } do
