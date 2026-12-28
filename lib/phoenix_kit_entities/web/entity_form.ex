@@ -29,6 +29,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
   @security_actions ~w(reject_silent reject_error save_suspicious save_log)
   @turnstile_connection_key "public_form_turnstile_connection"
 
+  alias Phoenix.LiveView.JS
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.HeroIcons
   alias PhoenixKit.Utils.Number
@@ -691,6 +692,9 @@ defmodule PhoenixKitEntities.Web.EntityForm do
       {:noreply, socket}
     end
   end
+
+  # An event that does not say which option it is for changes nothing.
+  def handle_event("update_option", _params, socket), do: {:noreply, socket}
 
   def handle_event("generate_field_key", _params, socket) do
     if socket.assigns[:lock_owner?] do
@@ -3786,8 +3790,9 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                             name={"option[#{option_index}]"}
                             value={option}
                             class="input flex-1"
-                            phx-change="update_option"
-                            phx-value-index={option_index}
+                            phx-change={
+                              JS.push("update_option", value: %{index: to_string(option_index)})
+                            }
                             phx-debounce="300"
                             placeholder={gettext("Option value")}
                           />
