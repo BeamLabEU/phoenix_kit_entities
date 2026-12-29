@@ -262,6 +262,25 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
     end
   end
 
+  # Stand-ins for a later core: what `wraps?/1` must survive.
+  defmodule NoComponents do
+  end
+
+  defmodule RenamedComponent do
+    def __components__, do: %{localized_field: %{attrs: [%{name: :wrap_label}]}}
+  end
+
+  defmodule WrappingComponent do
+    def __components__, do: %{translatable_field: %{attrs: [%{name: :wrap_label}]}}
+  end
+
+  test "asking core what it declares never brings a form down" do
+    refute CoreLabels.wraps?(NoComponents)
+    refute CoreLabels.wraps?(RenamedComponent)
+    refute CoreLabels.wraps?(NoSuchCoreModule)
+    assert CoreLabels.wraps?(WrappingComponent)
+  end
+
   # With several languages the title and slug fields are core's
   # `<.translatable_field>`. It is asked to wrap its caption only where core
   # has the attribute: elsewhere it would be rendered on the `<input>`.
