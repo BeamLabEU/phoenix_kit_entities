@@ -2117,7 +2117,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
 
                   <%!-- Slug with Generator --%>
                   <div>
-                    <.label for="phoenix_kit_entity_data_slug" class="whitespace-normal">
+                    <.label for="phoenix_kit_entity_data_slug" class="whitespace-normal flex-wrap">
                       {gettext("Slug (URL-friendly identifier)")}
                       <button
                         :if={not managed_blueprint?(@entity, @data_record)}

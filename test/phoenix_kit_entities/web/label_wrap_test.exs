@@ -153,7 +153,10 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
     {:ok, view, _html} = live(conn, "/en/admin/entities/label_wrap/data/new")
 
     # The slug's caption, with the button that generates one.
-    assert has_element?(view, "label.whitespace-normal[for='phoenix_kit_entity_data_slug']")
+    assert has_element?(
+             view,
+             "label.whitespace-normal.flex-wrap[for='phoenix_kit_entity_data_slug']"
+           )
 
     explanations = view |> document() |> explanations()
     # The slug's hint and the field's description.
