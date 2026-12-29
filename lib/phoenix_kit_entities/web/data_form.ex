@@ -14,6 +14,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
   require Logger
 
   import PhoenixKitWeb.Components.MultilangForm
+  import PhoenixKitEntities.Web.CoreLabels, only: [wrap_label: 0]
 
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Multilang
@@ -1794,11 +1795,6 @@ defmodule PhoenixKitEntities.Web.DataForm do
   # opposite of live, and slower than the 300ms it replaced. Only an
   # explicit value on the input overrides an ancestor's.
   defp live_debounce, do: %{debounce: "0"}
-
-  # A long caption wraps instead of leaving its card. Passed dynamically like
-  # `debounce`: `translatable_field` takes `wrap_label` only in a newer core
-  # than the one this module requires, and an older one ignores the assign.
-  defp wrap_label, do: %{wrap_label: true}
 
   defp auto_generate_entity_slug(_entity_uuid, _record_uuid, title, _lang)
        when title in [nil, ""],

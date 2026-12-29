@@ -12,6 +12,7 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.Components.{EntityForm, LiveDataForm}
   alias PhoenixKitEntities.{EntityData, FormBuilder}
+  alias PhoenixKitEntities.Web.CoreLabels
 
   @types ~w(text textarea email url rich_text number decimal boolean date select radio
             checkbox image video file relation)
@@ -262,8 +263,8 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
   end
 
   # With several languages the title and slug fields are core's
-  # `<.translatable_field>`. Its `wrap_label` is passed to it dynamically, so
-  # a core without the attribute compiles and leaves the caption as it was.
+  # `<.translatable_field>`. It is asked to wrap its caption only where core
+  # has the attribute: elsewhere it would be rendered on the `<input>`.
   describe "translatable fields" do
     setup %{conn: conn, admin: admin} do
       {:ok, _} = PhoenixKit.Modules.Languages.enable_system()
@@ -274,27 +275,12 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
       {:ok, conn: conn, entity: entity}
     end
 
-    defp core_wraps_labels? do
-      %{translatable_field: %{attrs: attrs}} =
-        PhoenixKitWeb.Components.MultilangForm.__components__()
-
-      Enum.any?(attrs, &(&1.name == :wrap_label))
-    end
-
-    defp assert_translatable_caption(view, id) do
-      assert has_element?(view, "label[for='#{id}']")
-      # Never rendered as an attribute of the input, whatever the core.
-      refute render(view) =~ "wrap_label"
-
-      if core_wraps_labels?(),
-        do: assert(has_element?(view, "label.whitespace-normal[for='#{id}']"))
-    end
-
     test "the record form's slug caption", %{conn: conn} do
       {:ok, view, _html} = live(conn, "/en/admin/entities/label_wrap/data/new")
 
       assert has_element?(view, "button[phx-click='generate_slug']")
-      assert_translatable_caption(view, "phoenix_kit_entity_data_slug")
+      assert has_element?(view, "label[for='phoenix_kit_entity_data_slug']")
+      refute render(view) =~ "wrap_label"
     end
 
     test "the entity editor's name fields", %{conn: conn, entity: entity} do
@@ -302,6 +288,22 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
 
       assert has_element?(view, "button[phx-click='generate_entity_slug']")
       refute render(view) =~ "wrap_label"
+    end
+
+    @tag skip: !CoreLabels.wraps?() && "this core's translatable_field has no wrap_label"
+    test "the captions wrap on a core that can", %{conn: conn, entity: entity} do
+      {:ok, record_form, _html} = live(conn, "/en/admin/entities/label_wrap/data/new")
+
+      assert has_element?(
+               record_form,
+               "label.whitespace-normal[for='phoenix_kit_entity_data_slug']"
+             )
+
+      {:ok, editor, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      for field <- ~w(display_name display_name_plural name description) do
+        assert has_element?(editor, "label.whitespace-normal[for='entities_#{field}']"), field
+      end
     end
 
     test "every one of them is told to wrap its caption" do

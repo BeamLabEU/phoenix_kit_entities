@@ -19,6 +19,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
   require Logger
 
   import PhoenixKitWeb.Components.MultilangForm
+  import PhoenixKitEntities.Web.CoreLabels, only: [wrap_label: 0]
 
   # The selects that set one security setting each. A `phx-change` on a select
   # delivers that select's own `name => value` (never a `phx-value-*`), so the
@@ -1995,11 +1996,6 @@ defmodule PhoenixKitEntities.Web.EntityForm do
     do: PhoenixKitEntities.Managed.owner(entity) != nil
 
   defp managed_blueprint?(_), do: false
-
-  # A long caption wraps instead of leaving its card. Passed dynamically:
-  # `translatable_field` takes `wrap_label` only in a newer core than the one
-  # this module requires, and an older one ignores the assign.
-  defp wrap_label, do: %{wrap_label: true}
 
   @impl true
   def render(assigns) do
