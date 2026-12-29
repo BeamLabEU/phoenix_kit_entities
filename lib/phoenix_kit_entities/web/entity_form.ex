@@ -19,6 +19,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
   require Logger
 
   import PhoenixKitWeb.Components.MultilangForm
+  import PhoenixKitEntities.Web.CoreLabels, only: [wrap_label: 0]
 
   # The selects that set one security setting each. A `phx-change` on a select
   # delivers that select's own `name => value` (never a `phx-value-*`), so the
@@ -2036,7 +2037,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           phx-submit="save"
           class="space-y-8"
         >
-          <div class="flex justify-end gap-2">
+          <div class="flex flex-wrap justify-end gap-2">
             <button
               type="submit"
               class="btn btn-primary btn-outline"
@@ -2146,6 +2147,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     disabled={@readonly?}
                     class="w-full"
                     hint={gettext("Singular form (e.g., \"Brand\")")}
+                    {wrap_label()}
                   />
 
                   <%!-- Entity Name (Plural) --%>
@@ -2166,6 +2168,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     disabled={@readonly?}
                     class="w-full"
                     hint={gettext("Plural form (e.g., \"Brands\")")}
+                    {wrap_label()}
                   />
                 </div>
 
@@ -2191,6 +2194,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       do: gettext("Locked — the owning module keys on this slug"),
                       else: gettext("snake_case identifier used in the system")
                   }
+                  {wrap_label()}
                 >
                   <:label_extra>
                     <%= if !@multilang_enabled || @current_lang == @primary_language do %>
@@ -2234,6 +2238,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                   rows={3}
                   disabled={@readonly?}
                   class="w-full"
+                  {wrap_label()}
                 />
               </.multilang_fields_wrapper>
             </div>
@@ -2286,7 +2291,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       <% end %>
                     <% end %>
                   </div>
-                  <.label class="label">
+                  <.label class="label whitespace-normal">
                     <span class="fieldset-label">
                       {gettext("Heroicon name or click Browse")}
                     </span>
@@ -2320,7 +2325,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     name={f[:status].name}
                     value={f[:status].value}
                   />
-                  <.label class="label">
+                  <.label class="label whitespace-normal">
                     <span class="fieldset-label">
                       <%= if managed_blueprint?(@entity) do %>
                         {gettext("Locked — the owning module controls the lifecycle")}
@@ -2354,7 +2359,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       </option>
                     </select>
                   </label>
-                  <.label class="label">
+                  <.label class="label whitespace-normal">
                     <span class="fieldset-label">
                       {gettext("Manual mode enables drag-and-drop reordering of records")}
                     </span>
@@ -2367,7 +2372,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           <%!-- Fields Section --%>
           <div class="card bg-base-100 shadow-xl">
             <div class="card-body">
-              <div class="flex items-center justify-between mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 class="card-title text-2xl">
                   <.icon name="hero-list-bullet" class="w-6 h-6" />
                   {ngettext(
@@ -2540,7 +2545,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
               <%!-- Enable Public Form Toggle --%>
               <div class="fieldset">
-                <label class="label cursor-pointer justify-start gap-4">
+                <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                   <input
                     type="checkbox"
                     name="public_form_enabled"
@@ -2549,7 +2554,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     phx-click="toggle_public_form"
                     disabled={@readonly?}
                   />
-                  <div>
+                  <div class="min-w-0">
                     <span class="fieldset-legend font-semibold">
                       {gettext("Enable Public Form")}
                     </span>
@@ -2562,7 +2567,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
               <%= if Entities.public_form_used?(@entity.settings) do %>
                 <div class="fieldset">
-                  <label class="label cursor-pointer justify-start gap-4">
+                  <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                     <input
                       type="checkbox"
                       id="entity-sitemap-exclude"
@@ -2573,7 +2578,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       phx-value-setting="sitemap_exclude"
                       disabled={@readonly?}
                     />
-                    <div>
+                    <div class="min-w-0">
                       <span class="font-semibold">
                         {gettext("Keep this entity's records out of the sitemap")}
                       </span>
@@ -2658,7 +2663,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
                   <%!-- Form Description --%>
                   <div>
-                    <.label>{gettext("Form Description (Optional)")}</.label>
+                    <.label class="whitespace-normal">{gettext("Form Description (Optional)")}</.label>
                     <%= if form_texts do %>
                       <textarea
                         id={"public-form-description-#{@current_lang}"}
@@ -2847,7 +2852,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     <div class="space-y-4">
                       <%!-- Collect Metadata Toggle --%>
                       <div class="fieldset">
-                        <label class="label cursor-pointer justify-start gap-4">
+                        <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                           <input
                             type="checkbox"
                             name="public_form_collect_metadata"
@@ -2859,7 +2864,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                             phx-value-setting="public_form_collect_metadata"
                             disabled={@readonly?}
                           />
-                          <div>
+                          <div class="min-w-0">
                             <span class="fieldset-legend font-medium">
                               {gettext("Collect Submission Metadata")}
                             </span>
@@ -2874,7 +2879,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
                       <%!-- Debug Mode Toggle --%>
                       <div class="fieldset">
-                        <label class="label cursor-pointer justify-start gap-4">
+                        <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                           <input
                             type="checkbox"
                             name="public_form_debug_mode"
@@ -2884,7 +2889,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                             phx-value-setting="public_form_debug_mode"
                             disabled={@readonly?}
                           />
-                          <div>
+                          <div class="min-w-0">
                             <span class="fieldset-legend font-medium">
                               {gettext("Debug Mode")}
                             </span>
@@ -2911,7 +2916,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       <%!-- Honeypot Protection --%>
                       <div class="border border-base-300 rounded-lg p-4">
                         <div class="fieldset">
-                          <label class="label cursor-pointer justify-start gap-4">
+                          <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                             <input
                               type="checkbox"
                               name="public_form_honeypot"
@@ -2921,7 +2926,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                               phx-value-setting="public_form_honeypot"
                               disabled={@readonly?}
                             />
-                            <div>
+                            <div class="min-w-0">
                               <span class="fieldset-legend font-medium">
                                 {gettext("Honeypot Protection")}
                               </span>
@@ -2987,7 +2992,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       <%!-- Time-based Validation --%>
                       <div class="border border-base-300 rounded-lg p-4">
                         <div class="fieldset">
-                          <label class="label cursor-pointer justify-start gap-4">
+                          <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                             <input
                               type="checkbox"
                               name="public_form_time_check"
@@ -2997,7 +3002,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                               phx-value-setting="public_form_time_check"
                               disabled={@readonly?}
                             />
-                            <div>
+                            <div class="min-w-0">
                               <span class="fieldset-legend font-medium">
                                 {gettext("Time-based Validation")}
                               </span>
@@ -3067,7 +3072,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       <%!-- Rate Limiting --%>
                       <div class="border border-base-300 rounded-lg p-4">
                         <div class="fieldset">
-                          <label class="label cursor-pointer justify-start gap-4">
+                          <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                             <input
                               type="checkbox"
                               name="public_form_rate_limit"
@@ -3077,7 +3082,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                               phx-value-setting="public_form_rate_limit"
                               disabled={@readonly?}
                             />
-                            <div>
+                            <div class="min-w-0">
                               <span class="fieldset-legend font-medium">
                                 {gettext("Rate Limiting")}
                               </span>
@@ -3150,7 +3155,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                         class="border border-base-300 rounded-lg p-4"
                       >
                         <div class="fieldset">
-                          <label class="label cursor-pointer justify-start gap-4">
+                          <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                             <input
                               type="checkbox"
                               name="public_form_turnstile"
@@ -3160,7 +3165,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                               phx-value-setting="public_form_turnstile"
                               disabled={@readonly?}
                             />
-                            <div>
+                            <div class="min-w-0">
                               <span class="fieldset-legend font-medium">
                                 {gettext("Cloudflare Turnstile")}
                               </span>
@@ -3377,7 +3382,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           <%!-- Backup Settings Section --%>
           <div class="card bg-base-100 shadow-xl">
             <div class="card-body">
-              <div class="flex items-center justify-between mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 class="card-title text-2xl">
                     <.icon name="hero-arrow-down-tray" class="w-6 h-6" />
@@ -3405,7 +3410,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <%!-- Definition Sync Toggle --%>
                   <div class="fieldset">
-                    <label class="label cursor-pointer justify-start gap-4">
+                    <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                       <input
                         type="checkbox"
                         class="toggle toggle-primary"
@@ -3413,7 +3418,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                         phx-click="toggle_backup_definitions"
                         disabled={@readonly? or not @can_manage_settings}
                       />
-                      <div>
+                      <div class="min-w-0">
                         <span class="fieldset-legend font-semibold">
                           {gettext("Sync Definition to File")}
                         </span>
@@ -3426,7 +3431,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
                   <%!-- Records Sync Toggle --%>
                   <div class={"fieldset #{unless PhoenixKitEntities.mirror_definitions_enabled?(@entity), do: "opacity-50"}"}>
-                    <label class="label cursor-pointer justify-start gap-4">
+                    <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
                       <input
                         type="checkbox"
                         class="toggle toggle-primary"
@@ -3437,7 +3442,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                             not PhoenixKitEntities.mirror_definitions_enabled?(@entity)
                         }
                       />
-                      <div>
+                      <div class="min-w-0">
                         <span class="fieldset-legend font-semibold">
                           {gettext("Sync Records to File")}
                         </span>
@@ -3474,8 +3479,8 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           </div>
 
           <%!-- Form Actions --%>
-          <div class="flex justify-between items-center">
-            <div class="flex gap-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap gap-2">
               <.link
                 navigate={PhoenixKit.Utils.Routes.path("/admin/entities")}
                 class="btn btn-outline"
@@ -3489,7 +3494,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
               </button>
             </div>
 
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
               <button
                 type="submit"
                 class="btn btn-primary btn-outline"
@@ -3578,13 +3583,13 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       phx-debounce="300"
                       required
                     />
-                    <.label class="label">
+                    <.label class="label whitespace-normal">
                       <span class="fieldset-label">{gettext("Display name for users")}</span>
                     </.label>
                   </div>
 
                   <div>
-                    <.label>
+                    <.label class="whitespace-normal">
                       {gettext("Slug")} *
                       <button
                         type="button"
@@ -3604,7 +3609,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       phx-debounce="300"
                       required
                     />
-                    <.label class="label">
+                    <.label class="label whitespace-normal">
                       <span class="fieldset-label">{gettext("snake_case identifier")}</span>
                     </.label>
                   </div>
@@ -3627,7 +3632,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     </div>
 
                     <div :if={@field_form["type"] != "relation"}>
-                      <.label>{gettext("Default Value (Optional)")}</.label>
+                      <.label class="whitespace-normal">{gettext("Default Value (Optional)")}</.label>
                       <input
                         type="text"
                         name="field[default]"
@@ -3655,7 +3660,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                         </option>
                       </select>
                     </label>
-                    <.label class="label">
+                    <.label class="label whitespace-normal">
                       <span class="fieldset-label">
                         {gettext(
                           "Speeds up filtering, and ascending sorts, by this field in your site's own queries (FieldQuery). The admin records list does not use it. The index is built in the background after you save the entity."
@@ -3685,7 +3690,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                         placeholder="5"
                         phx-debounce="300"
                       />
-                      <.label class="label">
+                      <.label class="label whitespace-normal">
                         <span class="fieldset-label">
                           {gettext("Max number of files users can upload (1-20)")}
                         </span>
@@ -3694,7 +3699,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
                     <%!-- Max File Size --%>
                     <div class="fieldset">
-                      <.label>{gettext("Max File Size (MB)")}</.label>
+                      <.label class="whitespace-normal">{gettext("Max File Size (MB)")}</.label>
                       <.decimal_input
                         name="field[max_file_size_mb]"
                         value={bytes_to_mb(@field_form["max_file_size"] || 15_728_640)}
@@ -3702,7 +3707,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                         placeholder="15"
                         phx-debounce="300"
                       />
-                      <.label class="label">
+                      <.label class="label whitespace-normal">
                         <span class="fieldset-label">
                           {gettext("Maximum size per file in megabytes (1-100 MB)")}
                         </span>
@@ -3711,7 +3716,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
                     <%!-- Accepted File Types --%>
                     <div class="fieldset">
-                      <.label>{gettext("Accepted File Types")}</.label>
+                      <.label class="whitespace-normal">{gettext("Accepted File Types")}</.label>
                       <textarea
                         name="field[accept]"
                         rows="3"
@@ -3719,7 +3724,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                         placeholder=".pdf, .jpg, .png"
                         phx-debounce="300"
                       ><%= format_accept_list(@field_form["accept"]) %></textarea>
-                      <.label class="label">
+                      <.label class="label whitespace-normal">
                         <span class="fieldset-label">
                           {gettext(
                             "Comma-separated list of extensions (e.g., .pdf, .jpg, .png, .step, .dwg)"
@@ -3747,14 +3752,14 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                           </option>
                         </select>
                       </label>
-                      <.label class="label">
+                      <.label class="label whitespace-normal">
                         <span class="fieldset-label">
                           {gettext("Each record picks from the chosen entity's records.")}
                         </span>
                       </.label>
                     </div>
 
-                    <.label class="label cursor-pointer justify-start gap-2">
+                    <.label class="label cursor-pointer justify-start gap-2 whitespace-normal">
                       <input type="hidden" name="field[allow_multiple]" value="false" />
                       <input
                         type="checkbox"
@@ -3814,7 +3819,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       </div>
                     <% end %>
 
-                    <.label class="label cursor-pointer justify-start gap-2 mt-2">
+                    <.label class="label cursor-pointer justify-start gap-2 whitespace-normal mt-2">
                       <input type="hidden" name="field[allow_other]" value="false" />
                       <input
                         type="checkbox"

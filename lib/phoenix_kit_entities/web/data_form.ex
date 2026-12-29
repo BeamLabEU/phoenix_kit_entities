@@ -14,6 +14,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
   require Logger
 
   import PhoenixKitWeb.Components.MultilangForm
+  import PhoenixKitEntities.Web.CoreLabels, only: [wrap_label: 0]
 
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Multilang
@@ -1930,6 +1931,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
                       class="w-full"
                       {live_debounce()}
                       {slug_mirror_attrs()}
+                      {wrap_label()}
                     />
 
                     <.translatable_field
@@ -1954,6 +1956,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
                       }
                       secondary_hint={gettext("Leave empty to use the primary language slug")}
                       {slug_auto_attrs(@slug_auto?)}
+                      {wrap_label()}
                     >
                       <:label_extra>
                         <button
@@ -2117,7 +2120,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
 
                   <%!-- Slug with Generator --%>
                   <div>
-                    <.label for="phoenix_kit_entity_data_slug">
+                    <.label for="phoenix_kit_entity_data_slug" class="whitespace-normal">
                       {gettext("Slug (URL-friendly identifier)")}
                       <button
                         :if={not managed_blueprint?(@entity, @data_record)}
@@ -2152,7 +2155,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
                       name="phoenix_kit_entity_data[slug]"
                       value={Ecto.Changeset.get_field(@changeset, :slug) || ""}
                     />
-                    <.label class="label">
+                    <.label class="label whitespace-normal">
                       <span class="fieldset-label">
                         <%= if managed_blueprint?(@entity, @data_record) do %>
                           {gettext("Locked — the owning module keys on this slug")}
@@ -2253,8 +2256,8 @@ defmodule PhoenixKitEntities.Web.DataForm do
           <% end %>
 
           <%!-- Form Actions --%>
-          <div class="flex justify-between items-center">
-            <div class="flex gap-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap gap-2">
               <.link
                 navigate={PhoenixKit.Utils.Routes.path("/admin/entities/#{@entity.name}/data")}
                 class="btn btn-outline"

@@ -501,7 +501,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label>
+      <.label class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <input
@@ -515,7 +515,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         disabled={@opts[:disabled]}
       />
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -538,7 +538,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label for={@field["key"]}>
+      <.label for={@field["key"]} class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <textarea
@@ -551,7 +551,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         disabled={@opts[:disabled]}
       >{@value}</textarea>
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -574,7 +574,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label for={@field["key"]}>
+      <.label for={@field["key"]} class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <input
@@ -587,7 +587,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         disabled={@opts[:disabled]}
       />
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -610,7 +610,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label for={@field["key"]}>
+      <.label for={@field["key"]} class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <input
@@ -623,7 +623,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         disabled={@opts[:disabled]}
       />
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -646,7 +646,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label for={@field["key"]}>
+      <.label for={@field["key"]} class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <textarea
@@ -657,11 +657,11 @@ defmodule PhoenixKitEntities.FormBuilder do
         required={@field["required"] && !@opts[:primary_placeholders]}
         disabled={@opts[:disabled]}
       >{@value}</textarea>
-      <.label class="label">
+      <.label class="label whitespace-normal">
         <span class="fieldset-label">{gettext("Rich text editor (HTML supported)")}</span>
       </.label>
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -687,7 +687,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label for={@field["key"]}>
+      <.label for={@field["key"]} class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <.decimal_input
@@ -699,7 +699,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         disabled={@opts[:disabled]}
       />
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -719,7 +719,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label for={@field["key"]}>
+      <.label for={@field["key"]} class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <.decimal_input
@@ -731,7 +731,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         disabled={@opts[:disabled]}
       />
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -748,11 +748,11 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label>
+      <.label class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <div class="fieldset">
-        <label class="label cursor-pointer justify-start gap-4">
+        <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
           <input
             type="hidden"
             name={"#{@changeset.data.__struct__.__schema__(:source)}[data][#{@field["key"]}]"}
@@ -772,7 +772,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         </label>
       </div>
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -786,7 +786,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label for={@field["key"]}>
+      <.label for={@field["key"]} class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <input
@@ -798,7 +798,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         disabled={@opts[:disabled]}
       />
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -822,7 +822,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label for={@field["key"]}>
+      <.label for={@field["key"]} class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <label class={["select w-full", @opts[:input_class]]}>
@@ -860,7 +860,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         />
       <% end %>
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -884,7 +884,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label>
+      <.label class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <div class="flex flex-col gap-2">
@@ -926,7 +926,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         <% end %>
       </div>
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -950,7 +950,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label>
+      <.label class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <div class="flex flex-col gap-2">
@@ -990,7 +990,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         <% end %>
       </div>
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -1023,7 +1023,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label>
+      <.label class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
       <input type="hidden" name={@input_name} value={@current} />
@@ -1079,7 +1079,7 @@ defmodule PhoenixKitEntities.FormBuilder do
         </div>
       </div>
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -1114,7 +1114,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label>
+      <.label class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@opts[:primary_placeholders], do: " *"}
       </.label>
 
@@ -1177,7 +1177,7 @@ defmodule PhoenixKitEntities.FormBuilder do
       </div>
 
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
@@ -1193,7 +1193,7 @@ defmodule PhoenixKitEntities.FormBuilder do
 
     ~H"""
     <div>
-      <.label>
+      <.label class="whitespace-normal">
         {translated_label(@field, @opts[:lang_code])}{if @field["required"] && !@secondary?, do: " *"}
       </.label>
       <%= cond do %>
@@ -1287,7 +1287,7 @@ defmodule PhoenixKitEntities.FormBuilder do
           />
       <% end %>
       <%= if translated_description(@field, @opts[:lang_code]) do %>
-        <.label class="label">
+        <.label class="label whitespace-normal">
           <span class="fieldset-label">{translated_description(@field, @opts[:lang_code])}</span>
         </.label>
       <% end %>
