@@ -2036,7 +2036,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           phx-submit="save"
           class="space-y-8"
         >
-          <div class="flex justify-end gap-2">
+          <div class="flex flex-wrap justify-end gap-2">
             <button
               type="submit"
               class="btn btn-primary btn-outline"
@@ -2367,7 +2367,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           <%!-- Fields Section --%>
           <div class="card bg-base-100 shadow-xl">
             <div class="card-body">
-              <div class="flex items-center justify-between mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <h2 class="card-title text-2xl">
                   <.icon name="hero-list-bullet" class="w-6 h-6" />
                   {ngettext(
@@ -2526,7 +2526,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           <%!-- Public Form Configuration Section --%>
           <div class="card bg-base-100 shadow-xl">
             <div class="card-body">
-              <div class="flex items-center justify-between mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 class="card-title text-2xl">
                     <.icon name="hero-globe-alt" class="w-6 h-6" />
@@ -3377,7 +3377,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           <%!-- Backup Settings Section --%>
           <div class="card bg-base-100 shadow-xl">
             <div class="card-body">
-              <div class="flex items-center justify-between mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 class="card-title text-2xl">
                     <.icon name="hero-arrow-down-tray" class="w-6 h-6" />
@@ -3474,8 +3474,8 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           </div>
 
           <%!-- Form Actions --%>
-          <div class="flex justify-between items-center">
-            <div class="flex gap-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap gap-2">
               <.link
                 navigate={PhoenixKit.Utils.Routes.path("/admin/entities")}
                 class="btn btn-outline"
@@ -3489,7 +3489,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
               </button>
             </div>
 
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
               <button
                 type="submit"
                 class="btn btn-primary btn-outline"

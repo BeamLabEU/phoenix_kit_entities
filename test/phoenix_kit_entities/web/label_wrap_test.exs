@@ -47,6 +47,8 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
 
   defp document(view), do: view |> render() |> LazyHTML.from_fragment()
 
+  defp count(document, selector), do: document |> LazyHTML.query(selector) |> Enum.count()
+
   defp create_entity(admin, overrides) do
     {:ok, entity} =
       Entities.create_entity(
@@ -157,6 +159,13 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
     # The slug's hint and the field's description.
     assert length(explanations) >= 2
     assert unwrapped(explanations) == []
+
+    # The row of buttons under the form goes over to a second line, and so
+    # does each of its groups.
+    assert has_element?(
+             view,
+             "div.flex-wrap.justify-between > div.flex-wrap > button[phx-click='reset']"
+           )
   end
 
   describe "the entity editor" do
@@ -186,6 +195,22 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
         assert label |> LazyHTML.query("input + div.min-w-0 > p") |> Enum.count() > 0,
                LazyHTML.to_html(label)
       end
+    end
+
+    test "the rows of buttons go over to a second line", %{view: view} do
+      # The two save buttons, above the form and under it.
+      assert view |> document() |> count("button[name='return_to_list']") == 2
+      assert view |> document() |> count("div.flex-wrap > button[name='return_to_list']") == 2
+
+      assert has_element?(
+               view,
+               "div.flex-wrap.justify-between > div.flex-wrap > button[phx-click='reset']"
+             )
+
+      # The headings of the cards that carry a button.
+      assert has_element?(view, "div.flex-wrap > button[phx-click='add_field']")
+      assert has_element?(view, "div.flex-wrap > button[phx-click='export_entity_now']")
+      assert view |> document() |> count("div.card-body > div.flex-wrap.justify-between") == 3
     end
 
     test "the captions under the settings wrap", %{view: view} do

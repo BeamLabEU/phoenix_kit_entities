@@ -2253,8 +2253,8 @@ defmodule PhoenixKitEntities.Web.DataForm do
           <% end %>
 
           <%!-- Form Actions --%>
-          <div class="flex justify-between items-center">
-            <div class="flex gap-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap gap-2">
               <.link
                 navigate={PhoenixKit.Utils.Routes.path("/admin/entities/#{@entity.name}/data")}
                 class="btn btn-outline"
