@@ -2117,7 +2117,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
 
                   <%!-- Slug with Generator --%>
                   <div>
-                    <.label for="phoenix_kit_entity_data_slug">
+                    <.label for="phoenix_kit_entity_data_slug" class="whitespace-normal">
                       {gettext("Slug (URL-friendly identifier)")}
                       <button
                         :if={not managed_blueprint?(@entity, @data_record)}
@@ -2152,7 +2152,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
                       name="phoenix_kit_entity_data[slug]"
                       value={Ecto.Changeset.get_field(@changeset, :slug) || ""}
                     />
-                    <.label class="label">
+                    <.label class="label whitespace-normal">
                       <span class="fieldset-label">
                         <%= if managed_blueprint?(@entity, @data_record) do %>
                           {gettext("Locked — the owning module keys on this slug")}
