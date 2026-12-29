@@ -1795,6 +1795,11 @@ defmodule PhoenixKitEntities.Web.DataForm do
   # explicit value on the input overrides an ancestor's.
   defp live_debounce, do: %{debounce: "0"}
 
+  # A long caption wraps instead of leaving its card. Passed dynamically like
+  # `debounce`: `translatable_field` takes `wrap_label` only in a newer core
+  # than the one this module requires, and an older one ignores the assign.
+  defp wrap_label, do: %{wrap_label: true}
+
   defp auto_generate_entity_slug(_entity_uuid, _record_uuid, title, _lang)
        when title in [nil, ""],
        do: ""
@@ -1930,6 +1935,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
                       class="w-full"
                       {live_debounce()}
                       {slug_mirror_attrs()}
+                      {wrap_label()}
                     />
 
                     <.translatable_field
@@ -1954,6 +1960,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
                       }
                       secondary_hint={gettext("Leave empty to use the primary language slug")}
                       {slug_auto_attrs(@slug_auto?)}
+                      {wrap_label()}
                     >
                       <:label_extra>
                         <button
@@ -2117,7 +2124,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
 
                   <%!-- Slug with Generator --%>
                   <div>
-                    <.label for="phoenix_kit_entity_data_slug" class="whitespace-normal flex-wrap">
+                    <.label for="phoenix_kit_entity_data_slug" class="whitespace-normal">
                       {gettext("Slug (URL-friendly identifier)")}
                       <button
                         :if={not managed_blueprint?(@entity, @data_record)}

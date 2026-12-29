@@ -153,10 +153,7 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
     {:ok, view, _html} = live(conn, "/en/admin/entities/label_wrap/data/new")
 
     # The slug's caption, with the button that generates one.
-    assert has_element?(
-             view,
-             "label.whitespace-normal.flex-wrap[for='phoenix_kit_entity_data_slug']"
-           )
+    assert has_element?(view, "label.whitespace-normal[for='phoenix_kit_entity_data_slug']")
 
     explanations = view |> document() |> explanations()
     # The slug's hint and the field's description.
@@ -213,12 +210,21 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
       # The headings of the cards that carry a button.
       assert has_element?(view, "div.flex-wrap > button[phx-click='add_field']")
       assert has_element?(view, "div.flex-wrap > button[phx-click='export_entity_now']")
-      assert view |> document() |> count("div.card-body > div.flex-wrap.justify-between") == 3
+      assert view |> document() |> count("div.card-body > div.flex-wrap.justify-between") == 2
     end
 
     test "the captions under the settings wrap", %{view: view} do
+      assert has_element?(view, "label.whitespace-normal", "Form Description (Optional)")
       explanations = view |> document() |> explanations()
       assert unwrapped(explanations) == []
+    end
+
+    test "the captions of a file field's limits wrap", %{view: view} do
+      render_hook(view, "add_field", %{})
+      render_hook(view, "update_field_form", %{"field" => %{"type" => "file", "label" => "Docs"}})
+
+      assert has_element?(view, "label.whitespace-normal", "Max File Size (MB)")
+      assert has_element?(view, "label.whitespace-normal", "Accepted File Types")
     end
 
     for type <- ~w(text file relation select) do
@@ -251,6 +257,67 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
                  "label.label.whitespace-normal input[name='field[#{name}]']"
                ),
                name
+      end
+    end
+  end
+
+  # With several languages the title and slug fields are core's
+  # `<.translatable_field>`. Its `wrap_label` is passed to it dynamically, so
+  # a core without the attribute compiles and leaves the caption as it was.
+  describe "translatable fields" do
+    setup %{conn: conn, admin: admin} do
+      {:ok, _} = PhoenixKit.Modules.Languages.enable_system()
+      {:ok, _} = PhoenixKit.Modules.Languages.add_language("de-DE")
+
+      entity = create_entity(admin, %{})
+      conn = put_test_scope(conn, fake_scope(user_uuid: admin.uuid))
+      {:ok, conn: conn, entity: entity}
+    end
+
+    defp core_wraps_labels? do
+      %{translatable_field: %{attrs: attrs}} =
+        PhoenixKitWeb.Components.MultilangForm.__components__()
+
+      Enum.any?(attrs, &(&1.name == :wrap_label))
+    end
+
+    defp assert_translatable_caption(view, id) do
+      assert has_element?(view, "label[for='#{id}']")
+      # Never rendered as an attribute of the input, whatever the core.
+      refute render(view) =~ "wrap_label"
+
+      if core_wraps_labels?(),
+        do: assert(has_element?(view, "label.whitespace-normal[for='#{id}']"))
+    end
+
+    test "the record form's slug caption", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/en/admin/entities/label_wrap/data/new")
+
+      assert has_element?(view, "button[phx-click='generate_slug']")
+      assert_translatable_caption(view, "phoenix_kit_entity_data_slug")
+    end
+
+    test "the entity editor's name fields", %{conn: conn, entity: entity} do
+      {:ok, view, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
+
+      assert has_element?(view, "button[phx-click='generate_entity_slug']")
+      refute render(view) =~ "wrap_label"
+    end
+
+    test "every one of them is told to wrap its caption" do
+      for {file, calls} <- [{"data_form.ex", 2}, {"entity_form.ex", 4}] do
+        source =
+          File.read!(Path.expand("../../../lib/phoenix_kit_entities/web/#{file}", __DIR__))
+
+        # The opening tag of each call: the slot and closing tags come after it.
+        tags =
+          ~r/<\.translatable_field\n.*?\n\s*\/?>\n/s
+          |> Regex.scan(source)
+          |> Enum.map(&hd/1)
+
+        assert length(tags) == calls, file
+
+        for tag <- tags, do: assert(tag =~ "{wrap_label()}", "#{file}: #{tag}")
       end
     end
   end

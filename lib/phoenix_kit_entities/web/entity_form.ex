@@ -1996,6 +1996,11 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
   defp managed_blueprint?(_), do: false
 
+  # A long caption wraps instead of leaving its card. Passed dynamically:
+  # `translatable_field` takes `wrap_label` only in a newer core than the one
+  # this module requires, and an older one ignores the assign.
+  defp wrap_label, do: %{wrap_label: true}
+
   @impl true
   def render(assigns) do
     ~H"""
@@ -2146,6 +2151,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     disabled={@readonly?}
                     class="w-full"
                     hint={gettext("Singular form (e.g., \"Brand\")")}
+                    {wrap_label()}
                   />
 
                   <%!-- Entity Name (Plural) --%>
@@ -2166,6 +2172,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     disabled={@readonly?}
                     class="w-full"
                     hint={gettext("Plural form (e.g., \"Brands\")")}
+                    {wrap_label()}
                   />
                 </div>
 
@@ -2191,6 +2198,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       do: gettext("Locked — the owning module keys on this slug"),
                       else: gettext("snake_case identifier used in the system")
                   }
+                  {wrap_label()}
                 >
                   <:label_extra>
                     <%= if !@multilang_enabled || @current_lang == @primary_language do %>
@@ -2234,6 +2242,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                   rows={3}
                   disabled={@readonly?}
                   class="w-full"
+                  {wrap_label()}
                 />
               </.multilang_fields_wrapper>
             </div>
@@ -2526,7 +2535,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           <%!-- Public Form Configuration Section --%>
           <div class="card bg-base-100 shadow-xl">
             <div class="card-body">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center justify-between mb-4">
                 <div>
                   <h2 class="card-title text-2xl">
                     <.icon name="hero-globe-alt" class="w-6 h-6" />
@@ -2658,7 +2667,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
                   <%!-- Form Description --%>
                   <div>
-                    <.label>{gettext("Form Description (Optional)")}</.label>
+                    <.label class="whitespace-normal">{gettext("Form Description (Optional)")}</.label>
                     <%= if form_texts do %>
                       <textarea
                         id={"public-form-description-#{@current_lang}"}
@@ -3694,7 +3703,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
                     <%!-- Max File Size --%>
                     <div class="fieldset">
-                      <.label>{gettext("Max File Size (MB)")}</.label>
+                      <.label class="whitespace-normal">{gettext("Max File Size (MB)")}</.label>
                       <.decimal_input
                         name="field[max_file_size_mb]"
                         value={bytes_to_mb(@field_form["max_file_size"] || 15_728_640)}
@@ -3711,7 +3720,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
                     <%!-- Accepted File Types --%>
                     <div class="fieldset">
-                      <.label>{gettext("Accepted File Types")}</.label>
+                      <.label class="whitespace-normal">{gettext("Accepted File Types")}</.label>
                       <textarea
                         name="field[accept]"
                         rows="3"
