@@ -8,6 +8,7 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
 
   require Phoenix.LiveViewTest
 
+  alias PhoenixKit.Modules.Languages
   alias PhoenixKit.Test.Fixtures
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.Components.{EntityForm, LiveDataForm}
@@ -44,6 +45,18 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
     document
     |> labels()
     |> Enum.filter(&(&1 |> LazyHTML.query("p, span.fieldset-label") |> Enum.count() > 0))
+  end
+
+  # `<.translatable_field>` draws its own hint: it wraps from the core release
+  # that brings `wrap_label`, and this module cannot wrap it before that.
+  @core_hints ["Singular form (e.g.", "Plural form (e.g.", "snake_case identifier used"]
+
+  defp without_core_hints(labels) do
+    if CoreLabels.wraps?() do
+      labels
+    else
+      Enum.reject(labels, &String.contains?(LazyHTML.text(&1), @core_hints))
+    end
   end
 
   defp document(view), do: view |> render() |> LazyHTML.from_fragment()
@@ -176,7 +189,13 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
           settings: %{"public_form_enabled" => true, "public_form_fields" => ["field_text"]}
         })
 
-      conn = put_test_scope(conn, fake_scope(user_uuid: admin.uuid))
+      scope =
+        fake_scope(
+          user_uuid: admin.uuid,
+          permissions: ["entities", Entities.settings_permission()]
+        )
+
+      conn = put_test_scope(conn, scope)
       {:ok, view, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
       {:ok, view: view}
     end
@@ -216,7 +235,8 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
 
     test "the captions under the settings wrap", %{view: view} do
       assert has_element?(view, "label.whitespace-normal", "Form Description (Optional)")
-      explanations = view |> document() |> explanations()
+      explanations = view |> document() |> explanations() |> without_core_hints()
+      assert explanations != []
       assert unwrapped(explanations) == []
     end
 
@@ -236,7 +256,8 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
           "field" => %{"type" => unquote(type), "label" => "Choices"}
         })
 
-        explanations = view |> document() |> explanations()
+        explanations = view |> document() |> explanations() |> without_core_hints()
+        assert explanations != []
         assert unwrapped(explanations) == []
 
         # The key's caption carries the button that generates it.
@@ -286,8 +307,8 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
   # has the attribute: elsewhere it would be rendered on the `<input>`.
   describe "translatable fields" do
     setup %{conn: conn, admin: admin} do
-      {:ok, _} = PhoenixKit.Modules.Languages.enable_system()
-      {:ok, _} = PhoenixKit.Modules.Languages.add_language("de-DE")
+      {:ok, _} = Languages.enable_system()
+      {:ok, _} = Languages.add_language("de-DE")
 
       entity = create_entity(admin, %{})
       conn = put_test_scope(conn, fake_scope(user_uuid: admin.uuid))
