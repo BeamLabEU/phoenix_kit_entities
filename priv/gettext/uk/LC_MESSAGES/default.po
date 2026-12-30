@@ -33,9 +33,9 @@ msgstr[2] "%{count} визначень полів"
 #, elixir-autogen, elixir-format
 msgid "%{count} icon available"
 msgid_plural "%{count} icons available"
-msgstr[0] "%{count} значок доступний"
-msgstr[1] "%{count} значки доступні"
-msgstr[2] "%{count} значків доступно"
+msgstr[0] "%{count} піктограма доступна"
+msgstr[1] "%{count} піктограми доступні"
+msgstr[2] "%{count} піктограм доступно"
 
 #: lib/phoenix_kit_entities/web/project_data_live.ex:160
 #, elixir-autogen, elixir-format
@@ -141,7 +141,7 @@ msgstr "Додати варіант"
 #: lib/phoenix_kit_entities/web/entity_form.ex:2393
 #, elixir-autogen, elixir-format
 msgid "Add Your First Field"
-msgstr "Додайте перше поле"
+msgstr "Додати перше поле"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2860
 #, elixir-autogen, elixir-format
@@ -275,7 +275,7 @@ msgstr "Бренди"
 #: lib/phoenix_kit_entities/web/entity_form.ex:2254
 #, elixir-autogen, elixir-format
 msgid "Browse icons"
-msgstr "Переглянути значки"
+msgstr "Переглянути піктограми"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:1600
 #, elixir-autogen, elixir-format
@@ -410,7 +410,7 @@ msgstr "Скинути фільтри"
 #: lib/phoenix_kit_entities/web/entity_form.ex:2264
 #, elixir-autogen, elixir-format
 msgid "Clear icon"
-msgstr "Прибрати значок"
+msgstr "Прибрати піктограму"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2795
 #, elixir-autogen, elixir-format
@@ -463,7 +463,7 @@ msgstr "Створити сутність"
 #: lib/phoenix_kit_entities/web/entities.ex:339
 #, elixir-autogen, elixir-format
 msgid "Create Your First Entity"
-msgstr "Створіть свою першу сутність"
+msgstr "Створити першу сутність"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2045
 #: lib/phoenix_kit_entities/web/entity_form.ex:3442
@@ -601,7 +601,7 @@ msgstr "Видалити назавжди"
 #: lib/phoenix_kit_entities/web/entity_form.ex:2219
 #, elixir-autogen, elixir-format
 msgid "Describe what this entity represents..."
-msgstr "Опишіть, що являє собою ця сутність..."
+msgstr "Опишіть, що означає ця сутність..."
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2627
 #, elixir-autogen, elixir-format
@@ -1099,7 +1099,7 @@ msgstr "Підпис поля"
 #: lib/phoenix_kit_entities/web/entity_form.ex:3507
 #, elixir-autogen, elixir-format
 msgid "Field Name"
-msgstr "Ім'я поля"
+msgstr "Назва поля"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:3477
 #, elixir-autogen, elixir-format
@@ -1243,12 +1243,12 @@ msgstr "Перейти до даних"
 #: lib/phoenix_kit_entities/web/entity_form.ex:2278
 #, elixir-autogen, elixir-format
 msgid "Heroicon name or click Browse"
-msgstr "Назва Heroicon або натисніть «Переглянути значки»"
+msgstr "Назва Heroicon або натисніть «Переглянути піктограми»"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2857
 #, elixir-autogen, elixir-format
 msgid "Honeypot Protection"
-msgstr "Захист Honeypot"
+msgstr "Захист полем-пасткою (honeypot)"
 
 #: lib/phoenix_kit_entities/web/entities_settings.ex:1078
 #: lib/phoenix_kit_entities/web/entities_settings.ex:1173
@@ -1259,7 +1259,7 @@ msgstr "БЕЗ ЗМІН"
 #: lib/phoenix_kit_entities/web/entity_form.ex:2239
 #, elixir-autogen, elixir-format
 msgid "Icon (Optional)"
-msgstr "Значок (необов'язково)"
+msgstr "Піктограма (необов'язково)"
 
 #: lib/phoenix_kit_entities/web/entities_settings.ex:837
 #: lib/phoenix_kit_entities/web/entities_settings.ex:1233
@@ -1530,7 +1530,7 @@ msgstr "До цього проєкту ще не прив'язано жодно�
 #: lib/phoenix_kit_entities/web/entity_form.ex:3852
 #, elixir-autogen, elixir-format
 msgid "No icons found matching your search"
-msgstr "За вашим запитом значків не знайдено"
+msgstr "За вашим запитом піктограм не знайдено"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:3743
 #, elixir-autogen, elixir-format
@@ -1698,7 +1698,7 @@ msgstr "Опубліковано"
 #: lib/phoenix_kit_entities/web/entity_form.ex:2294
 #, elixir-autogen, elixir-format
 msgid "Published (active)"
-msgstr "Опубліковано (активна)"
+msgstr "Опублікована (активна)"
 
 #: lib/phoenix_kit_entities/web/entities_settings.ex:708
 #, elixir-autogen, elixir-format
@@ -1796,7 +1796,7 @@ msgstr "Відхиляти з повідомленням про помилку"
 #: lib/phoenix_kit_entities/web/entity_form.ex:3211
 #, elixir-autogen, elixir-format
 msgid "Rejected"
-msgstr "Відхилено"
+msgstr "Відхилені"
 
 #: lib/phoenix_kit_entities/errors.ex:106
 #: lib/phoenix_kit_entities/web/entity_form.ex:1446
@@ -1890,7 +1890,7 @@ msgstr "Пошук за заголовком або slug..."
 #: lib/phoenix_kit_entities/web/entity_form.ex:3816
 #, elixir-autogen, elixir-format
 msgid "Search icons..."
-msgstr "Пошук значків..."
+msgstr "Пошук піктограм..."
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2775
 #, elixir-autogen, elixir-format
@@ -1921,7 +1921,7 @@ msgstr "Вибрати все"
 #: lib/phoenix_kit_entities/web/entity_form.ex:3792
 #, elixir-autogen, elixir-format
 msgid "Select an Icon"
-msgstr "Виберіть значок"
+msgstr "Виберіть піктограму"
 
 #: lib/phoenix_kit_entities/form_builder.ex:835
 #, elixir-autogen, elixir-format
@@ -2401,7 +2401,7 @@ msgstr "обов'язкове для заповнення"
 #: lib/phoenix_kit_entities/form_builder.ex:1712
 #, elixir-autogen, elixir-format
 msgid "must be a valid email address"
-msgstr "має бути дійсною адресою email"
+msgstr "має бути коректною адресою email"
 
 #: lib/phoenix_kit_entities/form_builder.ex:1731
 #: lib/phoenix_kit_entities/form_builder.ex:1769
@@ -2681,7 +2681,7 @@ msgstr "Відкрити в адмінпанелі модуля %{owner}"
 #: lib/phoenix_kit_entities/web/entities.ex:400
 #, elixir-autogen, elixir-format
 msgid "Owned by the %{owner} module — its structural settings are locked"
-msgstr "Належить модулю %{owner} — його структурні налаштування заблоковано"
+msgstr "Належить модулю %{owner} — її структурні налаштування заблоковано"
 
 #: lib/phoenix_kit_entities/web/data_form.ex:2271
 #, elixir-autogen, elixir-format
@@ -2879,7 +2879,7 @@ msgstr "Виберіть сутність…"
 #: lib/phoenix_kit_entities/web/entity_form.ex:3683
 #, elixir-autogen, elixir-format
 msgid "Each record picks from the chosen entity's records."
-msgstr "Кожен запис вибирає із записів вибраної сутності."
+msgstr "У кожному записі значення вибирають із записів вибраної сутності."
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:3697
 #, elixir-autogen, elixir-format
@@ -3229,4 +3229,4 @@ msgstr "Якщо сутність має публічний маршрут, ка
 #: lib/phoenix_kit_entities/web/entity_form.ex:2394
 #, elixir-autogen, elixir-format
 msgid "Public form submissions are stored as published records too, so this entity is left out by default."
-msgstr "Надсилання з публічної форми також зберігаються як опубліковані записи, тому цю сутність за замовчуванням виключено."
+msgstr "Надсилання з публічної форми також зберігаються як опубліковані записи, тому за замовчуванням записи цієї сутності не потрапляють до карти сайту."

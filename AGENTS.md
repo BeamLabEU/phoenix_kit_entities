@@ -131,6 +131,8 @@ Repo-local aliases:
   renders in English, as for any locale). The catalogues are
   **hand-maintained** — there is no
   `mix gettext.extract` step in this repo's workflow; add msgids by hand.
+  `uk` must carry every msgid of `default.pot` (`uk_locale_test.exs`), so a
+  new string needs its Ukrainian text in the same change.
   `gettext_noop/1` anchors extraction at definition sites (permission label,
   tab labels) so they survive rewording elsewhere. Three invariants are pinned
   by `gettext_catalogue_test.exs`: no `fuzzy` entry may ship (the compiler
