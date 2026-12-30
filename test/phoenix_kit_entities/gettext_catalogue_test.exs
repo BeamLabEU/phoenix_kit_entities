@@ -84,6 +84,23 @@ defmodule PhoenixKitEntities.GettextCatalogueTest do
     end
   end
 
+  # `de` and `fr` are partial on purpose (AGENTS.md → "Gettext").
+  for locale <- ["en", "et", "ru"] do
+    test "priv/gettext/#{locale}/LC_MESSAGES/default.po carries exactly the msgids of default.pot" do
+      pot_path = Application.app_dir(:phoenix_kit_entities, "priv/gettext/default.pot")
+      template = MapSet.new(Expo.PO.parse_file!(pot_path).messages, &Expo.Message.key/1)
+      catalogue = MapSet.new(parse_catalogue(unquote(locale)), &Expo.Message.key/1)
+
+      assert MapSet.size(template) > 0
+
+      assert MapSet.difference(template, catalogue) == MapSet.new(),
+             "#{unquote(locale)}/default.po lacks msgids of default.pot; they render in English"
+
+      assert MapSet.difference(catalogue, template) == MapSet.new(),
+             "#{unquote(locale)}/default.po has msgids that default.pot does not"
+    end
+  end
+
   defp parse_catalogue(locale) do
     po_path =
       Application.app_dir(
