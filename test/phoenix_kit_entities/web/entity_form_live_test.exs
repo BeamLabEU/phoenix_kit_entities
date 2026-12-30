@@ -628,6 +628,23 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
       assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == false
     end
 
+    test "unticking the sitemap box before there is a public form leaves its default in place",
+         %{conn: conn} = ctx do
+      conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
+      {:ok, view, _html} = live(conn, "/en/admin/entities/#{ctx.entity.uuid}/edit")
+      settings = fn -> :sys.get_state(view.pid).socket.assigns.entity.settings end
+
+      render_hook(view, "toggle_security_setting", %{"setting" => "sitemap_exclude"})
+      assert settings.()["sitemap_exclude"] == true
+
+      render_hook(view, "toggle_security_setting", %{"setting" => "sitemap_exclude"})
+      refute Map.has_key?(settings.(), "sitemap_exclude")
+
+      # Submissions of a form enabled later still start out of the sitemap.
+      render_hook(view, "toggle_public_form", %{})
+      assert settings.()["sitemap_exclude"] == true
+    end
+
     test "an older public-form entity with no saved choice shows the box ticked and a notice",
          %{conn: conn} = ctx do
       {:ok, entity} =

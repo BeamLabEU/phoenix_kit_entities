@@ -819,7 +819,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
           _ -> Map.get(current_settings, setting_key, false)
         end
 
-      updated_settings = Map.put(current_settings, setting_key, !current_value)
+      updated_settings = put_security_toggle(current_settings, setting_key, !current_value)
       updated_entity = Map.put(socket.assigns.entity, :settings, updated_settings)
       changeset = settings_changeset(socket, updated_entity)
 
@@ -1522,6 +1522,18 @@ defmodule PhoenixKitEntities.Web.EntityForm do
       :ok
     end
   end
+
+  # Unticking the sitemap box of an entity that never had a public form goes
+  # back to "no choice saved", which lists its records just the same. A stored
+  # `false` would count as a choice about submissions the entity does not take
+  # yet, and enabling the public form later would list them in the sitemap.
+  defp put_security_toggle(settings, "sitemap_exclude", false) do
+    if Entities.public_form_used?(settings),
+      do: Map.put(settings, "sitemap_exclude", false),
+      else: Map.delete(settings, "sitemap_exclude")
+  end
+
+  defp put_security_toggle(settings, key, value), do: Map.put(settings, key, value)
 
   # The form's changeset over a working copy whose settings just changed,
   # keeping everything typed so far: a bare `change_entity(updated_entity)`
