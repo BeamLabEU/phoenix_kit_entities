@@ -124,7 +124,7 @@ Repo-local aliases:
 - **All LiveView templates are inline `~H` sigils** (no separate `.heex`
   files), so Tailwind's scanner sees every class.
 - **Gettext:** own backend `PhoenixKitEntities.Gettext` over `priv/gettext`
-  (`en`, `et`, `ru`, plus `de` and `fr`, which carry only the strings a
+  (`en`, `et`, `ru`, `uk`, plus `de` and `fr`, which carry only the strings a
   visitor of the public form can see and a few admin strings (statuses, the
   choice and decimal field types, yes/no, the "another session" flashes and
   the settings-switch and import-failure messages) — an msgid they lack

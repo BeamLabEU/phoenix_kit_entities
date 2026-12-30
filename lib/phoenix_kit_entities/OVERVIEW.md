@@ -589,7 +589,7 @@ always reads the flat value):
 |------|---------------------|---------------|
 | Title, description, submit text, success message | `settings["translations"][lang]["public_form_title" / "public_form_description" / "public_form_submit_text" / "public_form_success_message"]`, edited on the language tabs of the builder's public-form section | the flat `public_form_*` setting |
 | Field label, placeholder, help text, option texts | the field's own `"translations"[lang]` (`"label"`, `"placeholder"`, `"description"`, `"options"`) | the field's own text |
-| The module's own strings (default submit text, flash messages, "unavailable" notice) | the `phoenix_kit_entities` Gettext catalogues (`en`, `et`, `ru`; `de` and `fr` for the visitor-facing strings) | English |
+| The module's own strings (default submit text, flash messages, "unavailable" notice) | the `phoenix_kit_entities` Gettext catalogues (`en`, `et`, `ru`, `uk`; `de` and `fr` for the visitor-facing strings) | English |
 
 The form carries the language it was shown in as a hidden `_locale` field; the
 controller accepts it only if it names an enabled language (the posted value is
