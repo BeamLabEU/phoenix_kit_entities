@@ -2366,6 +2366,48 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                   </.label>
                 </div>
               </div>
+
+              <%!-- Sitemap: about the entity's records, whether or not it has a
+                   public form (an entity that has one is left out by default). --%>
+              <div class="fieldset mt-4">
+                <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
+                  <input
+                    type="checkbox"
+                    id="entity-sitemap-exclude"
+                    name="sitemap_exclude"
+                    class="checkbox checkbox-primary"
+                    checked={Entities.sitemap_excluded?(@entity)}
+                    phx-click="toggle_security_setting"
+                    phx-value-setting="sitemap_exclude"
+                    disabled={@readonly?}
+                  />
+                  <div class="min-w-0">
+                    <span class="font-semibold">
+                      {gettext("Keep this entity's records out of the sitemap")}
+                    </span>
+                    <p class="text-xs text-base-content/60 mt-1">
+                      {gettext(
+                        "With a public route, the sitemap lists every published record of this entity unless this is ticked."
+                      )}
+                      <%= if Entities.public_form_used?(@entity.settings) do %>
+                        {gettext(
+                          "Public form submissions are stored as published records too, so this entity is left out by default."
+                        )}
+                      <% end %>
+                    </p>
+                  </div>
+                </label>
+              </div>
+              <%= if Entities.sitemap_excluded_by_default?(@entity) do %>
+                <div id="entity-sitemap-exclude-default-notice" class="alert alert-info text-sm">
+                  <.icon name="hero-information-circle" class="w-5 h-5" />
+                  <span>
+                    {gettext(
+                      "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
+                    )}
+                  </span>
+                </div>
+              <% end %>
             </div>
           </div>
 
@@ -2564,43 +2606,6 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                   </div>
                 </label>
               </div>
-
-              <%= if Entities.public_form_used?(@entity.settings) do %>
-                <div class="fieldset">
-                  <label class="label cursor-pointer justify-start gap-4 whitespace-normal">
-                    <input
-                      type="checkbox"
-                      id="entity-sitemap-exclude"
-                      name="sitemap_exclude"
-                      class="checkbox checkbox-primary"
-                      checked={Entities.sitemap_excluded?(@entity)}
-                      phx-click="toggle_security_setting"
-                      phx-value-setting="sitemap_exclude"
-                      disabled={@readonly?}
-                    />
-                    <div class="min-w-0">
-                      <span class="font-semibold">
-                        {gettext("Keep this entity's records out of the sitemap")}
-                      </span>
-                      <p class="text-xs text-base-content/60 mt-1">
-                        {gettext(
-                          "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
-                        )}
-                      </p>
-                    </div>
-                  </label>
-                </div>
-                <%= if Entities.sitemap_excluded_by_default?(@entity) do %>
-                  <div id="entity-sitemap-exclude-default-notice" class="alert alert-info text-sm">
-                    <.icon name="hero-information-circle" class="w-5 h-5" />
-                    <span>
-                      {gettext(
-                        "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
-                      )}
-                    </span>
-                  </div>
-                <% end %>
-              <% end %>
 
               <%= if get_in(@entity.settings, ["public_form_enabled"]) do %>
                 <div class="divider"></div>

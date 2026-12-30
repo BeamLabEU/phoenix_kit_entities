@@ -297,3 +297,13 @@ msgstr "die Datei '%{name}' konnte nicht gelesen werden: %{reason}"
 #, elixir-autogen, elixir-format
 msgid "Clear the search and status filter to reorder records by dragging."
 msgstr "Leeren Sie die Suche und den Statusfilter, um Datensätze per Ziehen neu zu ordnen."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex:2390
+#, elixir-autogen, elixir-format
+msgid "With a public route, the sitemap lists every published record of this entity unless this is ticked."
+msgstr "Mit einer öffentlichen Route listet die Sitemap jeden veröffentlichten Datensatz dieser Entität auf, außer wenn dies angehakt ist."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex:2394
+#, elixir-autogen, elixir-format
+msgid "Public form submissions are stored as published records too, so this entity is left out by default."
+msgstr "Einsendungen über das öffentliche Formular werden ebenfalls als veröffentlichte Datensätze gespeichert, daher wird diese Entität standardmäßig ausgelassen."

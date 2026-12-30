@@ -3200,10 +3200,6 @@ msgid "Keep this entity's records out of the sitemap"
 msgstr ""
 
 #: lib/phoenix_kit_entities/web/entity_form.ex
-msgid "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
-msgstr ""
-
-#: lib/phoenix_kit_entities/web/entity_form.ex
 msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
 msgstr ""
 
@@ -3218,4 +3214,14 @@ msgstr ""
 #: lib/phoenix_kit_entities/web/data_navigator.ex:1537
 #, elixir-autogen, elixir-format
 msgid "Clear the search and status filter to reorder records by dragging."
+msgstr ""
+
+#: lib/phoenix_kit_entities/web/entity_form.ex:2390
+#, elixir-autogen, elixir-format
+msgid "With a public route, the sitemap lists every published record of this entity unless this is ticked."
+msgstr ""
+
+#: lib/phoenix_kit_entities/web/entity_form.ex:2394
+#, elixir-autogen, elixir-format
+msgid "Public form submissions are stored as published records too, so this entity is left out by default."
 msgstr ""

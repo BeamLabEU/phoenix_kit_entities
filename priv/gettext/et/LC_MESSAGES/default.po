@@ -3200,10 +3200,6 @@ msgid "Keep this entity's records out of the sitemap"
 msgstr "Jäta selle üksuse kirjed saidikaardist välja"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex
-msgid "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
-msgstr "Saadetud vormid salvestatakse avaldatud kirjetena. Avaliku marsruudi korral loetleb saidikaart kõik avaldatud kirjed, kui see pole märgitud."
-
-#: lib/phoenix_kit_entities/web/entity_form.ex
 msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
 msgstr "Selle üksuse avaliku vormi kaudu saadetud kirjeid saidikaardil enam ei loetleta. Nende uuesti loetlemiseks eemaldage märge valikult \"Jäta selle üksuse kirjed saidikaardist välja\"."
 
@@ -3219,3 +3215,13 @@ msgstr "faili '%{name}' lugemine ebaõnnestus: %{reason}"
 #, elixir-autogen, elixir-format
 msgid "Clear the search and status filter to reorder records by dragging."
 msgstr "Kirjete lohistamisega ümberjärjestamiseks tühjendage otsing ja olekufilter."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex:2390
+#, elixir-autogen, elixir-format
+msgid "With a public route, the sitemap lists every published record of this entity unless this is ticked."
+msgstr "Avaliku marsruudi korral loetleb saidikaart kõik selle olemi avaldatud kirjed, kui see pole märgitud."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex:2394
+#, elixir-autogen, elixir-format
+msgid "Public form submissions are stored as published records too, so this entity is left out by default."
+msgstr "Avaliku vormi kaudu saadetud andmed salvestatakse samuti avaldatud kirjetena, seega jäetakse see olem vaikimisi välja."
