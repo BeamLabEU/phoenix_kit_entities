@@ -679,11 +679,18 @@ defmodule PhoenixKitEntities.Web.EntityFormLiveTest do
       assert html =~ ~s(id="entity-sitemap-exclude-default-notice")
     end
 
-    test "an entity that never had a public form shows no sitemap box", %{conn: conn} = ctx do
+    test "an entity that never had a public form can keep its records out of the sitemap too",
+         %{conn: conn} = ctx do
       conn = put_test_scope(conn, fake_scope(user_uuid: ctx.actor_uuid))
-      {:ok, _view, html} = live(conn, "/en/admin/entities/#{ctx.entity.uuid}/edit")
+      {:ok, view, html} = live(conn, "/en/admin/entities/#{ctx.entity.uuid}/edit")
 
-      refute html =~ ~s(id="entity-sitemap-exclude")
+      assert html =~ ~s(id="entity-sitemap-exclude")
+      refute sitemap_checkbox_tag(html) =~ "checked"
+      refute html =~ ~s(id="entity-sitemap-exclude-default-notice")
+
+      html = render_hook(view, "toggle_security_setting", %{"setting" => "sitemap_exclude"})
+      assert :sys.get_state(view.pid).socket.assigns.entity.settings["sitemap_exclude"] == true
+      assert sitemap_checkbox_tag(html) =~ "checked"
     end
 
     test "warns while a required field is not on the public form", %{conn: conn} = ctx do

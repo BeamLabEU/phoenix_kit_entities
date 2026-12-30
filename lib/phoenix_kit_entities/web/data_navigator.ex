@@ -67,6 +67,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
       |> assign(:relation_ref_counts, %{})
       |> assign(:record_depths, %{})
       |> assign(:reorderable?, false)
+      |> assign(:reorder_hint?, false)
 
     {:ok, socket}
   end
@@ -878,15 +879,25 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
     # other row alone, so a drag on a filtered slice (status, search, Trash)
     # would scramble the entity's real order. Reordering is offered on the
     # whole, unfiltered list only.
-    reorderable? =
-      not is_nil(entity) and status == "all" and String.trim(search_term) == "" and
-        length(records) > 1
+    {reorderable?, reorder_hint?} = reorder_flags(entity, status, search_term, records)
 
     socket
     |> assign(:entity_data_records, records)
     |> assign(:record_depths, depths)
     |> assign(:reorderable?, reorderable?)
+    |> assign(:reorder_hint?, reorder_hint?)
     |> assign_relation_info(records)
+  end
+
+  # Whether the list can be reordered, and whether to say why it can't: the
+  # handles vanish under a filter, and the hint says so (not in Trash, which
+  # is never reordered).
+  defp reorder_flags(nil, _status, _search_term, _records), do: {false, false}
+
+  defp reorder_flags(_entity, status, search_term, records) do
+    several? = length(records) > 1
+    reorderable? = status == "all" and String.trim(search_term) == "" and several?
+    {reorderable?, not reorderable? and status != "trashed" and several?}
   end
 
   # Relation fields show titles, not uuids (one query for all the rows),
@@ -1521,6 +1532,14 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
           </div>
         <% else %>
           <%!-- Data Records View --%>
+          <p
+            :if={@reorder_hint?}
+            id="reorder-filter-hint"
+            class="text-xs text-base-content/60 mb-2 flex items-center gap-1"
+          >
+            <.icon name="hero-information-circle" class="w-4 h-4 shrink-0" />
+            {gettext("Clear the search and status filter to reorder records by dragging.")}
+          </p>
           <%= if @view_mode == "table" do %>
             <%!-- Table View --%>
             <.table_default variant="zebra" size="sm">

@@ -3205,10 +3205,6 @@ msgid "Keep this entity's records out of the sitemap"
 msgstr "Не включать записи этой сущности в карту сайта"
 
 #: lib/phoenix_kit_entities/web/entity_form.ex
-msgid "Submissions are stored as published records. With a public route, the sitemap lists every published record unless this is ticked."
-msgstr "Отправленные формы сохраняются как опубликованные записи. При наличии публичного маршрута карта сайта перечисляет все опубликованные записи, если этот флажок не отмечен."
-
-#: lib/phoenix_kit_entities/web/entity_form.ex
 msgid "Submissions from this entity's public form are no longer listed in the sitemap. Untick \"Keep this entity's records out of the sitemap\" to list them again."
 msgstr "Записи, отправленные через публичную форму этой сущности, больше не включаются в карту сайта. Снимите флажок \"Не включать записи этой сущности в карту сайта\", чтобы снова включить их."
 
@@ -3219,3 +3215,18 @@ msgstr "файл '%{name}' не удалось декодировать: %{reaso
 #: lib/phoenix_kit_entities/errors.ex
 msgid "the file '%{name}' could not be read: %{reason}"
 msgstr "файл '%{name}' не удалось прочитать: %{reason}"
+
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1537
+#, elixir-autogen, elixir-format
+msgid "Clear the search and status filter to reorder records by dragging."
+msgstr "Очистите поиск и фильтр статуса, чтобы менять порядок записей перетаскиванием."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex:2390
+#, elixir-autogen, elixir-format
+msgid "With a public route, the sitemap lists every published record of this entity unless this is ticked."
+msgstr "При публичном маршруте карта сайта перечисляет каждую опубликованную запись этой сущности, если это не отмечено."
+
+#: lib/phoenix_kit_entities/web/entity_form.ex:2394
+#, elixir-autogen, elixir-format
+msgid "Public form submissions are stored as published records too, so this entity is left out by default."
+msgstr "Отправки публичной формы тоже сохраняются как опубликованные записи, поэтому эта сущность по умолчанию исключена."
