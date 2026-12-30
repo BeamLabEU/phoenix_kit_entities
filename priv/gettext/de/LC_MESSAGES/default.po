@@ -292,3 +292,8 @@ msgstr "die Datei '%{name}' konnte nicht dekodiert werden: %{reason}"
 #: lib/phoenix_kit_entities/errors.ex
 msgid "the file '%{name}' could not be read: %{reason}"
 msgstr "die Datei '%{name}' konnte nicht gelesen werden: %{reason}"
+
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1537
+#, elixir-autogen, elixir-format
+msgid "Clear the search and status filter to reorder records by dragging."
+msgstr "Leeren Sie die Suche und den Statusfilter, um Datensätze per Ziehen neu zu ordnen."

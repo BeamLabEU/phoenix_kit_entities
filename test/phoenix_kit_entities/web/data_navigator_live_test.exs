@@ -838,6 +838,8 @@ defmodule PhoenixKitEntities.Web.DataNavigatorLiveTest do
       {:ok, view, html} = live(conn, navigator_url(ctx.entity, status: "published"))
 
       refute html =~ "Drag to reorder"
+      # ...and says why the handles are gone.
+      assert html =~ "Clear the search and status filter to reorder records by dragging."
 
       # `reorder/3` numbers only the submitted rows, so this used to put r2
       # and r1 at 1 and 2, tied with the filtered-out r3.
@@ -853,6 +855,7 @@ defmodule PhoenixKitEntities.Web.DataNavigatorLiveTest do
       {:ok, _view, html} = live(conn, navigator_url(ctx.entity))
 
       assert html =~ "Drag to reorder"
+      refute html =~ "reorder-filter-hint"
     end
 
     test "malformed payload (no ordered_ids) flashes error without crashing",

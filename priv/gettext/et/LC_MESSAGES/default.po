@@ -3214,3 +3214,8 @@ msgstr "faili '%{name}' dekodeerimine ebaõnnestus: %{reason}"
 #: lib/phoenix_kit_entities/errors.ex
 msgid "the file '%{name}' could not be read: %{reason}"
 msgstr "faili '%{name}' lugemine ebaõnnestus: %{reason}"
+
+#: lib/phoenix_kit_entities/web/data_navigator.ex:1537
+#, elixir-autogen, elixir-format
+msgid "Clear the search and status filter to reorder records by dragging."
+msgstr "Kirjete lohistamisega ümberjärjestamiseks tühjendage otsing ja olekufilter."
