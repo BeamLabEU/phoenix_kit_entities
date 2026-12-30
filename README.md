@@ -487,13 +487,16 @@ is not, and visitors then get "This form cannot be submitted right now"
 instead of a form they cannot complete.
 
 Submissions are stored as `published` records (a flagged one as `draft`).
-With a public route, the sitemap lists every published record, so the form
-settings offer "Keep this entity's records out of the sitemap"
-(`settings["sitemap_exclude"]`). It is ticked when the public form is first
-enabled. An entity with no saved choice is left out of the sitemap when it has,
-or once had, a public form (a form switched off keeps its submissions), and the
-form settings say so; an entity that never had a public form is listed as
-before. Unticking the box saves `false` and lists the records again. Leaving
+With a public route, the sitemap lists every published record, so System
+Settings in the entity editor offers "Keep this entity's records out of the
+sitemap" (`settings["sitemap_exclude"]`) for every entity, with or without a
+public form. It is ticked when the public form is first enabled. An entity with
+no saved choice is left out of the sitemap when it has, or once had, a public
+form (a form switched off keeps its submissions), and a notice under the box
+says so; an entity that never had a public form is listed. Unticking the box
+lists the records again: it saves `false` for an entity that has, or had, a
+public form, and removes the saved choice for any other, so a form enabled
+later still starts out of the sitemap. Leaving
 records out of the sitemap does not hide them: their URLs still open for
 anyone who has them. No record is changed or deleted either way.
 

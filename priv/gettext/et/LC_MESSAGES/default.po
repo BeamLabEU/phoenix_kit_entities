@@ -3219,9 +3219,9 @@ msgstr "Kirjete lohistamisega ümberjärjestamiseks tühjendage otsing ja olekuf
 #: lib/phoenix_kit_entities/web/entity_form.ex:2390
 #, elixir-autogen, elixir-format
 msgid "With a public route, the sitemap lists every published record of this entity unless this is ticked."
-msgstr "Avaliku marsruudi korral loetleb saidikaart kõik selle olemi avaldatud kirjed, kui see pole märgitud."
+msgstr "Avaliku marsruudi korral loetleb saidikaart kõik selle üksuse avaldatud kirjed, kui see pole märgitud."
 
 #: lib/phoenix_kit_entities/web/entity_form.ex:2394
 #, elixir-autogen, elixir-format
 msgid "Public form submissions are stored as published records too, so this entity is left out by default."
-msgstr "Avaliku vormi kaudu saadetud andmed salvestatakse samuti avaldatud kirjetena, seega jäetakse see olem vaikimisi välja."
+msgstr "Avaliku vormi kaudu saadetud andmed salvestatakse samuti avaldatud kirjetena, seega jäetakse see üksus vaikimisi välja."
