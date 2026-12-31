@@ -719,22 +719,10 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
               <div>
                 <h3 class="text-lg font-semibold mb-4">{gettext("Quick Stats")}</h3>
                 <div class="grid grid-cols-2 gap-4">
-                  <div class="stat bg-base-200 rounded p-3">
-                    <div class="stat-title text-xs">{gettext("Entities")}</div>
-                    <div class="stat-value text-lg">{@entities_stats.total_entities}</div>
-                  </div>
-                  <div class="stat bg-base-200 rounded p-3">
-                    <div class="stat-title text-xs">{gettext("Data Records")}</div>
-                    <div class="stat-value text-lg">{@entities_stats.total_data_records}</div>
-                  </div>
-                  <div class="stat bg-base-200 rounded p-3">
-                    <div class="stat-title text-xs">{gettext("Published")}</div>
-                    <div class="stat-value text-lg">{@entities_stats.published_records}</div>
-                  </div>
-                  <div class="stat bg-base-200 rounded p-3">
-                    <div class="stat-title text-xs">{gettext("Drafts")}</div>
-                    <div class="stat-value text-lg">{@entities_stats.draft_records}</div>
-                  </div>
+                  <.stat_card variant="plain" compact title={gettext("Entities")} value={@entities_stats.total_entities} />
+                  <.stat_card variant="plain" compact title={gettext("Data Records")} value={@entities_stats.total_data_records} />
+                  <.stat_card variant="plain" compact title={gettext("Published")} value={@entities_stats.published_records} />
+                  <.stat_card variant="plain" compact title={gettext("Drafts")} value={@entities_stats.draft_records} />
                 </div>
               </div>
             </div>
@@ -980,10 +968,11 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
                 </table>
               </div>
             <% else %>
-              <div class="text-center py-8 text-base-content/50">
-                <.icon name="hero-inbox" class="w-12 h-12 mx-auto mb-2" />
-                <p>{gettext("No entities defined yet")}</p>
-              </div>
+              <.empty_state
+                title={gettext("No entities defined yet")}
+                icon="hero-inbox"
+                class="py-8"
+              />
             <% end %>
 
             <%!-- Export Info Footer --%>
@@ -1022,38 +1011,47 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
 
         <%!-- Import Modal --%>
         <%= if @show_import_modal do %>
-          <div class="modal modal-open">
-            <div class="modal-box max-w-4xl max-h-[90vh]">
-              <h3 class="font-bold text-lg mb-4">
-                <.icon name="hero-arrow-down-tray" class="w-5 h-5 mr-2 inline" />
-                {gettext("Import Entities")}
-              </h3>
+          <.modal
+            show={@show_import_modal}
+            on_close="hide_import_modal"
+            id="entities-import-modal"
+            max_width="4xl"
+            max_height="75vh"
+          >
+            <:title>
+              <.icon name="hero-arrow-down-tray" class="w-5 h-5" />
+              {gettext("Import Entities")}
+            </:title>
 
               <%= if @import_preview do %>
                 <%!-- Summary Stats --%>
                 <div class="grid grid-cols-2 gap-4 mb-4">
-                  <div class="stat bg-base-200 rounded p-3">
-                    <div class="stat-title text-xs">{gettext("Definitions")}</div>
-                    <div class="stat-value text-lg">{@import_preview.summary.definitions.total}</div>
-                    <div class="stat-desc">
-                      {gettext("%{new} new, %{identical} identical, %{conflicts} changed",
+                  <.stat_card
+                    variant="plain"
+                    compact
+                    title={gettext("Definitions")}
+                    value={@import_preview.summary.definitions.total}
+                    subtitle={
+                      gettext("%{new} new, %{identical} identical, %{conflicts} changed",
                         new: @import_preview.summary.definitions.new,
                         identical: @import_preview.summary.definitions.identical,
                         conflicts: @import_preview.summary.definitions.conflicts
-                      )}
-                    </div>
-                  </div>
-                  <div class="stat bg-base-200 rounded p-3">
-                    <div class="stat-title text-xs">{gettext("Data Records")}</div>
-                    <div class="stat-value text-lg">{@import_preview.summary.data.total}</div>
-                    <div class="stat-desc">
-                      {gettext("%{new} new, %{identical} identical, %{conflicts} changed",
+                      )
+                    }
+                  />
+                  <.stat_card
+                    variant="plain"
+                    compact
+                    title={gettext("Data Records")}
+                    value={@import_preview.summary.data.total}
+                    subtitle={
+                      gettext("%{new} new, %{identical} identical, %{conflicts} changed",
                         new: @import_preview.summary.data.new,
                         identical: @import_preview.summary.data.identical,
                         conflicts: @import_preview.summary.data.conflicts
-                      )}
-                    </div>
-                  </div>
+                      )
+                    }
+                  />
                 </div>
 
                 <%!-- Entity Tabs --%>
@@ -1290,7 +1288,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
                 </div>
               <% end %>
 
-              <div class="modal-action">
+            <:actions>
                 <button class="btn btn-ghost" phx-click="hide_import_modal">
                   {gettext("Cancel")}
                 </button>
@@ -1313,10 +1311,8 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
                   <.icon name="hero-arrow-down-tray" class="w-4 h-4 mr-1" />
                   {gettext("Import All Entities")}
                 </button>
-              </div>
-            </div>
-            <div class="modal-backdrop" phx-click="hide_import_modal"></div>
-          </div>
+            </:actions>
+          </.modal>
         <% end %>
       </div>
     """
