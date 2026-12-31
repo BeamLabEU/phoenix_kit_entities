@@ -58,9 +58,13 @@ defmodule PhoenixKitEntities.Migrations do
 
   use Ecto.Migration
 
+  alias PhoenixKit.Migrations.ModuleChain
+
   @current_version 3
   @marker_prefix "pkn_schema:"
   @version_table "phoenix_kit_entities"
+  # A namespaced marker; a table without one (or with a foreign comment) reads 0.
+  @marker [marker_prefix: @marker_prefix]
 
   @doc "The chain version this code ships."
   @spec current_version() :: pos_integer()
@@ -76,11 +80,8 @@ defmodule PhoenixKitEntities.Migrations do
   is the caller-safe form).
   """
   @spec migrated_version(keyword() | map()) :: non_neg_integer()
-  def migrated_version(opts \\ []) do
-    prefix = validated_prefix(opts)
-    %{rows: rows} = repo().query!(marker_query(), [prefix])
-    rows |> List.first() |> marker_to_version()
-  end
+  def migrated_version(opts \\ []),
+    do: ModuleChain.migrated_version(@version_table, opts, @marker)
 
   @doc """
   The applied chain version, read OUTSIDE a migration — the protocol shape
@@ -89,28 +90,18 @@ defmodule PhoenixKitEntities.Migrations do
   A marker-less table (or one carrying someone else's prose comment) reads as
   `0`: the pre-chain, core-baseline shape. An unusable prefix RAISES rather
   than reporting `0` — "not installed" and "you gave me a prefix I cannot
-  query" must not look the same to the update task. Everything else degrades
-  to `0`; `catch :exit` matters as much as `rescue`, because a dead connection
-  pool exits rather than raising.
+  query" must not look the same to the update task. Read through core's
+  `PhoenixKit.Migrations.ModuleChain`, so a catalog that cannot be read (a query
+  error, a dead connection pool) raises too, never answers `0`.
   """
   @spec migrated_version_runtime(keyword() | map()) :: non_neg_integer()
-  def migrated_version_runtime(opts \\ []) do
-    prefix = validated_prefix(opts)
-
-    case PhoenixKit.RepoHelper.repo().query(marker_query(), [prefix]) do
-      {:ok, %{rows: rows}} -> rows |> List.first() |> marker_to_version()
-      _ -> 0
-    end
-  rescue
-    e in ArgumentError -> reraise e, __STACKTRACE__
-    _ -> 0
-  catch
-    :exit, _ -> 0
-  end
+  def migrated_version_runtime(opts \\ []),
+    do: ModuleChain.migrated_version_runtime(@version_table, opts, @marker)
 
   @doc "Adopts (or, on a core baseline that no longer ships them, creates) the tables. Idempotent."
   @spec up(keyword() | map()) :: :ok
-  def up(opts \\ []), do: opts |> validated_prefix() |> up_statements() |> Enum.each(&execute/1)
+  def up(opts \\ []),
+    do: opts |> ModuleChain.prefix!() |> up_statements() |> Enum.each(&execute/1)
 
   @doc """
   Rolls the marker back to `:version` in `opts` (default `0`). Never drops a
@@ -118,14 +109,14 @@ defmodule PhoenixKitEntities.Migrations do
   """
   @spec down(keyword() | map()) :: :ok
   def down(opts \\ []) do
-    prefix = validated_prefix(opts)
+    prefix = ModuleChain.prefix!(opts)
     prefix |> down_statements(target_version(opts)) |> Enum.each(&execute/1)
   end
 
   @doc "The SQL `up/1` executes, as data (so the shape can be test-pinned)."
   @spec up_statements(String.t()) :: [String.t()]
   def up_statements(prefix \\ "public") do
-    prefix = validated_prefix(prefix: prefix)
+    prefix = ModuleChain.prefix!(prefix: prefix)
     p = "#{prefix}."
 
     List.flatten([
@@ -283,7 +274,7 @@ defmodule PhoenixKitEntities.Migrations do
   @doc "The SQL `down/1` executes, as data (marker bookkeeping only)."
   @spec down_statements(String.t(), non_neg_integer()) :: [String.t()]
   def down_statements(prefix \\ "public", target \\ 0) when is_integer(target) and target >= 0 do
-    prefix = validated_prefix(prefix: prefix)
+    prefix = ModuleChain.prefix!(prefix: prefix)
     p = "#{prefix}."
 
     if target > 0,
@@ -320,40 +311,5 @@ defmodule PhoenixKitEntities.Migrations do
     END
     $$
     """
-  end
-
-  defp marker_query do
-    """
-    SELECT d.description
-    FROM pg_class c
-    JOIN pg_namespace n ON n.oid = c.relnamespace
-    LEFT JOIN pg_description d
-      ON d.objoid = c.oid AND d.objsubid = 0 AND d.classoid = 'pg_class'::regclass
-    WHERE n.nspname = $1 AND c.relname = '#{@version_table}' AND c.relkind = 'r'
-    """
-  end
-
-  defp marker_to_version([@marker_prefix <> n]) do
-    case Integer.parse(n) do
-      {v, ""} when v >= 0 -> v
-      _ -> 0
-    end
-  end
-
-  defp marker_to_version(_), do: 0
-
-  defp validated_prefix(opts) do
-    prefix =
-      case opts do
-        opts when is_list(opts) -> Keyword.get(opts, :prefix) || "public"
-        %{prefix: prefix} when is_binary(prefix) -> prefix
-        _ -> "public"
-      end
-
-    unless prefix =~ ~r/^[a-zA-Z_][a-zA-Z0-9_]*$/ do
-      raise ArgumentError, "invalid schema prefix: #{inspect(prefix)}"
-    end
-
-    prefix
   end
 end
