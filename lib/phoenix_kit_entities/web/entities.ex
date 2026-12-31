@@ -346,7 +346,7 @@ defmodule PhoenixKitEntities.Web.Entities do
               <.table_default variant="zebra" size="sm">
                 <.table_default_header>
                   <.table_default_row>
-                    <.table_default_header_cell :if={length(@entities) > 1} class="w-8"></.table_default_header_cell>
+                    <.drag_handle_header_cell :if={length(@entities) > 1} />
                     <.table_default_header_cell>{gettext("Entity")}</.table_default_header_cell>
                     <.table_default_header_cell>{gettext("Status")}</.table_default_header_cell>
                     <.table_default_header_cell>{gettext("Fields")}</.table_default_header_cell>
@@ -356,24 +356,14 @@ defmodule PhoenixKitEntities.Web.Entities do
                     </.table_default_header_cell>
                   </.table_default_row>
                 </.table_default_header>
-                <tbody
+                <.sortable_tbody
                   id="entities-table-body"
-                  data-sortable="true"
-                  data-sortable-event="reorder_entities"
-                  data-sortable-items=".sortable-item"
+                  event="reorder_entities"
                   data-sortable-hide-source="false"
-                  data-sortable-handle=".pk-drag-handle"
-                  phx-hook="SortableGrid"
                 >
                   <%= for entity <- @entities do %>
-                    <.table_default_row class="sortable-item" data-id={entity.uuid}>
-                      <.table_default_cell
-                        :if={length(@entities) > 1}
-                        class="pk-drag-handle cursor-grab active:cursor-grabbing text-base-content/30 hover:text-base-content/70 transition-colors"
-                        title={gettext("Drag to reorder")}
-                      >
-                        <.icon name="hero-bars-3" class="w-4 h-4" />
-                      </.table_default_cell>
+                    <.sortable_row item_id={entity.uuid}>
+                      <.drag_handle_cell :if={length(@entities) > 1} />
                       <.table_default_cell>
                         <.link
                           navigate={
@@ -453,9 +443,9 @@ defmodule PhoenixKitEntities.Web.Entities do
                           <.entity_lifecycle_menu_items entity={entity} />
                         </.table_row_menu>
                       </.table_default_cell>
-                    </.table_default_row>
+                    </.sortable_row>
                   <% end %>
-                </tbody>
+                </.sortable_tbody>
               </.table_default>
             </div>
           <% end %>

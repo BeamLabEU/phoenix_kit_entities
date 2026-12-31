@@ -364,23 +364,21 @@ defmodule PhoenixKitEntities.Web.FormStateRulesLiveTest do
       |> Enum.count()
     end
 
-    test "the field editor closes from a sibling backdrop, never from an ancestor of its inputs",
+    test "the field editor is core's modal, never closed from an ancestor of its inputs",
          %{conn: conn} = ctx do
       {:ok, view, _html} =
         live(as(conn, ctx.acting), "/en/admin/entities/#{ctx.entity.uuid}/edit")
 
       html = render_hook(view, "add_field", %{})
 
-      assert has_element?(view, ~s(.modal.modal-open > .modal-box input[name="field[label]"]))
-
       assert has_element?(
                view,
-               ~s(.modal.modal-open > .modal-box + .modal-backdrop[phx-click="cancel_field"])
+               ~s(dialog#entity-field-modal[phx-hook="PkDialog"][data-close-event="cancel_field"] .modal-box input[name="field[label]"])
              )
 
       assert ancestors_with_click(html, ~s(input[name="field[label]"]), "cancel_field") == 0
 
-      view |> element(~s(.modal-backdrop[phx-click="cancel_field"])) |> render_click()
+      view |> element(~s(#entity-field-modal button[phx-click="cancel_field"])) |> render_click()
       refute has_element?(view, ~s(input[name="field[label]"]))
     end
 

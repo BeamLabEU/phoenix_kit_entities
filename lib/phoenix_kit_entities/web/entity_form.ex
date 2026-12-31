@@ -3538,15 +3538,20 @@ defmodule PhoenixKitEntities.Web.EntityForm do
 
         <%!-- Field Form Modal --%>
         <%= if @show_field_form do %>
-          <%!-- The backdrop is a SIBLING of the box, not its parent. A click
-               goes to the nearest common ancestor of the press and the release,
-               so a handler on the wrapper also fires for a text selection that
-               starts in a field and is let go outside the box. --%>
-          <div class="modal modal-open">
-            <div class="modal-box w-11/12 max-w-2xl">
-              <h3 class="font-bold text-lg mb-4">
-                {if @editing_field_index, do: gettext("Edit Field"), else: gettext("Add New Field")}
-              </h3>
+          <%!-- Core's <.modal>: no close handler sits on an ancestor of the
+               inputs (a click goes to the nearest common ancestor of the press
+               and the release, so one there would also fire for a text
+               selection let go outside the box). Esc and the backdrop go
+               through its PkDialog hook, which also guards typed input. --%>
+          <.modal
+            show={@show_field_form}
+            on_close="cancel_field"
+            id="entity-field-modal"
+            max_width="2xl"
+          >
+            <:title>
+              {if @editing_field_index, do: gettext("Edit Field"), else: gettext("Add New Field")}
+            </:title>
 
               <%!-- Field Error Alert --%>
               <%= if @field_error do %>
@@ -3867,9 +3872,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                   </button>
                 </div>
               </.form>
-            </div>
-            <div class="modal-backdrop" phx-click="cancel_field"></div>
-          </div>
+          </.modal>
         <% end %>
 
         <%!-- Icon Picker Modal --%>
