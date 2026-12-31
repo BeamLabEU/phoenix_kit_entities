@@ -52,6 +52,16 @@ defmodule PhoenixKitEntities.MigrationsVersionTest do
     assert Chain.migrated_version_runtime() == Chain.current_version()
   end
 
+  test "a catalog that cannot be read raises instead of reading 0" do
+    VersionRepo.put_dynamic_repo(:no_such_repo)
+
+    assert_raise PhoenixKit.Migrations.ModuleChain.UnreadableError, fn ->
+      Chain.migrated_version_runtime()
+    end
+  after
+    VersionRepo.put_dynamic_repo(VersionRepo)
+  end
+
   test "an invalid prefix raises instead of reading 0" do
     assert_raise ArgumentError, fn -> Chain.migrated_version_runtime(prefix: "bad prefix") end
   end

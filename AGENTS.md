@@ -11,8 +11,8 @@ the `PhoenixKit.Module` behaviour, so a host app gets the admin UI, settings,
 permissions, migrations and routes by adding the dependency — no wiring.
 
 - **Depends on:** `phoenix_kit` `>= 3.15.0 and < 4.0.0` (Hex; floor 3.15.0 —
-  the core release 0.11.0 is built and tested against; the public form's
-  Turnstile option alone needs 3.7.0+ — ceiling open through core 3.x),
+  `Migrations` reads its version through core's `ModuleChain` and the admin
+  pages use components that arrived with it — ceiling open through core 3.x),
   `phoenix_live_view` `~> 1.0`, `gettext` `~> 1.0`. `lazy_html` is test-only (`Phoenix.LiveViewTest`'s HTML
   parser). No sibling `phoenix_kit_*` deps.
 - **Consumed by:** `phoenix_kit_catalogue` (attribute sets are MANAGED
@@ -131,8 +131,9 @@ Repo-local aliases:
   renders in English, as for any locale). The catalogues are
   **hand-maintained** — there is no
   `mix gettext.extract` step in this repo's workflow; add msgids by hand.
-  `uk` must carry every msgid of `default.pot` (`uk_locale_test.exs`), so a
-  new string needs its Ukrainian text in the same change.
+  `en`, `et`, `ru` and `uk` must carry every msgid of `default.pot`
+  (`gettext_catalogue_test.exs`, `uk_locale_test.exs`), so a new string needs
+  its text in all four in the same change.
   `gettext_noop/1` anchors extraction at definition sites (permission label,
   tab labels) so they survive rewording elsewhere. Three invariants are pinned
   by `gettext_catalogue_test.exs`: no `fuzzy` entry may ship (the compiler
@@ -151,7 +152,7 @@ Repo-local aliases:
 - **`enabled?/0` rescues exceptions AND catches `:exit`** and returns `false`
   (a sandbox shutdown exits rather than raising, and the DB may be absent).
   `safe_count/1` behind `get_config/0` uses the same pattern, and so does
-  `entities_children/1,2` — that one is core's `dynamic_children` callback, so
+  `entities_children/2` — that one is core's `dynamic_children` callback, so
   an uncaught exit there takes out every admin page render.
 - **`enable_system/1` and `disable_system/1`** use `module_key()` rather than a
   literal, and both log a `module.entities.{enabled,disabled}` activity row.
@@ -257,10 +258,9 @@ Repo-local aliases:
   LVs thread `lang: @current_locale`; `Web.EntityForm` and
   `Web.EntitiesSettings` intentionally read the raw primary language because
   they manage canonical identity.
-- **Sidebar locale propagation** — `entities_children/1` has no locale from the
-  dashboard registry, so it reads `Gettext.get_locale(PhoenixKitEntities.Gettext)`
-  at render time; `entities_children/2` takes an explicit locale from core
-  releases that pass one. The ETS cache is keyed by `{cache_key, locale}` and
+- **Sidebar locale propagation** — core's admin sidebar passes the page's locale
+  to `entities_children/2`; a `nil` one falls back to
+  `Gettext.get_locale(PhoenixKitEntities.Gettext)`. The ETS cache is keyed by `{cache_key, locale}` and
   `invalidate_entities_cache/0` uses `:ets.match_delete/2` to clear every
   locale variant on mutation.
 - **Public URL helpers** — `EntityData.public_path/3` and `public_url/3` build
@@ -598,8 +598,11 @@ Consequences, from the protocol in the `phoenix_kit_hello_world` README
   bump to reach databases already stamped.
 - `migrated_version_runtime/1` reports `0` for a marker-less table but RAISES
   on an unusable prefix — "not installed" and "you gave me a prefix I cannot
-  query" must not look the same to the update task. It rescues and catches
-  `:exit` (a dead pool exits rather than raising).
+  query" must not look the same to the update task. It reads through core's
+  `PhoenixKit.Migrations.ModuleChain`, which also raises (`UnreadableError`)
+  when the catalog cannot be read: a failed read answered with `0` would make
+  the update task write a migration that runs the chain from V1. Never wrap it
+  in a rescue.
 
 A host runs `PhoenixKit.Migrations.up()` plus `mix phoenix_kit.update` and gets
 the full schema. UUIDv7 primary keys throughout; the `uuid_generate_v7()`
@@ -693,11 +696,9 @@ It renders no inline `<script>` / `<style>` and no inline event handler today.
 - No inline event handlers (`onclick=`, `onerror=` …), in markup or in HTML the
   bundle builds: no nonce covers an attribute. Use a `phx-` binding, or a hook /
   listener in `priv/static/assets/phoenix_kit_entities.js`.
-- A new inline `<style>` / `<script>` carries the page's nonce. Core's
-  `PhoenixKitWeb.CSP.nonce/1` is newer than this module's core floor, so read it
-  through a feature-detecting helper (`Code.ensure_loaded?/1` +
-  `function_exported?/3` + `apply/3`, answering `nil` on an older core; reference:
-  `PhoenixKitComments.Web.CSP`). Never raise the core floor for it.
+- A new inline `<style>` / `<script>` carries the page's nonce:
+  `nonce={PhoenixKitWeb.CSP.nonce(:script)}` (or `:style`), called directly. The
+  core floor has it.
 - A `<style>` / `<script>` the bundle creates is stamped before insertion:
   `window.PhoenixKitInternals && window.PhoenixKitInternals.adoptStyle && window.PhoenixKitInternals.adoptStyle(el)`.
   The one exception is the Cloudflare Turnstile loader of the public form: a third
@@ -784,9 +785,3 @@ table.
   LICENSE`). A document a host application needs goes into the module's
   docs (`lib/phoenix_kit_entities/OVERVIEW.md`, `DEEP_DIVE.md`) or the README,
   never into `dev_docs/`.
-
-## TODOs
-
-- `entities_children/1` exists only for core releases that dispatch the 1-arity
-  `dynamic_children` callback. Once the floor is past releases that pass the
-  locale explicitly, delete it and keep `entities_children/2`.

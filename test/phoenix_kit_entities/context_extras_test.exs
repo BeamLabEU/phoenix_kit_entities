@@ -173,11 +173,12 @@ defmodule PhoenixKitEntities.ContextExtrasTest do
       assert result == :ok or is_tuple(result) or is_list(result) or is_atom(result)
     end
 
-    test "entities_children/1 + entities_children/2" do
-      result1 = Entities.entities_children(nil)
-      result2 = Entities.entities_children(nil, nil)
-      assert is_list(result1)
-      assert is_list(result2)
+    test "the sidebar's children callback takes the locale core passes" do
+      [tab] = Entities.admin_tabs()
+
+      assert is_function(tab.dynamic_children, 2)
+      assert is_list(tab.dynamic_children.(nil, "et"))
+      assert is_list(tab.dynamic_children.(nil, nil))
     end
   end
 

@@ -13,7 +13,6 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
   alias PhoenixKitEntities, as: Entities
   alias PhoenixKitEntities.Components.{EntityForm, LiveDataForm}
   alias PhoenixKitEntities.{EntityData, FormBuilder}
-  alias PhoenixKitEntities.Web.CoreLabels
 
   @types ~w(text textarea email url rich_text number decimal boolean date select radio
             checkbox image video file relation)
@@ -45,18 +44,6 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
     document
     |> labels()
     |> Enum.filter(&(&1 |> LazyHTML.query("p, span.fieldset-label") |> Enum.count() > 0))
-  end
-
-  # `<.translatable_field>` draws its own hint: it wraps from the core release
-  # that brings `wrap_label`, and this module cannot wrap it before that.
-  @core_hints ["Singular form (e.g.", "Plural form (e.g.", "snake_case identifier used"]
-
-  defp without_core_hints(labels) do
-    if CoreLabels.wraps?() do
-      labels
-    else
-      Enum.reject(labels, &String.contains?(LazyHTML.text(&1), @core_hints))
-    end
   end
 
   defp document(view), do: view |> render() |> LazyHTML.from_fragment()
@@ -235,7 +222,7 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
 
     test "the captions under the settings wrap", %{view: view} do
       assert has_element?(view, "label.whitespace-normal", "Form Description (Optional)")
-      explanations = view |> document() |> explanations() |> without_core_hints()
+      explanations = view |> document() |> explanations()
       assert explanations != []
       assert unwrapped(explanations) == []
     end
@@ -256,7 +243,7 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
           "field" => %{"type" => unquote(type), "label" => "Choices"}
         })
 
-        explanations = view |> document() |> explanations() |> without_core_hints()
+        explanations = view |> document() |> explanations()
         assert explanations != []
         assert unwrapped(explanations) == []
 
@@ -283,28 +270,8 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
     end
   end
 
-  # Stand-ins for a later core: what `wraps?/1` must survive.
-  defmodule NoComponents do
-  end
-
-  defmodule RenamedComponent do
-    def __components__, do: %{localized_field: %{attrs: [%{name: :wrap_label}]}}
-  end
-
-  defmodule WrappingComponent do
-    def __components__, do: %{translatable_field: %{attrs: [%{name: :wrap_label}]}}
-  end
-
-  test "asking core what it declares never brings a form down" do
-    refute CoreLabels.wraps?(NoComponents)
-    refute CoreLabels.wraps?(RenamedComponent)
-    refute CoreLabels.wraps?(NoSuchCoreModule)
-    assert CoreLabels.wraps?(WrappingComponent)
-  end
-
   # With several languages the title and slug fields are core's
-  # `<.translatable_field>`. It is asked to wrap its caption only where core
-  # has the attribute: elsewhere it would be rendered on the `<input>`.
+  # `<.translatable_field>`, asked to wrap its caption with `wrap_label`.
   describe "translatable fields" do
     setup %{conn: conn, admin: admin} do
       {:ok, _} = Languages.enable_system()
@@ -330,36 +297,21 @@ defmodule PhoenixKitEntities.Web.LabelWrapTest do
       refute render(view) =~ "wrap_label"
     end
 
-    @tag skip: !CoreLabels.wraps?() && "this core's translatable_field has no wrap_label"
-    test "the captions wrap on a core that can", %{conn: conn, entity: entity} do
+    test "the captions wrap", %{conn: conn, entity: entity} do
       {:ok, record_form, _html} = live(conn, "/en/admin/entities/label_wrap/data/new")
 
-      assert has_element?(
-               record_form,
-               "label.whitespace-normal[for='phoenix_kit_entity_data_slug']"
-             )
+      for field <- ~w(title slug) do
+        assert has_element?(
+                 record_form,
+                 "label.whitespace-normal[for='phoenix_kit_entity_data_#{field}']"
+               ),
+               field
+      end
 
       {:ok, editor, _html} = live(conn, "/en/admin/entities/#{entity.uuid}/edit")
 
       for field <- ~w(display_name display_name_plural name description) do
         assert has_element?(editor, "label.whitespace-normal[for='entities_#{field}']"), field
-      end
-    end
-
-    test "every one of them is told to wrap its caption" do
-      for {file, calls} <- [{"data_form.ex", 2}, {"entity_form.ex", 4}] do
-        source =
-          File.read!(Path.expand("../../../lib/phoenix_kit_entities/web/#{file}", __DIR__))
-
-        # The opening tag of each call: the slot and closing tags come after it.
-        tags =
-          ~r/<\.translatable_field\n.*?\n\s*\/?>\n/s
-          |> Regex.scan(source)
-          |> Enum.map(&hd/1)
-
-        assert length(tags) == calls, file
-
-        for tag <- tags, do: assert(tag =~ "{wrap_label()}", "#{file}: #{tag}")
       end
     end
   end

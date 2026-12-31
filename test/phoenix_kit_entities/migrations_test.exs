@@ -89,7 +89,7 @@ defmodule PhoenixKitEntities.MigrationsTest do
     end
 
     for s <- Migrations.up_statements("public"), s =~ ~r/ADD CONSTRAINT/ do
-      assert s =~ ~r/DO \$(?:pk_guard)?\$/ and s =~ ~r/IF NOT EXISTS/
+      assert s =~ ~r/DO \$pk_guard\$/ and s =~ ~r/IF NOT EXISTS/
     end
   end
 

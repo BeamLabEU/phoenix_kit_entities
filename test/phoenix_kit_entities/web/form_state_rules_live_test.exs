@@ -382,6 +382,24 @@ defmodule PhoenixKitEntities.Web.FormStateRulesLiveTest do
       refute has_element?(view, ~s(input[name="field[label]"]))
     end
 
+    test "a change made by a button guards the field editor against Esc", %{conn: conn} = ctx do
+      {:ok, view, _html} =
+        live(as(conn, ctx.acting), "/en/admin/entities/#{ctx.entity.uuid}/edit")
+
+      guarded = ~s(dialog#entity-field-modal[data-unsaved="true"])
+
+      render_hook(view, "add_field", %{})
+      refute has_element?(view, guarded)
+
+      render_hook(view, "add_option", %{})
+      assert has_element?(view, guarded)
+
+      render_hook(view, "cancel_field", %{})
+      render_hook(view, "edit_field", %{"index" => "0"})
+      assert has_element?(view, "dialog#entity-field-modal")
+      refute has_element?(view, guarded)
+    end
+
     test "the icon picker closes from a sibling backdrop, never from an ancestor of its search box",
          %{conn: conn} = ctx do
       {:ok, view, _html} =

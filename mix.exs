@@ -116,8 +116,8 @@ defmodule PhoenixKitEntities.MixProject do
   defp deps do
     [
       # PhoenixKit provides the Module behaviour and Settings API.
-      # Floor 3.15.0: the core this release is built and tested against
-      # (the public form's Turnstile option needs 3.7.0+ on its own).
+      # Floor 3.15.0: `PhoenixKit.Migrations.ModuleChain` and the components
+      # the admin pages use arrived with it.
       # Ceiling open through every core 3.x (see
       # test/core_pin_conformance_test.exs).
       pk_dep(:phoenix_kit, ">= 3.15.0 and < 4.0.0"),

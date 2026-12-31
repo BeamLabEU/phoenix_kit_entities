@@ -19,7 +19,6 @@ defmodule PhoenixKitEntities.Web.EntityForm do
   require Logger
 
   import PhoenixKitWeb.Components.MultilangForm
-  import PhoenixKitEntities.Web.CoreLabels, only: [wrap_label: 0]
 
   # The selects that set one security setting each. A `phx-change` on a select
   # delivers that select's own `name => value` (never a `phx-value-*`), so the
@@ -214,7 +213,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
       |> assign(:relations_allowed?, Relations.allowed?())
       |> assign(:show_field_form, false)
       |> assign(:editing_field_index, nil)
-      |> assign(:field_form, new_field_form())
+      |> open_field_form(new_field_form())
       |> assign(:field_error, nil)
       |> assign(:field_key_manually_set, false)
       |> assign(:show_icon_picker, false)
@@ -468,7 +467,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
         socket
         |> assign(:show_field_form, true)
         |> assign(:editing_field_index, nil)
-        |> assign(:field_form, new_field_form())
+        |> open_field_form(new_field_form())
         |> assign(:field_key_manually_set, false)
         |> assign(:field_error, nil)
         |> assign(:delete_confirm_index, nil)
@@ -488,7 +487,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
         socket
         |> assign(:show_field_form, true)
         |> assign(:editing_field_index, index)
-        |> assign(:field_form, normalize_field_form(field) || %{})
+        |> open_field_form(normalize_field_form(field))
         |> assign(:field_key_manually_set, true)
         |> assign(:field_error, nil)
 
@@ -1812,6 +1811,16 @@ defmodule PhoenixKitEntities.Web.EntityForm do
     }
   end
 
+  # The draft the field editor opens with, kept beside the one being edited:
+  # `<.modal unsaved>` compares the two, so a change made by a button (an option
+  # removed, a generated key) also guards Esc and the backdrop. The browser's
+  # own guard hears typing only.
+  defp open_field_form(socket, field_form) do
+    socket
+    |> assign(:field_form, field_form)
+    |> assign(:opened_field_form, field_form)
+  end
+
   defp normalize_field_form(nil), do: new_field_form()
 
   defp normalize_field_form(field) when is_map(field) do
@@ -2159,7 +2168,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     disabled={@readonly?}
                     class="w-full"
                     hint={gettext("Singular form (e.g., \"Brand\")")}
-                    {wrap_label()}
+                    wrap_label
                   />
 
                   <%!-- Entity Name (Plural) --%>
@@ -2180,7 +2189,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                     disabled={@readonly?}
                     class="w-full"
                     hint={gettext("Plural form (e.g., \"Brands\")")}
-                    {wrap_label()}
+                    wrap_label
                   />
                 </div>
 
@@ -2206,7 +2215,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                       do: gettext("Locked — the owning module keys on this slug"),
                       else: gettext("snake_case identifier used in the system")
                   }
-                  {wrap_label()}
+                  wrap_label
                 >
                   <:label_extra>
                     <%= if !@multilang_enabled || @current_lang == @primary_language do %>
@@ -2250,7 +2259,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
                   rows={3}
                   disabled={@readonly?}
                   class="w-full"
-                  {wrap_label()}
+                  wrap_label
                 />
               </.multilang_fields_wrapper>
             </div>
@@ -3548,6 +3557,7 @@ defmodule PhoenixKitEntities.Web.EntityForm do
             on_close="cancel_field"
             id="entity-field-modal"
             max_width="2xl"
+            unsaved={@field_form != @opened_field_form}
           >
             <:title>
               {if @editing_field_index, do: gettext("Edit Field"), else: gettext("Add New Field")}

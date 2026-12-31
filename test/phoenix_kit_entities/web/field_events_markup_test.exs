@@ -83,6 +83,22 @@ defmodule PhoenixKitEntities.Web.FieldEventsMarkupTest do
       assert has_element?(view, chosen.(second, "skip"))
       assert has_element?(view, chosen.(first, "overwrite"))
     end
+
+    # No keystroke in a submittable form announces these choices, so the
+    # server has to tell the dialog that Esc would lose them.
+    test "a changed choice guards the dialog, the defaults do not", %{view: view, name: name} do
+      guarded = ~s(dialog#entities-import-modal[data-unsaved="true"])
+
+      assert has_element?(view, "dialog#entities-import-modal")
+      refute has_element?(view, guarded)
+
+      view |> element("form#import-record-#{name}-1") |> render_change(%{"action" => "skip"})
+      assert has_element?(view, guarded)
+
+      render_hook(view, "hide_import_modal", %{})
+      render_hook(view, "show_import_modal", %{})
+      refute has_element?(view, guarded)
+    end
   end
 
   describe "entity form: a select field's option inputs" do

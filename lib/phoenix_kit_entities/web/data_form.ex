@@ -14,7 +14,6 @@ defmodule PhoenixKitEntities.Web.DataForm do
   require Logger
 
   import PhoenixKitWeb.Components.MultilangForm
-  import PhoenixKitEntities.Web.CoreLabels, only: [wrap_label: 0]
 
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Multilang
@@ -757,8 +756,8 @@ defmodule PhoenixKitEntities.Web.DataForm do
   # slug is still following the title, and for scripts it cannot romanize
   # (core's rule is locale-aware) it leaves the server's value alone.
   #
-  # Dynamic attrs for the same reason as live_debounce/0: phx-hook and
-  # data-* are not declared attributes of translatable_field.
+  # Dynamic attrs: phx-hook and data-* are not declared attributes of
+  # translatable_field.
   defp slug_mirror_attrs do
     %{"phx-hook" => "SlugFromTitle", "data-slug-target" => "#phoenix_kit_entity_data_slug"}
   end
@@ -1783,19 +1782,6 @@ defmodule PhoenixKitEntities.Web.DataForm do
   defp normalize_record_key(key) when is_binary(key), do: key
   defp normalize_record_key(key), do: to_string(key)
 
-  # `debounce: "0"` for the title, passed as a DYNAMIC attr rather than a
-  # literal one: `translatable_field` only gained the attribute in core
-  # after this module's released pin, and a literal would fail the
-  # compile gate until that release lands. An older core simply ignores
-  # the extra assign and keeps its hardcoded 300ms — the same graceful
-  # degradation the apply/3 guards give us on the data side.
-  #
-  # "0", not nil: phx-debounce CASCADES, and this form carries
-  # phx-debounce="500". Omitting the attribute inherits that 500ms — the
-  # opposite of live, and slower than the 300ms it replaced. Only an
-  # explicit value on the input overrides an ancestor's.
-  defp live_debounce, do: %{debounce: "0"}
-
   defp auto_generate_entity_slug(_entity_uuid, _record_uuid, title, _lang)
        when title in [nil, ""],
        do: ""
@@ -1913,8 +1899,9 @@ defmodule PhoenixKitEntities.Web.DataForm do
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <%!-- The slug beside this field is DERIVED from it, so
                           waiting 300ms for a typing pause reads as lag
-                          rather than as typing (Max, 2026-08-28) — see
-                          live_debounce/0 for why it is passed dynamically. --%>
+                          rather than as typing (Max, 2026-08-28).
+                          "0", not nil: phx-debounce cascades, and without a
+                          value of its own the input inherits the form's 500ms. --%>
                     <.translatable_field
                       field_name="title"
                       form_prefix="phoenix_kit_entity_data"
@@ -1929,9 +1916,9 @@ defmodule PhoenixKitEntities.Web.DataForm do
                       required
                       disabled={@readonly?}
                       class="w-full"
-                      {live_debounce()}
+                      debounce="0"
                       {slug_mirror_attrs()}
-                      {wrap_label()}
+                      wrap_label
                     />
 
                     <.translatable_field
@@ -1956,7 +1943,7 @@ defmodule PhoenixKitEntities.Web.DataForm do
                       }
                       secondary_hint={gettext("Leave empty to use the primary language slug")}
                       {slug_auto_attrs(@slug_auto?)}
-                      {wrap_label()}
+                      wrap_label
                     >
                       <:label_extra>
                         <button

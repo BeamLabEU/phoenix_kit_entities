@@ -1625,7 +1625,7 @@ defmodule PhoenixKitEntities do
         group: :admin_modules,
         subtab_display: :when_active,
         highlight_with_subtabs: false,
-        dynamic_children: &__MODULE__.entities_children/1,
+        dynamic_children: &__MODULE__.entities_children/2,
         gettext_backend: PhoenixKitEntities.Gettext,
         gettext_domain: "default"
       )
@@ -1656,15 +1656,10 @@ defmodule PhoenixKitEntities do
   @doc """
   Dynamic children function for Entities sidebar tabs.
 
-  Supports both arities:
-  - `entities_children(scope, locale)` — preferred when phoenix_kit core
-    (>= pending `dynamic_children/2` release) passes the current locale
-    explicitly to the sidebar callback.
-  - `entities_children(scope)` — fallback that reads the locale from
-    `Gettext.get_locale/1`. Older core releases dispatch this form.
+  Core's admin sidebar passes the page's locale. A `nil` one falls back to
+  `Gettext.get_locale/1` on this module's backend.
   """
   @spec entities_children(any(), String.t() | nil) :: [PhoenixKit.Dashboard.Tab.t()]
-  @spec entities_children(any()) :: [PhoenixKit.Dashboard.Tab.t()]
   def entities_children(_scope, locale) when is_binary(locale) or is_nil(locale) do
     cached_entity_summaries(locale || Gettext.get_locale(PhoenixKitEntities.Gettext))
     |> build_entity_tabs()
@@ -1677,17 +1672,6 @@ defmodule PhoenixKitEntities do
     # guard did not hold in the case it exists for, and because core calls
     # this as its `dynamic_children` callback the exit took out every admin
     # page render. `enabled?/0` below already had the catch.
-    :exit, _ -> []
-  end
-
-  def entities_children(_scope) do
-    locale = Gettext.get_locale(PhoenixKitEntities.Gettext)
-
-    cached_entity_summaries(locale)
-    |> build_entity_tabs()
-  rescue
-    _ -> []
-  catch
     :exit, _ -> []
   end
 

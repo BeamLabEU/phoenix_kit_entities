@@ -64,6 +64,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
       |> assign(:export_stats, %{})
       |> assign(:import_preview, nil)
       |> assign(:import_selections, %{})
+      |> assign(:import_default_selections, %{})
       |> assign(:import_active_tab, nil)
       |> assign(:show_import_modal, false)
       |> assign(:importing, false)
@@ -286,6 +287,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
       socket
       |> assign(:import_preview, preview)
       |> assign(:import_selections, selections)
+      |> assign(:import_default_selections, selections)
       |> assign(:import_active_tab, first_entity && first_entity.name)
       |> assign(:show_import_modal, true)
 
@@ -1017,6 +1019,7 @@ defmodule PhoenixKitEntities.Web.EntitiesSettings do
             id="entities-import-modal"
             max_width="4xl"
             max_height="75vh"
+            unsaved={@import_selections != @import_default_selections}
           >
             <:title>
               <.icon name="hero-arrow-down-tray" class="w-5 h-5" />

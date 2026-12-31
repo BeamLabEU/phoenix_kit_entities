@@ -61,10 +61,9 @@ defmodule PhoenixKitEntities.Migrations do
   alias PhoenixKit.Migrations.ModuleChain
 
   @current_version 3
-  @marker_prefix "pkn_schema:"
   @version_table "phoenix_kit_entities"
   # A namespaced marker; a table without one (or with a foreign comment) reads 0.
-  @marker [marker_prefix: @marker_prefix]
+  @marker [marker_prefix: "pkn_schema:"]
 
   @doc "The chain version this code ships."
   @spec current_version() :: pos_integer()
@@ -153,25 +152,25 @@ defmodule PhoenixKitEntities.Migrations do
           parent_uuid uuid
       )
       """,
-      constraint_guard(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_entities",
         "phoenix_kit_entities_pkey",
         "ALTER TABLE #{p}phoenix_kit_entities ADD CONSTRAINT phoenix_kit_entities_pkey PRIMARY KEY (uuid)"
       ),
-      constraint_guard(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_entity_data",
         "phoenix_kit_entity_data_pkey",
         "ALTER TABLE #{p}phoenix_kit_entity_data ADD CONSTRAINT phoenix_kit_entity_data_pkey PRIMARY KEY (uuid)"
       ),
-      constraint_guard(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_entity_data",
         "fk_entity_data_entity_uuid",
         "ALTER TABLE #{p}phoenix_kit_entity_data ADD CONSTRAINT fk_entity_data_entity_uuid FOREIGN KEY (entity_uuid) REFERENCES #{p}phoenix_kit_entities(uuid) ON DELETE CASCADE"
       ),
-      constraint_guard(
+      ModuleChain.guarded_constraint(
         prefix,
         "phoenix_kit_entity_data",
         "phoenix_kit_entity_data_parent_uuid_fkey",
@@ -190,7 +189,7 @@ defmodule PhoenixKitEntities.Migrations do
       "CREATE INDEX IF NOT EXISTS phoenix_kit_entity_data_title_idx ON #{p}phoenix_kit_entity_data USING btree (title)",
       "CREATE UNIQUE INDEX IF NOT EXISTS phoenix_kit_entity_data_uuid_idx ON #{p}phoenix_kit_entity_data USING btree (uuid)",
       v2_statements(p),
-      "COMMENT ON TABLE #{p}#{@version_table} IS '#{@marker_prefix}#{@current_version}'"
+      version_comment(prefix, @current_version)
     ])
   end
 
@@ -275,14 +274,16 @@ defmodule PhoenixKitEntities.Migrations do
   @spec down_statements(String.t(), non_neg_integer()) :: [String.t()]
   def down_statements(prefix \\ "public", target \\ 0) when is_integer(target) and target >= 0 do
     prefix = ModuleChain.prefix!(prefix: prefix)
-    p = "#{prefix}."
 
     if target > 0,
-      do: ["COMMENT ON TABLE #{p}#{@version_table} IS '#{@marker_prefix}#{target}'"],
-      else: ["COMMENT ON TABLE #{p}#{@version_table} IS NULL"]
+      do: [version_comment(prefix, target)],
+      else: ["COMMENT ON TABLE #{prefix}.#{@version_table} IS NULL"]
   end
 
-  # `:version` is read from both shapes `validated_prefix/1` accepts. Core's own
+  defp version_comment(prefix, version),
+    do: ModuleChain.version_comment(@version_table, version, [prefix: prefix] ++ @marker)
+
+  # `:version` is read from both shapes `ModuleChain.prefix!/1` accepts. Core's own
   # migrator threads a MAP of options through its chain, so a map-shaped call
   # here would otherwise validate its prefix fine and then silently unstamp to
   # 0 — a rollback to the wrong version, from a caller that asked for the right
@@ -292,24 +293,4 @@ defmodule PhoenixKitEntities.Migrations do
   defp target_version(%{version: version}) when is_integer(version) and version >= 0, do: version
 
   defp target_version(_), do: 0
-
-  defp constraint_guard(prefix, table, conname, alter_stmt) do
-    """
-    DO $$
-    BEGIN
-      IF NOT EXISTS (
-        SELECT 1
-        FROM pg_constraint c
-        JOIN pg_class t ON t.oid = c.conrelid
-        JOIN pg_namespace n ON n.oid = t.relnamespace
-        WHERE c.conname = '#{conname}'
-          AND t.relname = '#{table}'
-          AND n.nspname = '#{prefix}'
-      ) THEN
-        #{alter_stmt};
-      END IF;
-    END
-    $$
-    """
-  end
 end
