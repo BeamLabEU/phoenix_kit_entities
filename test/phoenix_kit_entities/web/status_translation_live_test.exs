@@ -267,7 +267,7 @@ defmodule PhoenixKitEntities.Web.StatusTranslationLiveTest do
   ]
 
   describe "catalogues" do
-    for locale <- ["et", "ru", "de", "fr"] do
+    for locale <- ["et", "ru", "uk", "de", "fr"] do
       test "translate every string these spots render (#{locale})" do
         bindings = %{name: "x", status: "x", type: "x", reason: "x", errors: "x"}
 

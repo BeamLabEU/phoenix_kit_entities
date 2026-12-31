@@ -124,13 +124,15 @@ Repo-local aliases:
 - **All LiveView templates are inline `~H` sigils** (no separate `.heex`
   files), so Tailwind's scanner sees every class.
 - **Gettext:** own backend `PhoenixKitEntities.Gettext` over `priv/gettext`
-  (`en`, `et`, `ru`, plus `de` and `fr`, which carry only the strings a
+  (`en`, `et`, `ru`, `uk`, plus `de` and `fr`, which carry only the strings a
   visitor of the public form can see and a few admin strings (statuses, the
   choice and decimal field types, yes/no, the "another session" flashes and
   the settings-switch and import-failure messages) — an msgid they lack
   renders in English, as for any locale). The catalogues are
   **hand-maintained** — there is no
   `mix gettext.extract` step in this repo's workflow; add msgids by hand.
+  `uk` must carry every msgid of `default.pot` (`uk_locale_test.exs`), so a
+  new string needs its Ukrainian text in the same change.
   `gettext_noop/1` anchors extraction at definition sites (permission label,
   tab labels) so they survive rewording elsewhere. Three invariants are pinned
   by `gettext_catalogue_test.exs`: no `fuzzy` entry may ship (the compiler
