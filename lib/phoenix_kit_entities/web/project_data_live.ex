@@ -19,6 +19,8 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
   use Phoenix.LiveView
   use Gettext, backend: PhoenixKitEntities.Gettext
 
+  import PhoenixKitWeb.Components.Core.Badge, only: [status_badge: 1]
+
   alias PhoenixKit.Modules.Languages.DialectMapper
   alias PhoenixKit.Settings
   alias PhoenixKit.Utils.Date, as: UtilsDate
@@ -120,9 +122,11 @@ defmodule PhoenixKitEntities.Web.ProjectDataLive do
                     </.link>
                   </td>
                   <td>
-                    <span class={["badge badge-sm", status_class(record.status)]}>
-                      {PhoenixKitEntities.Web.DataNavigator.status_label(record.status)}
-                    </span>
+                    <.status_badge
+                      status={record.status}
+                      label={PhoenixKitEntities.Web.DataNavigator.status_label(record.status)}
+                      color={status_class(record.status)}
+                    />
                   </td>
                   <td class="text-xs opacity-60 whitespace-nowrap">
                     {format_date(record.date_updated, @date_settings)}

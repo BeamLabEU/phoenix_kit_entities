@@ -1545,10 +1545,7 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
             <.table_default variant="zebra" size="sm">
               <.table_default_header>
                 <.table_default_row>
-                  <.table_default_header_cell
-                    :if={@reorderable?}
-                    class="w-8"
-                  ></.table_default_header_cell>
+                  <.drag_handle_header_cell :if={@reorderable?} />
                   <.bulk_select_header_cell
                     id="entity-data-select-all"
                     class="w-12"
@@ -1565,27 +1562,15 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
                   </.table_default_header_cell>
                 </.table_default_row>
               </.table_default_header>
-              <tbody
-                id={if @selected_entity, do: "data-records-tbody"}
-                data-sortable="true"
-                data-sortable-event="reorder_records"
-                data-sortable-items=".sortable-item"
+              <.sortable_tbody
+                id="data-records-tbody"
+                enabled={!!@selected_entity}
+                event="reorder_records"
                 data-sortable-hide-source="false"
-                data-sortable-handle=".pk-drag-handle"
-                phx-hook={if @selected_entity, do: "SortableGrid"}
               >
                 <%= for data_record <- @entity_data_records do %>
-                  <.table_default_row
-                    class={if @selected_entity, do: "sortable-item"}
-                    data-id={data_record.uuid}
-                  >
-                    <.table_default_cell
-                      :if={@reorderable?}
-                      class="pk-drag-handle cursor-grab active:cursor-grabbing text-base-content/30 hover:text-base-content/70 transition-colors"
-                      title={gettext("Drag to reorder")}
-                    >
-                      <.icon name="hero-bars-3" class="w-4 h-4" />
-                    </.table_default_cell>
+                  <.sortable_row item_id={data_record.uuid}>
+                    <.drag_handle_cell :if={@reorderable?} />
                     <.bulk_select_cell value={data_record.uuid} class="w-12" />
                     <.table_default_cell>
                       <.link
@@ -1618,10 +1603,13 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
                       </.table_default_cell>
                     <% end %>
                     <.table_default_cell>
-                      <span class={"badge #{status_badge_class(data_record.status)} badge-sm"}>
-                        <.icon name={status_icon(data_record.status)} class="w-3 h-3 mr-1" />
-                        {status_label(data_record.status)}
-                      </span>
+                      <.status_badge
+                        status={data_record.status}
+                        label={status_label(data_record.status)}
+                        color={status_badge_class(data_record.status)}
+                      >
+                        <:icon><.icon name={status_icon(data_record.status)} class="w-3 h-3" /></:icon>
+                      </.status_badge>
                     </.table_default_cell>
                     <.table_default_cell>
                       <div class="text-sm">
@@ -1704,9 +1692,9 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
                         <% end %>
                       </.table_row_menu>
                     </.table_default_cell>
-                  </.table_default_row>
+                  </.sortable_row>
                 <% end %>
-              </tbody>
+              </.sortable_tbody>
             </.table_default>
           <% else %>
             <%!-- Card View — single .draggable_list; DnD disabled when no entity is selected --%>
@@ -1778,10 +1766,15 @@ defmodule PhoenixKitEntities.Web.DataNavigator do
 
                         <%!-- Status Badge --%>
                         <div class="flex flex-col items-end">
-                          <span class={"badge #{status_badge_class(data_record.status)} mb-2"}>
-                            <.icon name={status_icon(data_record.status)} class="w-3 h-3 mr-1" />
-                            {status_label(data_record.status)}
-                          </span>
+                          <.status_badge
+                            status={data_record.status}
+                            label={status_label(data_record.status)}
+                            color={status_badge_class(data_record.status)}
+                            size={:md}
+                            class="mb-2"
+                          >
+                            <:icon><.icon name={status_icon(data_record.status)} class="w-3 h-3" /></:icon>
+                          </.status_badge>
 
                           <%!-- Status Toggle Button --%>
                           <button
