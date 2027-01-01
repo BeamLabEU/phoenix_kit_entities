@@ -1,3 +1,25 @@
+## 0.12.0 - 2027-01-01
+
+No migration.
+
+### Added
+
+- **Ukrainian translation** (#65).
+
+### Changed
+
+- **Requires `phoenix_kit >= 3.15.0 and < 4.0.0`** (was `>= 3.14.1`). Update core together with this release (`mix deps.update phoenix_kit`); a host on an older core stays on the previous version.
+- **"Keep this entity's records out of the sitemap" is in System Settings, for every entity** (#64). It showed only for entities with a public form, though it applied to all. An entity with a public form is still left out by default.
+- Entity lists, the field editor, the import dialog and the settings counters use core's components (#66). Esc and a click outside close a dialog, which asks first when something is unsaved.
+
+### Fixed
+
+- **The choices in the import dialog and the option fields work again** (#62); their events were lost.
+- **Unticking the sitemap box before an entity has a public form no longer lists its later submissions** in the sitemap (#64).
+- The records list says why it cannot be reordered under a search or a filter (#64).
+- Long labels, explanations and button rows wrap on a phone, in the public form too (#63).
+- **`mix phoenix_kit.update` no longer takes an unreadable database for a missing installation.** The migration version is read through core's `ModuleChain`, which raises when it cannot read it. A failed read used to count as "not installed", which could produce a migration whose rollback drops the module's tables. (#66)
+
 ## 0.11.0 - 2026-12-28
 
 ### Upgrade notes
